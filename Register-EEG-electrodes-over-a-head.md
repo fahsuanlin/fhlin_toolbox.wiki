@@ -4,6 +4,11 @@
 
 The following code will evoke a figure showing a head, which as created by FreeSurfer using MRI and the watershed algorithm, and a few EEG electrodes. These electrodes will be marked as red dots.
 
+The purpose of `file_source_fif` was for the preparation of constructing the forward model. This source space defines the potential neuronal current locations and orientations. It will be needed if you want to do source modeling later. 
+
+Two files `file_elec_loc` and `file_elec_name` were created by the Polhemus digitizing system. They told the names and the locations of electrodes (before co-registering to the head).
+ 
+
 ```
 close all; clear all;
 
@@ -30,8 +35,6 @@ output_name='fwd_prep_041018.mat';
 [verts_osc, faces_osc] = mne_read_surface(surfin_osc);
 
 % load electrode locations
-%[elec.label,elec.type,elec.elecpos(:,1),elec.elecpos(:,2),elec.elecpos(:,3)] = textread(file_elec_dat,'%s%d%f%f%f');
-%elec.elecpos=elec.elecpos.*10;
 elec.elecpos=load(file_elec_loc).*10; %load electrodes; variable 'elec'
 elec.elecpos(:,2)=elec.elecpos(:,2)-32; %rough manual alignment
 elec.elecpos(:,3)=elec.elecpos(:,3)-50; %rough manual alignment
