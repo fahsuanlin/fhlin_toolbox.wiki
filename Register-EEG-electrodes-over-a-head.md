@@ -2,7 +2,7 @@
 
 [[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/eeg_electrodes_head.png]]
 
-The following code will evoke a figure showing a head, which as created by FreeSurfer using MRI and the watershed algorithm, and a few EEG electrodes. These electrodes will be marked as red dots.
+The following code will evoke a figure showing a head, which as created by FreeSurfer using MRI and the watershed algorithm, and a few EEG electrodes. These electrodes will be marked as red dots. You can manually register between the head and EEG electrodes by a GUI after pressing 'K' in the brain figure.
 
 The purpose of `file_source_fif` was for the preparation of constructing the forward model. This source space defines the potential neuronal current locations and orientations. It will be needed if you want to do source modeling later. 
 
