@@ -2,7 +2,7 @@
 
 [[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/eeg_electrodes_head.png]]
 
-The following code will envoke a figure showing a head, which as created by FreeSurfer using MRI and the watershed algorithm, and a few EEG electrodes. These electrodes will be marked as red dots.
+The following code will evoke a figure showing a head, which as created by FreeSurfer using MRI and the watershed algorithm, and a few EEG electrodes. These electrodes will be marked as red dots.
 
 ```
 close all; clear all;
