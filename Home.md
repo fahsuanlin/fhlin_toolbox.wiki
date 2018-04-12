@@ -1,3 +1,3 @@
 Welcome to the fhlin_toolbox wiki!
 
-![](images/eeg_electrodes_head.png)
+![]( fhlin_toolbox/images/eeg_electrodes_head.png)
