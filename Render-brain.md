@@ -34,13 +34,18 @@ etc_render_fsbrain('surf','pial');
 
 ## Color of gyri curvature
 
-By default we use dark and light gray to indicate sulsi and gyri. However, you can cancel this setting by showing a plain color by setting the values to 'curv_pos_color' and 'curv_neg_color'. These two variables define the color (a 1x3 vector with values between 0 and 1 to indicate the color for R, G, and B) for positive and negative curvature, respectively.
+By default we use dark and light gray to indicate sulsi and gyri. However, you can cancel this setting to show a plain color by setting the 'flag_curv' to 0. The following example shows the pial surface with the same yellowish color.
 
-The following example shows the pial surface with the same yellowish color.
-
-```
-etc_render_fsbrain('surf','pial','curv_pos_color',[200, 141, 25]./255,'curv_neg_color',[200, 141, 25]./255);
-```
+'''
+etc_render_fsbrain('surf','pial','flag_curv',0);
+'''
 [[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/etc_render_fsbrain_curv_plain.png]]
+
+Setting the values to 'curv_pos_color' and 'curv_neg_color' allows you to define the color (a 1x3 vector with values between 0 and 1 to indicate the color for R, G, and B) for positive and negative curvature, respectively. The following example shows the pial surface with positive curvature in gray and negative curvature in red.
+
+```
+etc_render_fsbrain('surf','pial','curv_pos_color',[180 180 180]./255,'curv_neg_color',[200, 0 0]./255);
+```
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/etc_render_fsbrain_curv_redgray.png]]
 
  
