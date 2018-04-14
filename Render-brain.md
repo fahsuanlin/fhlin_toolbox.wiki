@@ -15,6 +15,15 @@ etc_render_fsbrain;
 
 You can use the default edit toolbar in the Matlab figure to zoom in/out and rotate the brain model for your visualization purpose.
 
+## Change subject 
+
+Setting the variable 'subject' allows you to display the brain surface of a specific subject. Here is the example showing the inflated left hemisphere of the subject 'lf' on my computer.
+
+```
+etc_render_fsbrain('subject','lf');
+```
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/etc_render_fsbrain_subject_lf.png]]
+
 ## Change hemisphere
 
 By setting 'hemi' to either 'lh' or 'rh', you can specify to show left or right hemisphere brain.
