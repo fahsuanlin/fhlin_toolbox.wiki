@@ -11,5 +11,36 @@ This simple line in Matlab shows the brain surface. The default values are set t
 ```
 etc_render_fsbrain;
 ```
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/etc_render_fsbrain_default.png]]
+
+You can use the default edit toolbar in the Matlab figure to zoom in/out and rotate the brain model for your visualization purpose.
+
+## Change hemisphere
+
+By setting 'hemi' to either 'lh' or 'rh', you can specify to show left or right hemisphere brain.
+
+```
+etc_render_fsbrain('hemi','rh');
+```
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/etc_render_fsbrain_rh.png]]
+
+## Change brain surfaces
+By setting 'surf' to either 'inflated', pial', or 'white', you can specify to show the inflated, pial, or gray-white matter boundary brain surface.
+
+```
+etc_render_fsbrain('surf','pial');
+```
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/etc_render_fsbrain_pial.png]]
+
+## Color of gyri curvature
+
+By default we use dark and light gray to indicate sulsi and gyri. However, you can cancel this setting by showing a plain color by setting the values to 'curv_pos_color' and 'curv_neg_color'. These two variables define the color (a 1x3 vector with values between 0 and 1 to indicate the color for R, G, and B) for positive and negative curvature, respectively.
+
+The following example shows the pial surface with the same yellowish color.
+
+```
+etc_render_fsbrain('surf','pial','curv_pos_color',[200, 141, 25]./255,'curv_neg_color',[200, 141, 25]./255);
+```
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/etc_render_fsbrain_curv_plain.png]]
 
  
