@@ -6,7 +6,7 @@ In neuroimaging studies, it is common to overlay some values over brain structur
 
 **Note** two example overlay value files [render_example_overlay-lh.stc](https://drive.google.com/open?id=1z7Y4BOTBEhGPw7rfF8TBDkw4gPswAqMi) and [render_example_overlay_stc-lh.stc](https://drive.google.com/open?id=1tIAxOGvrdtP8vAsYswWjRys6fQDZZp6k) can be downloaded from Google drive.
 
-## An image of overlay value
+## An image of overlay values
 
 The overlay vales are fist loaded and then displayed. Here we set a threshold to display the overlay with value higher than 0.5 and no higher than 0.8.
 
