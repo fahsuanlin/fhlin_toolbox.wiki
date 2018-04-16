@@ -24,6 +24,23 @@ You can load a label and show the time course of the selected point as well as t
 
 [[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/etc_render_fsbrain_fmri_roi.png]]
 
+## More than one set of time courses
+You may want to compare the time courses at the same brain location across conditions. Thus it will be convenient to display multiple sets of time courses at the same time. To do this, you should specify the 'overlay_aux_stc' option. In the following example, we created two sets of artificial time course by circularly shift the original one by 20 and 40 samples. Then we display three time courses simultaneously.
+
+```
+[value_lh,v_lh]=inverse_read_stc('render_example_overlay_stc-lh.stc');
+
+value_lh_shift1=circshift(value_lh,20,2);
+value_lh_shift2=circshift(value_lh,40,2);
+etc_render_fsbrain('overlay_stc',value_lh,'overlay_vertex',v_lh,'overlay_threshold',[3 6],'overlay_aux_stc',cat(3,value_lh_shift1,value_lh_shift2));
+
+```
+Note that "overlay_aux_stc" was used to represent a 3D variable, which was the (brain location) x (time points) x (conditions). 
+
+Now you click anywhere in the brain will show three time courses. The red one is defined by the data set in "overlay_stc", while the two other time courses are defined by "overlay_aux_stc".
+
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/etc_render_fsbrain_fmri_roi_3timecourses.png]]
+
 ## Options
 Here are some options you may tune your display.
 * Change the y-axis limits: you click the time course figure and type "d". A dialog box will be prompted to set the upper and lower limits of the y-axis of the time course
