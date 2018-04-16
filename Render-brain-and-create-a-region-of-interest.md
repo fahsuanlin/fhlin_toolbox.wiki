@@ -18,4 +18,4 @@ Upon completing the the selection of all points, you need to press 'o' again. No
 
 [[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/etc_render_fsbrain_roi_done.png]]
 
-You can load the user-defined labels for visualization. The procedure is described at [this page](https://github.com/fahsuanlin/fhlin_toolbox/wiki/Render-brain-labels-and-annotation/_edit).
+You can load the user-defined labels for visualization. The procedure is described at [this page](https://github.com/fahsuanlin/fhlin_toolbox/wiki/Render-brain-labels-and-annotation).
