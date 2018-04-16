@@ -1,4 +1,4 @@
-# Render brain with dynamic overlay
+# Render brain with a dynamic overlay
 
 Here we show examples of overlay time-varying values on a brain surface. This can be useful for visualizing fMRI or MEG/EEG data. We start by showing the fMRI responses in the file `render_example_overlay_stc-lh.stc`. This file can be [downloaded here](https://drive.google.com/open?id=1tIAxOGvrdtP8vAsYswWjRys6fQDZZp6k).
 
