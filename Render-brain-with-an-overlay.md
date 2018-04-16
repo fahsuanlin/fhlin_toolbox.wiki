@@ -45,3 +45,11 @@ etc_render_fsbrain('overlay_value',value_lh(:,1),'overlay_vertex',v_lh,'overlay_
 The above example sets the number of smoothing step to 0, apply that no smoothing is applied. The result is that overlay values are visually coarser.
 
 [[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/etc_Render_fsbrain_value_smooth0.png]]
+
+## Values within a label
+
+You can first load a list of labels from label files or an annotation file. Then click the area of your interest in the label list box. This area will be colored in the brain figure. Now as you click around the brain, values associated with the selected area (average, standard deviation, maximal value, and minimal value) will be reported.
+
+The example below first load a label `vtx-lh.label`. After selecting it in the label list box, the average, standard deviation, maximal, and minimal overlay values in that region is reported.
+
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/etc_Render_fsbrain_value_label.png]]
