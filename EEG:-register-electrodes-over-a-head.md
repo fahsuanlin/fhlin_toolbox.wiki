@@ -1,4 +1,4 @@
-# Register EEG electrodes over a head
+# EEG: register electrodes over a head
 
 [[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/eeg_electrodes_head.png]]
 
