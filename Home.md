@@ -4,7 +4,7 @@ Here are some examples to use functions/scripts in my toolbox. These examples re
 
 -anatomical MRI: [FreeSurfer](http://surfer.nmr.mgh.harvard.edu) 
 
--MEG/EEG: [MNE] (https://www.martinos.org/mne/stable/index.html)
+-MEG/EEG: [MNE](https://www.martinos.org/mne/stable/index.html)
 
 -causality modeling using auto-regressive modeling: [ARfit](https://www.mathworks.com/matlabcentral/mlc-downloads/downloads/submissions/174/versions/1/previews/index.html)
 
