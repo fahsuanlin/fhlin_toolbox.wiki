@@ -18,10 +18,10 @@ ln -s watershed/180322_PYW_outer_skull_surface outer_skull.surf
 ```
 ## co-register between electrodes and head models
 
-Please consult the Wiki page.
+Please consult the [Wiki page](https://github.com/fahsuanlin/fhlin_toolbox/wiki/EEG:-register-electrodes-over-a-head).
 
 ## calculate forward solution
 
-Please consult the Wiki page.
+Please consult the [Wiki page].
 
 make_fwd_092917.m
