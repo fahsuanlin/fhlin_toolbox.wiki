@@ -40,3 +40,11 @@ flag_baseline_corr=1;
 erp_event={1,10, [1 10]};
 output_avg_file='erp_avg_outside.mat';
 ```
+* The output will be a structure cell variable named `erp`. It has three structures. Taking `erp{3}` as the example, you can see that each structure includes the following fields:
+- `n_trial`: 48 (# of trials used for the estimation of the evoked response)
+- `trial_idx`: [48×1 double] (trials that were included in the estimation of the evoked response)
+- `erp`: [31×6000 double] (a 2D matrix of 31 electrodes with 6000 time points; sampled at the target sampling rate of 500 Hz)
+- `timeVec`: [1×6000 double] (a 1D vector of timing of the evoked response; in seconds)
+- `trigger`: {[1 10]} (the trigger(s) used for this evoked response)
+- `electrode_name`: {1×32 cell} (electrodes of the evoked response)
+
