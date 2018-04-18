@@ -1,5 +1,5 @@
-# EEG: source modeling preparation
-Here we show steps to prepare the source space, to create boundary surfaces, to co-register EEG electrodes over a head, and to calculate the forward solution for EEG source modeling.
+# EEG: source modeling 
+Here we show steps to prepare the source space, to create boundary surfaces, to co-register EEG electrodes over a head, and to calculate the forward solution for EEG source modeling. Estimation of EEG source currents using the minimum-norm estimate (MNE) is also described in the bottom of this page.
 
 Here we use a subject `180322_PYW` as the example. FreeSurfer reconstruction of the subject's MRI (into different surfaces and volumes) and MNE packages are needed. The FreeSurfer reconstruction for `180322_PYW` can be downloaded [here](https://drive.google.com/open?id=1F1B3GHrLaqePIZVH8NsXO65d8mgjpvPs).
 
@@ -38,6 +38,22 @@ You may need to update the first few lines of the script:
 
 * `fwd_file_name='fwd_041018.mat';` It sets the output file for the forward solution.
 
-## calculate minimum-norm estimate of neuronal current
+## calculate minimum-norm estimates (MNE) of neuronal current
+
+This [MNE script](https://drive.google.com/open?id=17dCjNTw8n6iJkMYQDQCz6a2pMaPYdoXD) will calculate the MNE of EEG responses. You may need to update the following 4 lines:
+
+```
+file_fwd='fwd_041018.mat';
+file_bem='fwd_prep_041018.mat'; %including the source definition
+file_erp={'erp_avg_outside.mat';};
+output_stem={'mne_erp_avg_outside'};
+```
+The first two lines sets the file names for the forward model and boundary surfaces. The third line specifies the location of the evoked response, which should include a structrue cell variable named `erp`. This structure should minimally have the following fields:
+- `erp`: a 2D pxt matrix of p electrodes with t time points
+- `timeVec`: a 1D vector of timing of the evoked response in seconds
+
+The calculation of ERP is described in [this Wiki page](https://github.com/fahsuanlin/fhlin_toolbox/wiki/EEG:-make-evoked-responses).
+
+The output will be two STC files (`mne_erp_avg_outside-lh.stc` and `mne_erp_avg_outside-rh.stc`) describing the estimated neuronal current response amplitude at left and right hemispheres.
 
 
