@@ -56,4 +56,23 @@ The calculation of ERP is described in [this Wiki page](https://github.com/fahsu
 
 The output will be two STC files (`mne_erp_avg_outside-lh.stc` and `mne_erp_avg_outside-rh.stc`) describing the estimated neuronal current response amplitude at left and right hemispheres.
 
+## Display/explore the current estimates
+
+You can use the following codes to display the current estimates on the inflated brain surface of the subject. Remember to set the environment variable `SUBJECTS_DIR` correctly.
+
+```
+setenv('SUBJECTS_DIR','/my/path/to/subjects/');
+
+subject='180322_PYW';
+
+[value_lh,v_lh,a,b,timeVec]=inverse_read_stc('mne_erp_avg_outside-lh.stc');
+
+etc_render_fsbrain('subject',subject,'overlay_stc',value_lh,'overlay_vertex',v_lh,'overlay_threshold',[10 20],'overlay_stc_timevec',timeVec,'overlay_stc_timevec_unit','ms');
+```
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/eeg_mne.png]]
+
+Further options about spatiotemporal brain activity on a brain structural surface are described in [this Wiki page] (https://github.com/fahsuanlin/fhlin_toolbox/wiki/Render-brain-with-a-dynamic-overlay).
+
+
+
 
