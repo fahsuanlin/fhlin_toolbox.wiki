@@ -24,6 +24,6 @@ Upon completing the registration, click the "export and save" button (at the low
 
 ## To visualize the source space, co-registered electrodes and boundary sources
 
-You can use [this script](https://drive.google.com/open?id=1ZembOPKYPw1tWFkNIBnj7SG2b6NfXBrP) to visualize the source space, co-registered electrodes and boundary sources. A brain surface of gray/white matter boundary is shown. Blue dots on the boundary surface indicate the locations of neuronal current sources to be modeled. Green dots are locations of electrodes with their name shown next to them.
+You can use [this script](https://drive.google.com/open?id=1ZembOPKYPw1tWFkNIBnj7SG2b6NfXBrP) to visualize the source space, co-registered electrodes, and boundary sources. The source space consists of neuronal current sources at gray/white matter boundary (shown in skin color). Blue dots on the boundary surface indicate the locations of neuronal current sources to be modeled. Three boundary surfaces of inner-skull, outer-skull and outer scalp were shown in semi-transparent. Green dots are locations of electrodes with their name shown next to them.
 
 [[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/eeg_bem.png]]
