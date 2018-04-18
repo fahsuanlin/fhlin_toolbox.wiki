@@ -1,4 +1,4 @@
-# Check brain coordinates
+# Render brain and check brain coordinates
 
 [[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/seeg_navigate.png]]
 
