@@ -22,8 +22,8 @@ Pressing "K" in the figure will evoke a window showing buttons to manually regis
 
 Upon completing the registration, click the "export and save" button (at the lower right corner). Select the file to save the registered electrode locations to the Matlab data file. Here we used the file `fwd_prep_041018.mat`, the same file storing the boundaries and source locations of this very data set as an example. Registered electrode locations will be also exported as the variable 'points' should in the Matlab environment.
 
-## To visualize co-registered electrodes and boundary sources
+## To visualize the source space, co-registered electrodes and boundary sources
 
-You can use [this script](https://drive.google.com/open?id=1ZembOPKYPw1tWFkNIBnj7SG2b6NfXBrP) to visualize co-registered electrodes and boundary sources.
+You can use [this script](https://drive.google.com/open?id=1ZembOPKYPw1tWFkNIBnj7SG2b6NfXBrP) to visualize the source space, co-registered electrodes and boundary sources. A brain surface of gray/white matter boundary is shown. Blue dots on the boundary surface indicate the locations of neuronal current sources to be modeled. Green dots are locations of electrodes with their name shown next to them.
 
 [[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/eeg_bem.png]]
