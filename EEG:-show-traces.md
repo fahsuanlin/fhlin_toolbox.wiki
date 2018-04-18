@@ -4,9 +4,13 @@ Here we show how to display multiple EEG traces in a GUI in Matlab. The data wer
 
 All data can be [downloaded here.](https://drive.google.com/open?id=1JL7yYrHjaRPkEJ8-5oDHJffXvbSh7Pje)
 
-We have some very rough preprocessing on the data, including 1) re-referencing (subtracting the average time series across all electrodes from the time series at each electrode), 2) high-pass filtering (cut-off at 0.1 Hz), and 3) trimming off the first 20 seconds off.
-
-By running the script shown at the end of this page, you will have a window displaying EEG traces from all electrodes.
+The follolwing line shows EEG traces.
+```
+etc_trace(eeg,'fs',fs,'trigger',trigger);   
+```
+* `eeg` is a 2D matrix (#channel x # time)
+* `fs` is the sampling rate (in Hz).
+* `trigger` is a struct with the following two fields:  `event` is a 1xn vector using numbers to code for _n_ triggers. `time` is a 1xn vector to indicate the timing of each trigger (in sample).
 
 [[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/eeg_all_traces.png]]
 
@@ -33,156 +37,39 @@ For all other triggers (than the selected one), they will be marked by vertical 
 ### next/previous trigger
 To move to the next (or previous) trigger (of the same number), you can click the button ">" (or "<") at the right (or left) side of the trigger list box. The window will move all traces to the next (or previous) trigger.
 
+## Select a time point
+You can click the trace window. The time corresponding to your mouse click will be marked with a pink vertical line. This timing will be reported in the Matlab command window (both in samples and in seconds).
+
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/eeg_all_traces_trigger_10_select.png]]
+
+## Select an electrode
+
+As you click the time series of an electrode, that electrode will be selected. It will be shown by a thick blue trace. This selection can be canceled by click the same trace again.
+
+Alternatively, you may select the time series at an electrode by first invoking a list box showing all electrodes. This is done by clicking "L" in the trace window. Then you can select the electrode in the list box. The time series of the selected electrode will be highlighted by showing a thicker trace. The figure below shows that the electrode "CP6" was selected.
+
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/eeg_all_traces_trigger_10_cp6_and_listbox.png]]
+
+## Show the EEG topology over the scalp
+
+You can type "t" in the trace window to show the EEG topology at the selected time point over the scalp. To do this, you need to provide a head model and the locations of electrodes. If you do not have this, you will be prompted to load a Matlab data file to supply this information. Basically this Matlab data file should include the following:
+
+* A 2D matrix (n x 3) named "vertex" indicating the (x, y, z) of each vertex of a head model
+* A 2D matrix (f x 3) named "face" indicating the f vertices (1-based) of each triangle of a head model
+* A string cell array (p x 1) named "electrode_name" indicating the names of electrodes.
+* A vector (p x 1) named "electrode_idx" indicating the vertex (1-based) of a head model for each electrodes.
+
+Now you may select other time points by clicking at the desired timing in the trace window. The EEG trace topology will be updated in both trace window (by showing a different pink vertical line) and the brain topology window.
+
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/eeg_all_traces_trigger_topology_and_brain.png]]
+
+An example of the Matlab data file (topology_31ch_default.mat) for these 4 variables for a 31-electrode EEG system can be [downloaded here](https://drive.google.com/open?id=1fVAx75cXUQUfZtumX0-swtcKkcukZe9Q).
+
+
 ## Example script
 
-Here is an example script to do the pre-preocssing, analyze triggers, and show EEG traces.
+Here is an [example](https://drive.google.com/open?id=1WCWcdakFH7LM3yz0ZwZqcMhNwnpQsu5d) script to do the pre-preocssing, analyze triggers, and show EEG traces. Pre-processing includes:
+1) re-referencing (subtracting the average time series across all electrodes from the time series at each electrode), 
+2) high-pass filtering (cut-off at 0.1 Hz), 
+3) trimming off the first 20 seconds off.
 
-```
-
-close all; clear all;
-
-headerFile = {
-    '../eeg_raw/SSVEP_out_1.vhdr';
-    };
-
-markerFile={
-    '../eeg_raw/SSVEP_out_1.vmrk';
-    };
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% EEG setup
-%
-n_chan=32; %64-channel EEG;
-select_channel={ 'Fp1'    'Fp2'    'F3'    'F4'    'C3'    'C4'    'P3'    'P4'    'O1'    'O2'    'F7'    'F8'    'T7'    'T8'    'P7'    'P8'    'Fz'    'Cz'    'Pz'    'Oz'    'FC1'    'FC2'    'CP1'    'CP2'    'FC5'    'FC6'    'CP5'    'CP6'    'TP9'    'TP10'    'POz'    'ECG'};
-eeg_channel=[1:31];
-ecg_channel=[32];
-
-
-flag_reref= [1]; %referencing: remove the average time course across all electrodes from the time course at each individual electrode
-flag_hp=    [1]; %high pass filtering at 0.1 Hz
-
-time_trim=[20];     %trim off the first few seconds...
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% start processing
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-for f_idx=1:length(headerFile)
-    [dummy,fstem]=fileparts(headerFile{f_idx});
-    fprintf('reading [%s]...\n',fstem);
-    
-    % first get the continuous data as a matlab array
-    eeg{f_idx} = double(bva_loadeeg(headerFile{f_idx}));
-    
-    % meta information such as samplingRate (fs), labels, etc
-    [fs(f_idx) label meta] = bva_readheader(headerFile{f_idx});
-    
-    found_channel={};
-    for s_idx=1:length(select_channel)
-        IndexC = strcmp(lower(label),lower(select_channel{s_idx})); %change all labels into lower case
-        Index = find(IndexC);
-        
-        if(~isempty(Index))
-            fprintf('\tChannel [%s] found:: index=%03d \r',select_channel{s_idx},Index);
-            if(strcmp(lower(select_channel{s_idx}),'ecg'))
-                ecg_channel=Index;
-            else
-                eeg_channel(s_idx)=Index;
-            end;
-            found_channel{end+1}=select_channel{s_idx};
-        else
-            fprintf('\tChannel [%s] not found! \r',select_channel{s_idx});
-        end;
-    end;
-    fprintf('\n');
-    
-    ecg{f_idx}=eeg{f_idx}(ecg_channel,:)';
-    eeg{f_idx}=eeg{f_idx}(eeg_channel,:);
-    
-    %re-referencing
-    if(flag_reref(f_idx))
-        fprintf('\treferencing...\n');
-        eeg_ref{f_idx}=mean(eeg{f_idx},1);
-        for ch_idx=1:size(eeg{f_idx},1)
-            eeg{f_idx}(ch_idx,:)=eeg{f_idx}(ch_idx,:)-eeg_ref{f_idx};
-        end;
-    else
-        eeg_ref{f_idx}=[];
-    end;
-    
-    %high-pass filtering
-    if(flag_hp(f_idx))
-        fprintf('\tHP...\n');
-        %high-pass filtering (0.1 Hz)
-        Wn = 0.1*2/fs(f_idx);
-        N = 3; % order of 3 less processing
-        [a,b] = butter(N,Wn,'high'); %bandpass filtering
-        for ch_idx=1:size(eeg{f_idx},1)
-            eeg{f_idx}(ch_idx,:) = filtfilt(a,b,eeg{f_idx}(ch_idx,:));
-        end;
-        if(~isempty(eeg_ref{f_idx}))
-            eeg_ref{f_idx}=filtfilt(a,b,eeg_ref{f_idx}(:))';
-        end;
-        
-        ecg{f_idx}=filtfilt(a,b,ecg{f_idx}(:))';
-    end;
-    
-    
-    %read maker file
-    fprintf('\treading triggers...\n');
-    mk=textread(markerFile{f_idx},'%s','headerlines',12,'delimiter','\n');
-    if(~isempty(mk))
-        for mk_idx=1:length(mk)
-            tmp=strfind(mk{mk_idx},',');
-            for tmp_idx=1:length(tmp)+1
-                if(tmp_idx==1)
-                    bb=1;
-                else
-                    bb=tmp(tmp_idx-1)+1;
-                end;
-                if(tmp_idx==length(tmp)+1)
-                    ee=length(mk{mk_idx});
-                else
-                    ee=tmp(tmp_idx)-1;
-                end;
-                mk_tmp{tmp_idx}=mk{mk_idx}(bb:ee);
-            end;
-            
-            if(strcmp(mk_tmp{2},'R128')) %MRI trigger
-                trigger{f_idx}.event(mk_idx)=trigger_token;
-                trigger{f_idx}.time(mk_idx)=str2num(mk_tmp{3}); %data index for the trigger
-            elseif(~isempty(findstr(mk_tmp{2},'Sync'))) %sync
-                trigger{f_idx}.event(mk_idx)=sync_token;
-                trigger{f_idx}.time(mk_idx)=str2num(mk_tmp{3}); %data index for the trigger
-            else %true events
-                trigger{f_idx}.event(mk_idx)=str2num(mk_tmp{2}(2:end)); %trigger
-                trigger{f_idx}.time(mk_idx)=str2num(mk_tmp{3}); %data index for the trigger
-            end;
-        end;
-        dummy=sort(trigger{f_idx}.event);
-        events=[dummy(find(diff(dummy))),dummy(end)];
-        fprintf('\t\ttotal [%d] events found : {%s}\n',length(events),mat2str(events));
-    else
-        trigger{f_idx}=[];
-    end;
-        
-    %remove first few seconds (if needed....)
-    if(~isempty(time_trim))
-        time_trim_idx=round(time_trim*fs(f_idx));
-        
-        fprintf('trimming [%1.1f] s data {(%d) samples}....\n',time_trim, time_trim_idx);
-        ecg{f_idx}=ecg{f_idx}(time_trim_idx+1:end);
-        eeg{f_idx}=eeg{f_idx}(:,time_trim_idx+1:end);
-        trigger{f_idx}.time=trigger{f_idx}.time-time_trim_idx;
-        
-        %update trigger info
-        idx=find(trigger{f_idx}.time<0);
-        trigger{f_idx}.time(idx)=[];
-        trigger{f_idx}.event(idx)=[];
-    end;
-
-    %show EEG traces
-    etc_trace(eeg{f_idx},'fs',fs,'trigger',trigger{f_idx});   
-end;
-```
