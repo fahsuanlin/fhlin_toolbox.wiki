@@ -4,26 +4,28 @@ We use brain volumes and surfaces reconstructed by FreeSufer to visualize and ch
 
 [[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/sEEG_register_electrodes.png]]
 
-## Step 1: set environment variable "SUBJECTS_DIR"
+## Step 1: co-register between MRI **before** and **after** surgery
+Here we use `bbregister` in FreeSurfer for this registration. Of course, this is only done **OUTSIDE** Matlab on MAC/Linux.
+
+```
+$ cd /My/path/to/subjects/s015_post/tmp
+$ bbregister --s s015 --mov ../mri/orig.mgz --init-fsl --reg register.dat --t1
+```
+Everything below is done within Matlab.
+
+## Step 2: set environment variable "SUBJECTS_DIR"
 ```
 setenv('SUBJECTS_DIR','/My/path/to/subjects'); %for MAC/Linux
 %setenv('SUBJECTS_DIR','D:\My\path\to\subjects'); %for PC
 ```
 
-## Step 2: read MRI **before** and **after** surgery
+## Step 3: read MRI **before** and **after** surgery
 ```
 mri_post=MRIread('/My/path/to/subjects/s015_post/mri/orig.mgz'); %for MAC/Linux
 %mri_post=etc_MRIread('D:\My\path\to\subjects\s015_post\mri\orig.mgz'); %for PC
 
 mri=MRIread('/My/path/to/subjects/s015/mri/orig.mgz'); %for MAC/Linux
 %mri=etc_MRIread('D:\My\path\to\subjects\s015\mri\orig.mgz'); %for PC
-```
-## Step 3: co-register between MRI **before** and **after** surgery
-Here we use `bbregister` in FreeSurfer for this registration. Of course, this is only done **OUTSIDE** Matlab on MAC/Linux.
-
-```
-cd /My/path/to/subjects/s015_post/tmp
-bbregister --s s015 --mov ../mri/orig.mgz --init-fsl --reg register.dat --t1
 ```
 ## Step 4: read the registration file for MRI's **before** and **after** surgery
 ```
