@@ -17,9 +17,9 @@ For every click, there are two markers in the figure. The blue circle marker sho
 ```
 close all; clear all;
 
-setenv('SUBJECTS_DIR','/Users/fhlin_admin/workspace/seeg/subjects/');
+setenv('SUBJECTS_DIR','/My/path/to/subjects/');
 
-mri=MRIread('/Users/fhlin_admin/workspace/seeg/subjects/s012_post/mri/orig.mgz');
+mri=MRIread('/My/path/to/subjects/s012/mri/orig.mgz');
 
 etc_render_fsbrain('surf','inflated','hemi','lh','subject','s012_post','vol',mri);
 
@@ -30,7 +30,7 @@ view(-90,30);
 You can load an annotation file as following. Here we use the Broadmann's Area of the left hemisphere as an example.
 
 ```
-file_annot='/Users/fhlin_admin/workspace/seeg/subjects/s012_post/label/lh.BA.annot';
+file_annot='/My/path/to/subjects/s012/label/lh.BA.annot';
 
 ```
 
