@@ -21,7 +21,7 @@ setenv('SUBJECTS_DIR','/My/path/to/subjects/');
 
 mri=MRIread('/My/path/to/subjects/s012/mri/orig.mgz');
 
-etc_render_fsbrain('surf','inflated','hemi','lh','subject','s012_post','vol',mri);
+etc_render_fsbrain('surf','inflated','hemi','lh','subject','s012','vol',mri);
 
 view(-90,30);
 ```
@@ -37,9 +37,9 @@ file_annot='/My/path/to/subjects/s012/label/lh.BA.annot';
 Then you call this:
 
 ```
-etc_render_fsbrain('surf','inflated','hemi','lh','subject','s012_post','vol',mri,'file_annot',file_annot)
+etc_render_fsbrain('surf','inflated','hemi','lh','subject','s012','vol',mri,'file_annot',file_annot)
 ```
-
+-
 After the inflated brain shows up, press 'L' to bring up the list of labels defined by the selected annotation file. You can click on the list and the selected label will be displayed with color.
 
 [[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/brain_with_labels.png]]
