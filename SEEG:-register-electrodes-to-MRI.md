@@ -7,11 +7,21 @@ We use brain volumes and surfaces reconstructed by FreeSufer to visualize and ch
 ## Step 1: co-register between MRI **before** and **after** surgery
 Here we use `bbregister` in FreeSurfer for this registration. Of course, this is only done **OUTSIDE** Matlab on MAC/Linux.
 
+**NOTE 1**: make sure that you source the FreeSurfer environment and set the environment variable `SUBJECTS_DIR` correctly before running the following commands.
+
 ```
 $ cd /My/path/to/subjects/s015_post/tmp
 $ bbregister --s s015 --mov ../mri/orig.mgz --init-fsl --reg register.dat --t1
 ```
 Everything below is done within Matlab.
+
+**NOTE 2**: make sure that you are allowed to write files at the local directory. If not, try the following:
+
+```
+$ bbregister --s s015 --mov ../mri/orig.mgz --init-fsl --reg /tmp/register.dat --t1
+```
+This will output the `register.dat` to `/tmp`.
+
 
 ## Step 2: set environment variable "SUBJECTS_DIR"
 ```
