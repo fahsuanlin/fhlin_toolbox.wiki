@@ -73,3 +73,7 @@ Here is an [example](https://drive.google.com/open?id=1WCWcdakFH7LM3yz0ZwZqcMhNw
 2) high-pass filtering (cut-off at 0.1 Hz), 
 3) trimming off the first 20 seconds off.
 
+Data are here:
+- EEG data (including [vmrk](https://drive.google.com/open?id=1Y1HAIX3-QEqdwsXJ6quEjugI5jmTVh4p), [vhdr](https://drive.google.com/open?id=1S9BhNdknwwrsxk0Sdsn918m3rDOxi_oU), [eeg](https://drive.google.com/open?id=1vMMscMA_ybfv0U_WXYOL3Bszp_dJjtuu) files).
+- A EEG cap definition (topology) [data file](https://drive.google.com/open?id=1fVAx75cXUQUfZtumX0-swtcKkcukZe9Q).
+
