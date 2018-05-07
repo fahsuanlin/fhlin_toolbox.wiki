@@ -3,6 +3,9 @@ Here we show steps to prepare the source space, to create boundary surfaces, to 
 
 Here we use a subject `180322_PYW` as the example. FreeSurfer reconstruction of the subject's MRI (into different surfaces and volumes) and MNE packages are needed. The FreeSurfer reconstruction for `180322_PYW` can be downloaded [here](https://drive.google.com/open?id=1F1B3GHrLaqePIZVH8NsXO65d8mgjpvPs).
 
+## setup environment
+Make sure that you source the environment setup correctly to include both FreeSurfer and MNE
+
 ## prepare subject's MRI 
 This is a step to prepare subject's MRI
 ```
