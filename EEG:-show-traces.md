@@ -65,6 +65,22 @@ Now you may select other time points by clicking at the desired timing in the tr
 
 An example of the Matlab data file (topology_31ch_default.mat) for these 4 variables for a 31-electrode EEG system can be [downloaded here](https://drive.google.com/open?id=1fVAx75cXUQUfZtumX0-swtcKkcukZe9Q).
 
+## Show/create EEG events
+
+You can type "v" in the trace window to invoke a list showing all marked events, including their timing instants (in sample) and event type (class).
+ 
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/eeg_all_trace_events.png]]
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/eeg_all_trace_events_trace.png]]
+
+You can select these events by clicking the mouse at the corresponding entry (either timing instant or event type). As you choose an event, the trace window will also update. The event panel in the trace window (at the lower right corner) will change accordingly. Note that at the top of this event window, there are two edit boxes showing the currently selected time and suggested event type (class). 
+
+### Add a new event 
+You can click at the trace window to label your interested instant. This instant will be reported in the edit boxes at the top of the event window. A suggested event type (class) will be given as well. If you want to add this instant and its associated event type (class) to the event list, simply add the "Add to labeled events" button.
+
+You can assign any event type (class) associated with the an instant by manually edit the edit boxes at the top of the event window.
+
+### Remove events
+To remove an event from the list, simply click that entry in the list box. Then click 'DEL' or backspace key. It will be moved.
 
 ## Example script
 
