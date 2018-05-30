@@ -75,7 +75,9 @@ You can type "v" in the trace window to invoke a list showing all marked events,
 You can select these events by clicking the mouse at the corresponding entry (either timing instant or event type). As you choose an event, the trace window will also update. The event panel in the trace window (at the lower right corner) will change accordingly. Note that at the top of this event window, there are two edit boxes showing the currently selected time and suggested event type (class). 
 
 ### Add a new event 
-You can click at the trace window to label your interested instant. This instant will be reported in the edit boxes at the top of the event window. A suggested event type (class) will be given as well. If you want to add this instant and its associated event type (class) to the event list, simply add the "Add to labeled events" button.
+You can click at the trace window to label your interested instant. This instant will be reported in the edit box at the top of the event window. A suggested event type (class) will be given as well. If you want to add this instant and its associated event type (class) to the event list, simply add the "Add to labeled events" button.
+
+Note that duplicated entry (the combination of time instant AND event type (class)) will NOT be added.
 
 You can assign any event type (class) associated with the an instant by manually edit the edit boxes at the top of the event window.
 
