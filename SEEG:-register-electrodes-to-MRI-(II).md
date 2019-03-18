@@ -43,5 +43,12 @@ However, you may find that window showing MRI slices did not update slices as yo
 The locations of all contacts of electrodes were random then they were created in the GUI. Now we need to perform the registration. Let's start by register the first contact "1". First click the "1" contact in the contact list box. At the same time also **uncheck** the box locking between the selected contact and MRI slice window. Now, at the MRI slice window, you can click among three orthogonal slices to find the location of this contact. 
 You do not need to worry too much about weather it is the location of the "1" contact or "2". We can adjust it easily later.
 Here is the what we found as the tentative location of contact "1" in the electrode "sT". Note that in brain surface window, the selected location will be also indicated by a cyan/magenta circle.
-**NOTE**: the difference between the cyan and magenta circle in the brain surface window is that the magenta circle indicates the location on the brain surface closest to the selected location in MRI slices window. The cyan circle indicates the location on the brain surface closest to the selected location in MRI slices window.
- 
+
+**NOTE**: Both cyan and magenta circles in the brain surface window indicate the location on the brain surface closest to the selected location in MRI slices window. These two circles should overlap here.
+
+**NOTE**: In the MRI slice window, there are cyan circle "o" and magenta cross "x". "x" indicates the clicked location on MRI slices. "o" indicates the location on brain surface (pial surface in this example) closest the clicked location on MRI slices. They may differ between each other. 
+
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/seeg_register_add_electrode_after4.png]]
+
+Click the "G" button at the lower right corner of the contact list box. This will align the first contact in electrode "sT" to the selected location in the MRI slice window. Thus we complete the rough registration of the first contact.
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/seeg_register_add_electrode_after5.png]]
