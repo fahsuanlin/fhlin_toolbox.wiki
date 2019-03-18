@@ -2,10 +2,10 @@
 
 Here are further steps to use a graphical user interface (GUI) in Matlab to facilitate the process of obtaining 3D coordinates of SEEG electrode contacts.
 
+## Step 6: load the data and start the process in Matlab
 ```
+etc_render_fsbrain('surf','inflated','hemi','rh','subject','s036_post','vol',mri_post,'vol_pre_xfm',inv(xfm)*mri.vox2ras*inv(mri_post.vox2ras),'talxfm',(talxfm),'alpha',0.03,'surf','pial');
+```
+This process will start a window showing the right hemisphere pial surface in almost-transparent texture. This texture was meant to make the following visualization of electrodes and contacts easier.
 
-## Step 6: enable electrode contact registration dialog
-```
-etc_render_fsbrain('surf','inflated','hemi','lh','subject','s015_post','vol',mri_post,'vol_pre_xfm',inv(xfm)*mri.vox2ras*inv(mri_post.vox2ras),'talxfm',(talxfm));
-view(-90,30);
-```
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/seeg_register_init.png]]
