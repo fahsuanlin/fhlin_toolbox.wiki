@@ -16,3 +16,9 @@ Now click "e" in the brain surface window, a GUI window about electrodes and con
 
 [[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/seeg_register_electrode_contact_adjust_gui.png]]
 
+## Step 7: add a new electrode
+Click the "+" button next to the electrode list box at the upper left part of electrodes and contacts adjustment GUI. It will bring up another dialog box to ask for information about the new electrode to be included in the analysis. This includes the name of the electrode, the number of contacts in this electrode (default value: 8), and the spacing between neighboring contacts (in millimeter; default value: 5) in this electrode. This example uses the name "sT" for the new electrode.
+
+**NOTE **: The name for the electrode cannot be empty. It cannot duplicate the name of other electrodes, either.
+
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/seeg_register_add_electrode.png]]
