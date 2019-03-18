@@ -19,7 +19,7 @@ Now click "e" in the brain surface window, a GUI window about electrodes and con
 ## Step 7: add a new electrode
 Click the "+" button next to the electrode list box at the upper left part of electrodes and contacts adjustment GUI. It will bring up another dialog box to ask for information about the new electrode to be included in the analysis. This includes the name of the electrode, the number of contacts in this electrode (default value: 8), and the spacing between neighboring contacts (in millimeter; default value: 5) in this electrode. This example uses the name "sT" for the new electrode. 
 
-**NOTE **: The name for the electrode cannot be empty. It cannot duplicate the name of other electrodes, either.
+** NOTE **: The name for the electrode cannot be empty. It cannot duplicate the name of other electrodes, either.
 
 [[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/seeg_register_add_electrode.png]]
 
@@ -34,6 +34,6 @@ Now you can click other contacts. The location of that contact in the brain surf
 
 However, you may find that window showing MRI slices did not update slices as you click new contact. To link between the window showing MRI slices and the electrode contacts, you need to check the small box at the upper right corner of the contact list box. Now click "5" in the contact list box again, the MRI slices will be updated.
 
-**NOTE **: The check box at the upper right corner of the contact list box links (and un-links) the selected electrode contact in the brain surface window and MRI slice window. Sometimes you may want to keep both unlinked during the electrode contact registration process (see below).
+** NOTE **: The check box at the upper right corner of the contact list box links (and un-links) the selected electrode contact in the brain surface window and MRI slice window. Sometimes you may want to keep both unlinked during the electrode contact registration process (see below).
 
 [[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/seeg_register_add_electrode_after3.png]]
