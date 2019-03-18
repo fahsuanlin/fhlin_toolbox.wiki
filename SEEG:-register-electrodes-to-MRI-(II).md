@@ -8,4 +8,6 @@ etc_render_fsbrain('surf','inflated','hemi','rh','subject','s036_post','vol',mri
 ```
 This process will start a window showing the right hemisphere pial surface in almost-transparent texture. This texture was meant to make the following visualization of electrodes and contacts easier.
 
+Clicking anywhere in the brain will evoke another window showing 3D MRI orthogonal slices. In the window showing the 3D brain model, click "w" will bring up another window showing coordinates of the clicked location.
+
 [[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/seeg_register_init.png]]
