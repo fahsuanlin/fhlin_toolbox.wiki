@@ -1,6 +1,6 @@
 # SEEG: register electrodes to MRI
 
-We use brain volumes and surfaces reconstructed by FreeSufer to visualize and check the coordinates of electrodes in SEEG experiment. Because the MRI taken after electrode implantation can be quite distorted, we rely on the MRI before electrode implantation to get the accurate location. The example script can be [download here](https://drive.google.com/open?id=1vi45llm326fmjTUF2auN2mq7X4IKk70e).
+We use brain volumes and surfaces reconstructed by FreeSufer to visualize and check the coordinates of electrodes in SEEG experiment. Because the MRI taken after electrode implantation can be quite distorted, we rely on the MRI before electrode implantation to get the accurate location. The example script can be [downloaded here](https://drive.google.com/open?id=1vi45llm326fmjTUF2auN2mq7X4IKk70e).
 
 [[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/sEEG_register_electrodes.png]]
 
