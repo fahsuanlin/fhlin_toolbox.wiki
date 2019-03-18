@@ -8,7 +8,7 @@ etc_render_fsbrain('surf','inflated','hemi','rh','subject','s036_post','vol',mri
 ```
 This process will start a window showing the right hemisphere pial surface in almost-transparent texture. This texture was meant to make the following visualization of electrodes and contacts easier.
 
-Clicking anywhere in the brain will evoke another window showing 3D MRI orthogonal slices. In the window showing the 3D brain model (we call it "brain surface window in the following description), click "w" will bring up another window showing coordinates of the clicked location.
+Clicking anywhere in the brain will evoke another window showing 3D MRI orthogonal slices (we call it "MRI slice window" in the following description). In the window showing the 3D brain model (we call it "brain surface window" in the following description), click "w" will bring up another window showing coordinates of the clicked location.
 
 [[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/seeg_register_init.png]]
 
@@ -28,6 +28,12 @@ Now click any of the contact in the list box will bring an electrode with 8 cont
 
 [[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/seeg_register_add_electrode_after.png]]
 
-Now you can click other contacts. The location of that contact in the brain surface will be updated by showing the new location of the green ball.
+Now you can click other contacts. The location of that contact in the brain surface will be updated by showing the new location of the green ball. Here is the result of clicking the 5th contact.
 
 [[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/seeg_register_add_electrode_after2.png]]
+
+However, you may find that window showing MRI slices did not update slices as you click new contact. To link between the window showing MRI slices and the electrode contacts, you need to check the small box at the upper right corner of the contact list box. Now click "5" in the contact list box again, the MRI slices will be updated.
+
+**NOTE **: The check box at the upper right corner of the contact list box links (and un-links) the selected electrode contact in the brain surface window and MRI slice window. Sometimes you may want to keep both unlinked during the electrode contact registration process (see below).
+
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/seeg_register_add_electrode_after3.png]]
