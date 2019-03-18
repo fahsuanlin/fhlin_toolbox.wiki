@@ -28,3 +28,6 @@ Now click any of the contact in the list box will bring an electrode with 8 cont
 
 [[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/seeg_register_add_electrode_after.png]]
 
+Now you can click other contacts. The location of that contact in the brain surface will be updated by showing the new location of the green ball.
+
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/seeg_register_add_electrode_after2.png]]
