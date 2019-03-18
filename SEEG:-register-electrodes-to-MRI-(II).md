@@ -37,3 +37,11 @@ However, you may find that window showing MRI slices did not update slices as yo
 **NOTE**: The check box at the upper right corner of the contact list box links (and un-links) the selected electrode contact in the brain surface window and MRI slice window. Sometimes you may want to keep both unlinked during the electrode contact registration process (see below).
 
 [[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/seeg_register_add_electrode_after3.png]]
+
+## Step 8: register one contact of an electrode
+
+The locations of all contacts of electrodes were random then they were created in the GUI. Now we need to perform the registration. Let's start by register the first contact "1". First click the "1" contact in the contact list box. At the same time also **uncheck** the box locking between the selected contact and MRI slice window. Now, at the MRI slice window, you can click among three orthogonal slices to find the location of this contact. 
+You do not need to worry too much about weather it is the location of the "1" contact or "2". We can adjust it easily later.
+Here is the what we found as the tentative location of contact "1" in the electrode "sT". Note that in brain surface window, the selected location will be also indicated by a cyan/magenta circle.
+**NOTE**: the difference between the cyan and magenta circle in the brain surface window is that the magenta circle indicates the location on the brain surface closest to the selected location in MRI slices window. The cyan circle indicates the location on the brain surface closest to the selected location in MRI slices window.
+ 
