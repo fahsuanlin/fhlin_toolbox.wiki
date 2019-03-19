@@ -95,3 +95,6 @@ sT_6	94	135	116		35	-24	8
 sT_7	94	131	113		34	-27	13		
 sT_8	95	127	110		33	-30	18	
 ```
+
+## Step 12: register other electrodes
+To register more electrodes, please go to step 7 by first adding another new electrode and then registering its first and other contacts. In fact, if you want to delete an electrode and its contacts, you can also achieve this by clicking the "-" button next to the electrode list box.
