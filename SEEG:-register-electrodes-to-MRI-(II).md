@@ -44,7 +44,7 @@ The locations of all contacts of electrodes were random then they were created i
 You do not need to worry too much about weather it is the location of the "1" contact or "2". We can adjust it easily later.
 Here is the what we found as the tentative location of contact "1" in the electrode "sT". Note that in brain surface window, the selected location will be also indicated by a cyan/magenta circle.
 
-**NOTE**: Both cyan and magenta circles in the brain surface window indicate the location on the brain surface closest to the selected location in MRI slices window. These two circles should overlap here.
+**NOTE**: In the brain surface window, there are cyan and magenta points. The magenta point indicates the clicked location on MRI slices. The cyan point indicates the location on brain surface (pial surface in this example) closest the clicked location on MRI slices. They may differ between each other. 
 
 **NOTE**: In the MRI slice window, there are cyan circle "o" and magenta cross "x". "x" indicates the clicked location on MRI slices. "o" indicates the location on brain surface (pial surface in this example) closest the clicked location on MRI slices. They may differ between each other. 
 
