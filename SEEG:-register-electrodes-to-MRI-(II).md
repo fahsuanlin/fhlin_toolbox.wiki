@@ -52,3 +52,13 @@ Here is the what we found as the tentative location of contact "1" in the electr
 
 Click the "G" button at the lower right corner of the contact list box. This will align the first contact in electrode "sT" to the selected location in the MRI slice window. Thus we complete the rough registration of the first contact.
 [[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/seeg_register_add_electrode_after5.png]]
+
+## Step 9: register another contact of the chosen electrode
+
+After deciding the location of one contact of an electrode, we need to "rotate around" its location to align other contacts. This is done by enabling the "R" check box at the bottom of the contact list box. After doing this, the rotation of the electrode will be around this chosen contact "1". 
+
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/seeg_register_add_electrode_after6.png]]
+
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/seeg_register_add_electrode_after7.png]]
+
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/seeg_register_add_electrode_after8.png]]
