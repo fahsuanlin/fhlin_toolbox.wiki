@@ -77,3 +77,21 @@ If you are not happy about the location, you should go back to the last step to 
 Now one thing may concern you: while the electrode location seems right, the contact numbers may not be correct. In other words, you may find that the location of contact 3 should be contact 2 (or 1). In such a case, you will need the help of "move along the electrode", which are two buttons of three arrow ("<<<" and ">>>"). Clicking these two arrows can push in or out the electrode incrementally. So you can adjust contact locations without changing the electrode orientation.
 
 [[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/seeg_register_add_electrode_after9.png]]
+
+## Step 11: export the contact coordinates 
+When everything looks fine, you can export the coordinate of the contact by clicking the "report" button at the lower right corner of the GUI. This will report the coordinates of contacts as follow. The Talairach coordinates are reported because we have provided the Talairach transformation matrix at the very beginning.
+
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/seeg_register_add_electrode_after10.png]]
+
+```
+the closest voxel to the clicked surface voxel MNI305 coordinate = (36 -24 9)
+name	x(mm)	y(mm)	z(mm)		tal_x(mm)	tal_y(mm)	tal_z(mm)		
+sT_1	91	153	133		38	-4	-15		
+sT_2	91	150	129		38	-9	-11		
+sT_3	92	146	126		37	-12	-6		
+sT_4	93	142	123		36	-16	-1		
+sT_5	93	138	119		36	-20	4		
+sT_6	94	135	116		35	-24	8		
+sT_7	94	131	113		34	-27	13		
+sT_8	95	127	110		33	-30	18	
+```
