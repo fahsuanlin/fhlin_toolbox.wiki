@@ -8,7 +8,7 @@ Here are some examples to use functions/scripts in my toolbox. These examples re
 
 -causality modeling using auto-regressive modeling: [ARfit](https://www.mathworks.com/matlabcentral/mlc-downloads/downloads/submissions/174/versions/1/previews/index.html)
 
-Please let me know if there is any bug.
+Please [let me know](mailto:fhlin@sri.utoronto.ca) if there is any bug.
 
 [[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/fs_render_dec2014.png]]
 [[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/fs_render_dec2014_b.png]]
