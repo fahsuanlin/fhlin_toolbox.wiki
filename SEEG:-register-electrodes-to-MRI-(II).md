@@ -84,17 +84,18 @@ When everything looks fine, you can export the coordinate of the contact by clic
 [[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/seeg_register_add_electrode_after10.png]]
 
 ```
-the closest voxel to the clicked surface voxel MNI305 coordinate = (36 -24 9)
-name	x(mm)	y(mm)	z(mm)		tal_x(mm)	tal_y(mm)	tal_z(mm)		
-sT_1	91	153	133		38	-4	-15		
-sT_2	91	150	129		38	-9	-11		
-sT_3	92	146	126		37	-12	-6		
-sT_4	93	142	123		36	-16	-1		
-sT_5	93	138	119		36	-20	4		
-sT_6	94	135	116		35	-24	8		
-sT_7	94	131	113		34	-27	13		
-sT_8	95	127	110		33	-30	18	
+name	row	col	sli		tal_x(mm)	tal_y(mm)	tal_z(mm)		
+sT_1	89	149	133		40	-4	-10		
+sT_2	90	146	130		39	-8	-6		
+sT_3	90	143	126		39	-12	-2		
+sT_4	91	139	122		38	-17	3		
+sT_5	92	136	118		37	-21	7		
+sT_6	92	133	115		37	-25	11		
+sT_7	93	129	111		35	-29	16		
+sT_8	93	126	107		35	-34	20	
 ```
+Columns 2 to 4 are the indices for the MRI volume. Columns 5 to 7 are Talairach coordinates.
+
 
 ## Step 12: register other electrodes
 To register more electrodes, please go to step 7 by first adding another new electrode and then registering its first and other contacts. In fact, if you want to delete an electrode and its contacts, you can also achieve this by clicking the "-" button next to the electrode list box.
