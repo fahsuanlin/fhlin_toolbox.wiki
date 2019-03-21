@@ -103,3 +103,7 @@ If you click the "save" button, these coordinates will be saved to *two* files. 
 
 ## Step 12: register other electrodes
 To register more electrodes, please go to step 7 by first adding another new electrode and then registering its first and other contacts. In fact, if you want to delete an electrode and its contacts, you can also achieve this by clicking the "-" button next to the electrode list box.
+
+You can also load the electrodes that have been registered and saved in a Matlab file. To do thin, you can click the "l" button next to the electrode list box. It will bring you a file dialog box to choose the corresponding Matlab data file. Selecting the file with a variable "electrode" in it (with other fields properly stored; like the one saved in Step 11) can bring you all electrodes to you right away. 
+
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/seeg_register_add_electrode_after11.png]]
