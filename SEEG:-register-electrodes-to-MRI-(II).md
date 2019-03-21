@@ -64,18 +64,18 @@ After deciding the location of one contact of an electrode, we need to "rotate a
 
 [[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/seeg_register_add_electrode_after6.png]]
 
-Next, go to MRI slice window and click around to find another contact of the selected electrode. You search around until you find the location of another contact of the electrode "sT". In this process, you will find that whenever you click one point in the MRI slice window, there will be a cyan/magenta circle in the brain surface window. 
+Next, go to MRI slice window and click around to find another contact of the selected electrode. You search around until you find the location of another contact of the electrode "T". In this process, you will find that whenever you click one point in the MRI slice window, there will be a magenta circle in the brain surface window. 
 
 [[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/seeg_register_add_electrode_after7.png]]
 
-Now, your job is to use the buttons to rotate ("<<" for counter-clockwise rotation and ">>" for clockwise rotation; indicated by red arrows) and shift all contacts in the electrode. As you have checked "R" check box, now the rotation shall be applied with respect to the first contact. At the same time, you can also move the whole electrode around by clicking four buttons indicating moving in four directions ("<", ">", "v", and "^"; indicated by red arrows). In this process, you can use the rotation button in the brain surface window to visualize the cyan/magenta circle as you move/rotate around. You do this repetitively until you find that one contact of the electrode coincide with the cyan/magenta circle. This indicates that the electrode is "almost" registered.
+Now, your job is to use the buttons to rotate ("<<" for counter-clockwise rotation and ">>" for clockwise rotation; indicated by red arrows) and shift all contacts in the electrode. As you have checked "R" check box, now the rotation shall be applied with respect to the first contact. At the same time, you can also move the whole electrode around by clicking four buttons indicating moving in four directions ("<", ">", "v", and "^"; indicated by red arrows). In this process, you can use the rotation button in the brain surface window to visualize the magenta circle as you move/rotate around. You do this repetitively until you find that one contact of the electrode coincide with the magenta circle. This indicates that the electrode is "almost" registered.
 
 **NOTE**: You can change the number between two rotation buttons to change the incremental rotation angle (in degree). You can also change the number at the center of four shift buttons to change the incremental shift distance (in millimeter).
 
 [[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/seeg_register_add_electrode_after8.png]]
 
 ## Step 10: check all contacts in the electrode
-Now it is time to check the locations of all contacts in the electrode. Remember to check the box at the upper right corner of the contact list box to link between the contact location and MRI slice window. Now you can click individual contacts in the contact list box. Its location within MRI slices will be indicated by the pink "x" there (the cyan "o" again indicates the nearest brain surface (pial) boundary). 
+Now it is time to check the locations of all contacts in the electrode. Remember to check the box at the upper right corner of the contact list box to link between the contact location and MRI slice window. Now you can click individual contacts in the contact list box. Its location within MRI slices will be indicated by the pink "x" there. 
 
 If you are not happy about the location, you should go back to the last step to use rotation (with respective a specific contact by selecting the contact and clicking the "R" check box) and shift buttons to adjust the locations of the electrode and its contacts. 
 
