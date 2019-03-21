@@ -107,3 +107,7 @@ To register more electrodes, please go to step 7 by first adding another new ele
 You can also load the electrodes that have been registered and saved in a Matlab file. To do thin, you can click the "l" button next to the electrode list box. It will bring you a file dialog box to choose the corresponding Matlab data file. Selecting the file with a variable "electrode" in it (with other fields properly stored; like the one saved in Step 11) can bring you all electrodes to you right away. 
 
 [[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/seeg_register_add_electrode_after11.png]]
+
+**NOTE**: You can adjust the transparency of the brain surface for better illustration. The figure shown below had 10 electrodes and 78 contacts registered. 
+
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/seeg_register_add_electrode_after12.png]]
