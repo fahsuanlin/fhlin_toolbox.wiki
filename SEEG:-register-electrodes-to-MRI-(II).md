@@ -84,18 +84,17 @@ When everything looks fine, you can export the coordinate of the contact by clic
 [[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/seeg_register_add_electrode_after10.png]]
 
 ```
-name	row	col	sli		tal_x(mm)	tal_y(mm)	tal_z(mm)		
-sT_1	89	149	133		40	-4	-10		
-sT_2	90	146	130		39	-8	-6		
-sT_3	90	143	126		39	-12	-2		
-sT_4	91	139	122		38	-17	3		
-sT_5	92	136	118		37	-21	7		
-sT_6	92	133	115		37	-25	11		
-sT_7	93	129	111		35	-29	16		
-sT_8	93	126	107		35	-34	20	
+name	C	R	S		tal_x(mm)	tal_y(mm)	tal_z(mm)		
+T_1	92	143	107		38	-36	-1		
+T_2	87	144	106		43	-37	-2		
+T_3	82	144	106		48	-37	-2		
+T_4	77	145	106		53	-37	-3		
+T_5	72	145	106		58	-37	-3		
+T_6	68	146	105		62	-39	-4		
 ```
-Columns 2 to 4 are the indices for the MRI volume. Columns 5 to 7 are Talairach coordinates.
+Columns 2 to 4 are the column (C), row (R), and slice (S) indices for the MRI volume. Columns 5 to 7 are Talairach coordinates.
 
+If you click the "save" button, these coordinates will be saved to *two* files. One is pure text (.txt) and the other is Matlab data (*.mat). The file name will be like "electrode_MMDDYY_HHmmSS.txt" and "electrode_MMDDYY_HHmmSS.mat". MMDDYY_HHmmSS are month (MM), day (DD), year (YY), hours (HH), minute (mm), and second (SS) when the button is pressed. You can load these files for subsequent analysis.
 
 ## Step 12: register other electrodes
 To register more electrodes, please go to step 7 by first adding another new electrode and then registering its first and other contacts. In fact, if you want to delete an electrode and its contacts, you can also achieve this by clicking the "-" button next to the electrode list box.
