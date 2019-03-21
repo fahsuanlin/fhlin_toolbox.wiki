@@ -17,7 +17,7 @@ Now click "e" in the brain surface window, a GUI window about electrodes and con
 [[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/seeg_register_electrode_contact_adjust_gui.png]]
 
 ## Step 7: add a new electrode
-Click the "+" button next to the electrode list box at the upper left part of electrodes and contacts adjustment GUI. It will bring up another dialog box to ask for information about the new electrode to be included in the analysis. This includes the name of the electrode, the number of contacts in this electrode (default value: 8), and the spacing between neighboring contacts (in millimeter; default value: 5) in this electrode. This example uses the name "sT" for the new electrode. 
+Click the "+" button next to the electrode list box at the upper left part of electrodes and contacts adjustment GUI. It will bring up another dialog box to ask for information about the new electrode to be included in the analysis. This includes the name of the electrode, the number of contacts in this electrode (default value: 8), and the spacing between neighboring contacts (in millimeter; default value: 5) in this electrode. This example uses the name "T" for the new electrode with 6 contacts. 
 
 **NOTE**: The name for the electrode cannot be empty. It cannot duplicate the name of other electrodes, either.
 
@@ -34,19 +34,24 @@ Now you can click other contacts. The location of that contact in the brain surf
 
 However, you may find that window showing MRI slices did not update slices as you click new contact. To link between the window showing MRI slices and the electrode contacts, you need to check the small box at the upper right corner of the contact list box. Now click "5" in the contact list box again, the MRI slices will be updated.
 
-**NOTE**: The check box at the upper right corner of the contact list box links (and un-links) the selected electrode contact in the brain surface window and MRI slice window. Sometimes you may want to keep both unlinked during the electrode contact registration process (see below).
+**NOTE**: The check box at the upper right corner of the contact list box links (and un-links) the selected electrode contact in the brain surface window and MRI slice window. Sometimes you may want to keep both un-linked during the electrode contact registration process (see below).
+
+Here we also un-check the "mark the nearest brain surface" option. So we can focus on the location of mouse click, which will be indicated by magenta "x" and circle in MRI slice and brain surface window, respectively.
+
+**NOTE**: In the brain surface window, there can be cyan and magenta points. The magenta point indicates the clicked location on MRI slices. The cyan point indicates the location on brain surface (pial surface in this example) closest the clicked location on MRI slices. They may differ between each other. 
+
+**NOTE**: In the MRI slice window, there can be cyan circle "o" and magenta cross "x". "x" indicates the clicked location on MRI slices. "o" indicates the location on brain surface (pial surface in this example) closest the clicked location on MRI slices. They may differ between each other. 
 
 [[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/seeg_register_add_electrode_after3.png]]
 
 ## Step 8: register one contact of an electrode
 
 The locations of all contacts of electrodes were random then they were created in the GUI. Now we need to perform the registration. Let's start by register the first contact "1". First click the "1" contact in the contact list box. At the same time also **uncheck** the box locking between the selected contact and MRI slice window. Now, at the MRI slice window, you can click among three orthogonal slices to find the location of this contact. 
+
 You do not need to worry too much about weather it is the location of the "1" contact or "2". We can adjust it easily later.
-Here is the what we found as the tentative location of contact "1" in the electrode "sT". Note that in brain surface window, the selected location will be also indicated by a cyan/magenta circle.
+Here is the what we found as the tentative location of contact "1" in the electrode "T". Note that in brain surface window, the selected location will be also indicated by a cyan/magenta circle.
 
-**NOTE**: In the brain surface window, there are cyan and magenta points. The magenta point indicates the clicked location on MRI slices. The cyan point indicates the location on brain surface (pial surface in this example) closest the clicked location on MRI slices. They may differ between each other. 
 
-**NOTE**: In the MRI slice window, there are cyan circle "o" and magenta cross "x". "x" indicates the clicked location on MRI slices. "o" indicates the location on brain surface (pial surface in this example) closest the clicked location on MRI slices. They may differ between each other. 
 
 [[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/seeg_register_add_electrode_after4.png]]
 
