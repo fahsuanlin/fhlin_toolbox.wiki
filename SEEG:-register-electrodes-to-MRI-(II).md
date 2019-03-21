@@ -49,13 +49,13 @@ Here we also un-check the "mark the nearest brain surface" option. So we can foc
 The locations of all contacts of electrodes were random then they were created in the GUI. Now we need to perform the registration. Let's start by register the first contact "1". First click the "1" contact in the contact list box. At the same time also **uncheck** the box locking between the selected contact and MRI slice window. Now, at the MRI slice window, you can click among three orthogonal slices to find the location of this contact. 
 
 You do not need to worry too much about weather it is the location of the "1" contact or "2". We can adjust it easily later.
-Here is the what we found as the tentative location of contact "1" in the electrode "T". Note that in brain surface window, the selected location will be also indicated by a cyan/magenta circle.
-
+Here is the what we found as the tentative location of contact "1" in the electrode "T". Note that in brain surface window, the selected location will be also indicated by a magenta circle.
 
 
 [[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/seeg_register_add_electrode_after4.png]]
 
-Click the "G" button at the lower right corner of the contact list box. This will align the first contact in electrode "sT" to the selected location in the MRI slice window. Thus we complete the rough registration of the first contact.
+Click the "G" button at the lower right corner of the contact list box. This will align the first contact in electrode "T" to the selected location in the MRI slice window. Thus we complete the rough registration of the first contact.
+
 [[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/seeg_register_add_electrode_after5.png]]
 
 ## Step 9: register another contact of the chosen electrode
