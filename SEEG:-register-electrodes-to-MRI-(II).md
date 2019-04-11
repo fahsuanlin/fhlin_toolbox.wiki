@@ -84,12 +84,14 @@ Now one thing may concern you: while the electrode location seems right, the con
 [[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/seeg_register_add_electrode_after9.png]]
 
 ## Step 11: export the contact coordinates 
-When everything looks fine, you can export the coordinate of the contact by clicking the "report" button at the lower right corner of the GUI. This will report the coordinates of contacts as follow. The Talairach coordinates are reported because we have provided the Talairach transformation matrix at the very beginning.
+When everything looks fine, you can export the coordinate of the contact by clicking the "report" button at the lower right corner of the GUI. This will report the coordinates of contacts as follow. The MNI305 coordinates are reported because we have provided the MNI(Talairach) transformation matrix at the very beginning.
+
+**NOTE** The "Talarich" transformation in FreeSurfer actually maps a brain to the MNI305 template.
 
 [[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/seeg_register_add_electrode_after10.png]]
 
 ```
-name	C	R	S		tal_x(mm)	tal_y(mm)	tal_z(mm)		
+name	C	R	S		 MNI_x(mm)	MNI_y(mm)	MNI_z(mm)		
 T_1	92	143	107		38	-36	-1		
 T_2	87	144	106		43	-37	-2		
 T_3	82	144	106		48	-37	-2		
@@ -97,7 +99,7 @@ T_4	77	145	106		53	-37	-3
 T_5	72	145	106		58	-37	-3		
 T_6	68	146	105		62	-39	-4		
 ```
-Columns 2 to 4 are the column (C), row (R), and slice (S) indices for the MRI volume. Columns 5 to 7 are Talairach coordinates.
+Columns 2 to 4 are the column (C), row (R), and slice (S) indices for the MRI volume. Columns 5 to 7 are MNI305 coordinates.
 
 If you click the "save" button, these coordinates will be saved to *two* files. One is pure text (.txt) and the other is Matlab data (*.mat). The file name will be like "electrode_MMDDYY_HHmmSS.txt" and "electrode_MMDDYY_HHmmSS.mat". MMDDYY_HHmmSS are month (MM), day (DD), year (YY), hours (HH), minute (mm), and second (SS) when the button is pressed. You can load these files for subsequent analysis.
 
