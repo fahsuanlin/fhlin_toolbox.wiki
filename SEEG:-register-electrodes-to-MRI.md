@@ -6,8 +6,9 @@ We use brain volumes and surfaces reconstructed by FreeSufer to visualize and ch
 
 ## Step 1: co-register between MRI **before** and **after** surgery
 Here we use `bbregister` in FreeSurfer for this registration. Of course, this is only done **OUTSIDE** Matlab on MAC/Linux.
+We assume that the goal is to align MRI for subject "s015", who had two separate FreeSurfer reconstructions based on per-surgery and post-surgery T1 MRI. The pre-surgery and post-surgery FreeSurfer reconstructions were at "s015" and "s015_post", respectively.
 
-**NOTE 1**: make sure that you source the FreeSurfer environment and set the environment variable `SUBJECTS_DIR` correctly before running the following commands.
+**NOTE 1**: Make sure that you source the FreeSurfer environment and set the environment variable `SUBJECTS_DIR` correctly before running the following commands.
 
 ```
 $ cd /My/path/to/subjects/s015_post/tmp
