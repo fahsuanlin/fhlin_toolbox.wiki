@@ -10,7 +10,7 @@ We assume that the goal is to align MRI for subject "s015", who had two separate
 
 **NOTE 1**: Make sure that you source the FreeSurfer environment and set the environment variable `SUBJECTS_DIR` correctly before running the following commands.
 
-Now we go to the ### post-surgery ### directory to get a registration matrix.
+Now we go to the ###post-surgery### directory to get a registration matrix.
 ```
 $ cd /My/path/to/subjects/s015_post/tmp
 $ bbregister --s s015 --mov ../mri/orig.mgz --init-rr --reg register.dat --t1
