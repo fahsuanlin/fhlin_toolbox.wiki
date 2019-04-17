@@ -11,8 +11,14 @@ Here we use `bbregister` in FreeSurfer for this registration. Of course, this is
 
 ```
 $ cd /My/path/to/subjects/s015_post/tmp
-$ bbregister --s s015 --mov ../mri/orig.mgz --init-fsl --reg register.dat --t1
+$ bbregister --s s015 --mov ../mri/orig.mgz --init-rr --reg register.dat --t1
 ```
+
+You can use the following command to check the registration (by using FreeView)
+```
+tkregisterfv --mov ../mri/orig.mgz --reg register.dat --surf
+```
+
 Everything below is done within Matlab.
 
 **NOTE 2**: make sure that you are allowed to write files at the local directory. If not, try the following:
