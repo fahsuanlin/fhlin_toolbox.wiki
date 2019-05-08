@@ -26,7 +26,7 @@ Everything below is done within Matlab.
 **NOTE 2**: make sure that you are allowed to write files at the local directory. If not, try the following:
 
 ```
-$ bbregister --s s015 --mov ../mri/orig.mgz --init-fsl --reg /tmp/register.dat --t1
+$ bbregister --s s015 --mov ../mri/orig.mgz --init-rr --reg /tmp/register.dat --t1
 ```
 This will output the `register.dat` to `/tmp`.
 
