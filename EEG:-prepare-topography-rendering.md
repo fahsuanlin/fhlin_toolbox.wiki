@@ -1,4 +1,15 @@
 # EEG: prepare topography rendering
+
+## 1. prepare a Matlab data file
+
+Use this script to show a head surface, where electrodes will be manually registered on the scalp. The electrodes are named in the variable "electrode" in the script. This script generates a Matlab mat file `toposcalp_prep.mat`.
+
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/eeg_topo_prepre_init.png]]
+
+
+## 2. Enable the electrode regisration GUI
+
+
 Here we show steps to prepare the source space, to create boundary surfaces, to co-register EEG electrodes over a head, and to calculate the forward solution for EEG source modeling. Estimation of EEG source currents using the minimum-norm estimate (MNE) is also described in the bottom of this page.
 
 Here we use a subject `180322_PYW` as the example. FreeSurfer reconstruction of the subject's MRI (into different surfaces and volumes) and MNE packages are needed. The FreeSurfer reconstruction for `180322_PYW` can be downloaded [here](https://drive.google.com/open?id=1F1B3GHrLaqePIZVH8NsXO65d8mgjpvPs).
