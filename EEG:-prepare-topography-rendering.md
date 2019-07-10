@@ -15,8 +15,10 @@ Over the figure, press 'b' to enable the electrode registration GUI.
 
 Click the button "l" to load a variable `electrode` into the GUI. Now the list box should include all electrodes.
 
-
 [[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/eeg_topo_prepare_reg2.png]]
 
+## 3. Register each electrode 
 
+Select one electrode to be registered. In this example, we choose "Cz". Then use the toolbox in the GUI to rotate the head model to a preferred view angle. Click the location of the electrode "Cz". Then click the "x" button in the registration GUI. Now electrode "Cz" is set at the clicked location.
 
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/eeg_topo_prepare_reg3.png]]
