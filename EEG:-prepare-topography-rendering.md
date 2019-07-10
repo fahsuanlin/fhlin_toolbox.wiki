@@ -23,7 +23,10 @@ Select one electrode to be registered. In this example, we choose "Cz". Then use
 
 [[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/eeg_topo_prepare_reg3.png]]
 
+** NOTE ** 
+
 Repeat the same procedure for other electrodes. Then all electrode should be registered.
+
 
 ## 4. Export registered electrodes
 
