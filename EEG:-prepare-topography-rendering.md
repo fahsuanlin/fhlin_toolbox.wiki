@@ -23,7 +23,9 @@ Select one electrode to be registered. In this example, we choose "Cz". Then use
 
 [[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/eeg_topo_prepare_reg3.png]]
 
-** NOTE ** 
+**NOTE** In case you want to change the location of an already registered electrode, you first select that electrode from the list box. Then click the desired new location for that electrode in the head model. Finally, click the "x"  button in the registration GUI. The location of that electrode will move accordingly.
+
+**NOTE** You can also remove electrodes by first selecting an electrode in the list box and then clicking the "-" button in the registration GUI.
 
 Repeat the same procedure for other electrodes. Then all electrode should be registered.
 
