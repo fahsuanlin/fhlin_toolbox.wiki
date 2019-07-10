@@ -4,7 +4,7 @@
 
 Use this script to show a head surface, where electrodes will be manually registered on the scalp. The electrodes are named in the variable "electrode" in the script. This script generates a Matlab mat file `toposcalp_prep.mat`.
 
-[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/eeg_topo_prepre_init.png]]
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/eeg_topo_prepare_init.png]]
 
 
 ## 2. Enable the electrode regisration GUI
