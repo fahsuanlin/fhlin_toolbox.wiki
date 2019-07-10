@@ -1,13 +1,18 @@
 # EEG: prepare topography rendering
 
-## 1. prepare a Matlab data file
+## 1. Prepare a Matlab data file
 
-Use [[This script file](https://github.com/fahsuanlin/fhlin_toolbox/blob/master/scripts/toposcalp_prep.m)] to show a head surface, where electrodes will be manually registered on the scalp. The electrodes are named in the variable "electrode" in the script. This script generates a Matlab mat file `toposcalp_prep.mat`.
+Use [[this script file](https://github.com/fahsuanlin/fhlin_toolbox/blob/master/scripts/toposcalp_prep.m)] to show a head surface, where electrodes will be manually registered on the scalp. The electrodes are named in the variable "electrode" in the script. This script generates a Matlab mat file `toposcalp_prep.mat`.
 
 [[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/eeg_topo_prepare_init.png]]
 
 
-## 2. Enable the electrode regisration GUI
+## 2. Enable the electrode registration GUI
+
+Over the figure, press 'b' to enable the electrode registration GUI. 
+
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/eeg_topo_prepare_reg.png]]
+
 
 
 Here we show steps to prepare the source space, to create boundary surfaces, to co-register EEG electrodes over a head, and to calculate the forward solution for EEG source modeling. Estimation of EEG source currents using the minimum-norm estimate (MNE) is also described in the bottom of this page.
