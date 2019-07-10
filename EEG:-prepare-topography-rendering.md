@@ -31,19 +31,19 @@ Please consult the [Wiki page](https://github.com/fahsuanlin/fhlin_toolbox/wiki/
 
 ## calculate forward solution
 
-A forward solution is a linear transformation describing how nx3 sources (n location with 3 orthogonal components) generate EEG signal at p locations. So it is a 2D matrix of (p x 3n). With defined current source locations, boundary surfaces, and co-registered EEG electrodes, you can use [this forward solution calculation script](https://drive.google.com/open?id=1ibrO4kWbQtxkiWuoy6zKR7uewsHW3MYa) to calculate the forward solution.
+A forward solution is a linear transformation describing how nx3 sources (n location with three orthogonal components) generate EEG signal at p locations. So it is a 2D matrix of (p x 3n). With defined current source locations, boundary surfaces, and co-registered EEG electrodes, you can use [this forward solution calculation script](https://drive.google.com/open?id=1ibrO4kWbQtxkiWuoy6zKR7uewsHW3MYa) to calculate the forward solution.
 
-This forward solution solver was made possible by Dr. Matti Stenroos at the department of Neuroscience and Biomedical Engineering at Aalto University. It is based on a [published paper](http://journals.plos.org/plosone/article?id=10.1371/journal.pone.0159595). You may contact him to get necessary functions to make the script work.
+This forward solution solver was made possible by Dr. Matti Stenroos at the Department of Neuroscience and Biomedical Engineering at Aalto University. It is based on a [published paper](http://journals.plos.org/plosone/article?id=10.1371/journal.pone.0159595). You may contact him to get the necessary functions to make the script work.
 
 You may need to update the first few lines of the script:
 
-* `fwd_pre_file_name='fwd_prep_041018.mat';` It sets the preparation of the Matlab data file. See steps above.
+* `fwd_pre_file_name='fwd_prep_041018.mat';` It sets the preparation of the Matlab data file. See the steps above.
 
 * `fwd_file_name='fwd_041018.mat';` It sets the output file for the forward solution.
 
 ## calculate minimum-norm estimates (MNE) of neuronal current
 
-This [MNE script](https://drive.google.com/open?id=17dCjNTw8n6iJkMYQDQCz6a2pMaPYdoXD) will calculate the MNE of EEG responses. You may need to update the following 4 lines:
+This [MNE script](https://drive.google.com/open?id=17dCjNTw8n6iJkMYQDQCz6a2pMaPYdoXD) will calculate the MNE of EEG responses. You may need to update the following four lines:
 
 ```
 file_fwd='fwd_041018.mat';
@@ -51,7 +51,7 @@ file_bem='fwd_prep_041018.mat'; %including the source definition
 file_erp={'erp_avg_outside.mat';};
 output_stem={'mne_erp_avg_outside'};
 ```
-The first two lines sets the file names for the forward model and boundary surfaces. The third line specifies the location of the evoked response, which should include a structrue cell variable named `erp`. This structure should minimally have the following fields:
+The first two lines set the file names for the forward model and boundary surfaces. The third line specifies the location of the evoked response, which should include a structure cell variable named `erp`. This structure should minimally have the following fields:
 - `erp`: a 2D pxt matrix of p electrodes with t time points
 - `timeVec`: a 1D vector of timing of the evoked response in seconds
 
