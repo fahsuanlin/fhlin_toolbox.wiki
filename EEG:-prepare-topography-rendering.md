@@ -22,3 +22,11 @@ Click the button "l" to load a variable `electrode` into the GUI. Now the list b
 Select one electrode to be registered. In this example, we choose "Cz". Then use the toolbox in the GUI to rotate the head model to a preferred view angle. Click the location of the electrode "Cz". Then click the "x" button in the registration GUI. Now electrode "Cz" is set at the clicked location.
 
 [[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/eeg_topo_prepare_reg3.png]]
+
+Repeat the same procedure for other electrodes. Then all electrode should be registered.
+
+## 4. Export registered electrodes
+
+Click the "save" button in the registration GUI. A file dialog box appears. Choose "toposcalp_prep.mat" and the variable `verts_electrode_idx`, which was originally empty, will be replaced by all manually registered electrodes.
+
+Clicking the "export" button in the registration GUI will save the variable `verts_electrode_idx` in the working environment.
