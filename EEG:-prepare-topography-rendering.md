@@ -27,9 +27,13 @@ Select one electrode to be registered. In this example, we choose "Cz". Then use
 
 Repeat the same procedure for other electrodes. Then all electrode should be registered.
 
-
 ## 4. Export registered electrodes
 
 Click the "save" button in the registration GUI. A file dialog box appears. Choose "toposcalp_prep.mat" and the variable `verts_electrode_idx`, which was originally empty, will be replaced by all manually registered electrodes.
 
 Clicking the "export" button in the registration GUI will save the variable `verts_electrode_idx` in the working environment.
+
+## 5. Display registered electrodes
+
+Run [[the same script](https://github.com/fahsuanlin/fhlin_toolbox/blob/master/scripts/toposcalp_prep.m)] again. Suppose that now you have the electrodes registered and exported to the Matlab MAT file `toposcalp_prep.mat`. Now you should see the locations of those electrodes.
+
