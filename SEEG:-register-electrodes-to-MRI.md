@@ -57,6 +57,7 @@ talxfm=etc_read_xfm('file_xfm','/My/path/to/subjects/s015/mri/transforms/talaira
 
 ## Step 5: show MRI and check coordinates
 ```
-etc_render_fsbrain('surf','inflated','hemi','lh','subject','s015_post','vol',mri_post,'vol_pre_xfm',inv(xfm)*mri.vox2ras*inv(mri_post.vox2ras),'talxfm',(talxfm));
+etc_render_fsbrain('surf','orig','hemi','lh','subject','s015_post','vol',mri_post,'vol_pre_xfm',(mri.vox2ras)*inv(mri.tkrvox2ras)*inv(xfm)*(mri_post.tkrvox2ras)*inv(mri_post.vox2ras),'talxfm',(talxfm),'alpha',0.03);
+
 view(-90,30);
 ```
