@@ -7,11 +7,14 @@ Using these scripts, we can calculate both the magnitude and the phase of the ma
 [[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/b1sim_dc_array_circle32_ch10.png]]
 [[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/b1sim_dc_array_circle32_ch10_angle.png]]
 
+The relative position beteween the imaging slice and a 32-channel head coil array can be determined freely by coding as shown here.
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/b1sim_dc_array_circle32_field.png]]
+
 Here are plots of the magnitude and phase images for each RF coil in a 32-channel head coil array at a particular slice.
 [[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/b1sim_dc_array_circle32_slice30.png]]
 [[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/b1sim_dc_array_circle32_slice30_angle.png]]
 
-
+## Usage:
 [This script](https://drive.google.com/open?id=1KdlCwYQBIq0Xy12yWw8Qdy_un39iTr-O) calculates the quasi-static magnetic field given the spatial distribution of linear current filaments and FOV using Biot-Savart’s law. Additional codes are drawing the coil geometry, reading head geometry, and scaling values.
 
 [This script](https://drive.google.com/open?id=1cSqHz7gCvPqvQnGl74unbDnQY7dG6ekj) simulates and displays the B1 field for an 32-channel head array coil. The geometry of a 32-channel head coil array is defined in [here](https://drive.google.com/open?id=1uGt9GZ5qliXcWJwCKEFZlh9N5YK8ifx9).
