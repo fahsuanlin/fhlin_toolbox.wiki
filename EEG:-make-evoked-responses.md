@@ -24,7 +24,7 @@ flag_hp=    [1]; %high pass filtering at 0.1 Hz
 flag_aas=   [0]; %AAS for gradient artifact suppression
 flag_bcg=   [1]; %BCG artifact suppression
 ```
-* Here we set the evoked reponse with 0.2 s pre-stimulus baseline and 1.0 s post-stimulus duration.
+* Here we set the evoked response with 0.2 s pre-stimulus baseline and 1.0 s post-stimulus duration.
 ```
 erp_pre=0.2; %s; pre-stimulus interval
 erp_post=1.0; %s; post-stimulus interval
