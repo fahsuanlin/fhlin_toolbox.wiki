@@ -5,7 +5,7 @@ The multivariate [auto-regressive modeling toolbox (ARFIT)](http://climate-dynam
 ## Codes
 Please download all codes in this page here.
 
-The function etc_granger.m calculates the Granger causality values and the associated statistics
+The function [etc_granger.m](https://github.com/fahsuanlin/fhlin_toolbox/blob/master/etc_granger.m) calculates the Granger causality values and the associated statistics
 
 ## Examples
 
