@@ -3,7 +3,7 @@
 The multivariate [auto-regressive modeling toolbox (ARFIT)](http://climate-dynamics.org/software/#arfit) is very useful and has been extensively applied in many studies. Our codes are built on top of this toolbox.
 
 
-Here are plots of the dynamic Granger causality estimates for propagated spikes [[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/epilepsy_granger.png]]
+Here are plots of the dynamic Granger causality estimates for propagated spikes. [[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/epilepsy_granger.png]]
 
 ## Codes
 Please download all codes in this page [here](https://drive.google.com/open?id=12wpe_eEsY9rPOLRuSmGcHbI2Y155mEfF).
