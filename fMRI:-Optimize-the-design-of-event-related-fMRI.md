@@ -1,6 +1,6 @@
 These Matlab scripts will optimize the timing of the stimulus presence based on specified constraints (_e.g._, the TR of fMRI acquisition, the duration of the experiment, the minimal inter-stimulus-interval allowed, etc). The output can be either a text file or a Matlab data (.mat) file, either one of which can be further exported to other stimulus presentation software, such as Presentation or E-PRIME.
 
-Here is an example of the improvement of the "efficiency" of stimuli onsets in an event-related fMRI design. [[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/ex1-1.jpg]]
+Here is an example of the improvement of the "efficiency" of stimuli onsets in an event-related fMRI design.  [[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/ex1-1.jpg]]
 
 ## Codes
 
