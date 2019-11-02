@@ -7,7 +7,7 @@ Using these scripts, we can calculate both the magnitude and the phase of the ma
 [[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/b1sim_dc_array_circle32_ch10.png]]
 [[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/b1sim_dc_array_circle32_ch10_angle.png]]
 
-The relative position beteween the imaging slice and a 32-channel head coil array can be determined freely by coding as shown here.
+The relative position between the imaging slice and a 32-channel head coil array can be determined freely by coding as shown here.
 [[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/b1sim_dc_array_circle32_field.png]]
 
 Here are plots of the magnitude and phase images for each RF coil in a 32-channel head coil array at a particular slice.
