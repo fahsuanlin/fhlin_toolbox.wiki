@@ -1,6 +1,6 @@
-[Granger causality] (https://en.wikipedia.org/wiki/Granger_causality) is the method of inferring directional interaction between time series, which in the context of neuroimaging can be derived from statistical parametric mapping of fMRI/MEG/EEG measurements. Most Granger causality values are calculated using auto-regressive (AR) modeling of the time series. Here are some examples in Matlab.
+[Granger causality](https://en.wikipedia.org/wiki/Granger_causality) is the method of inferring directional interaction between time series, which in the context of neuroimaging can be derived from statistical parametric mapping of fMRI/MEG/EEG measurements. Most Granger causality values are calculated using auto-regressive (AR) modeling of the time series. Here are some examples in Matlab.
 
-The multivariate [auto-regressive modeling toolbox (ARFIT)] (http://climate-dynamics.org/software/#arfit) is very useful and has been extensively applied in many studies. Our codes are built on top of this toolbox.
+The multivariate [auto-regressive modeling toolbox (ARFIT)](http://climate-dynamics.org/software/#arfit) is very useful and has been extensively applied in many studies. Our codes are built on top of this toolbox.
 
 ## Codes
 Please download all codes in this page here.
