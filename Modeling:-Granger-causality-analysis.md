@@ -26,6 +26,6 @@ Here we generate dynamic bi-variate time series and calculate the dynamic Grange
 ```
 I is the coupling strength and it is set I=0.5 for strong influence. Such bi-variate time series is only active between time sample 300 and 600 among total 1000 samples. Other time instants are two white noises. Specifically, the final time series [X(t), Y(t)]^T is [X(t), Y(t)]^T = env(t).*[x(t), n(t)]^T + (1-env(t)).*[xn(t), yn(t)]^T, where env(t) is a time course with value close to 1 between sample 300 and 600 (sigmoidal ramping) and 0 else where. [xn(t) yn(t)]^T are white Gaussian noise with unit variance.
 
-The goal here is to estimate the appropriate window length and AR model order using the SURE metric, suggested by Lin et al (Human Brain Mapp 2009). Subsequently, dynamic Granger causality is estimated using the chosen AR model order and window length.
+The goal here is to estimate the appropriate window length and AR model order using [the SURE metric](https://www.ncbi.nlm.nih.gov/pubmed/19378280). Subsequently, dynamic Granger causality is estimated using the chosen AR model order and window length.
 
 code: [dgranger_ar_sim.m](https://drive.google.com/open?id=1FJn7qNRPHQwtREp6_Y_cjMGhgqQudqTG)
