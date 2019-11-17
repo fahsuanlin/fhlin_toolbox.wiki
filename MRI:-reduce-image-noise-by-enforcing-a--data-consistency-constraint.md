@@ -1,12 +1,10 @@
 MRI acquired from multiple receivers can improve the image quality by enforcing a data consistency constraint, as the image data from receivers are dependent. 
 
-Here are examples of enforcing this constraint to improve the image quality of the diffusion-weighted imaging.
+Here is an example of enforcing this constraint to improve the image quality of diffusion-weighted imaging.
+## Data
 
+Zipped data can be downloaded [here](https://drive.google.com/file/d/1Q58krtbe5F-3rCyY_ST_AK_pKT3WFgzH/view?usp=sharing). Unzip the file to put all image data (*.bfloat and *.hdr) at a folder named '../meas/001' relative to the script file for implementing the data consistency constraint (see below).
 
-## Examples  
+## Codes  
 
-**1D GRAPPA reconstruction**:  GRAPPA reconstruction uses data from an 8-channel head array coil. The data were simulated from the combination of B1 fields by Biot-Savart’s law and anatomical features from MPRAGE sequences. This example simulated R-fold accelerations (R=2, 3, or 4) in A/P phase-encoding direction. With image size = 128 x 128, 32 auto-calibration scan (ACS) lines are used to estimate the GRAPPA reconstruction coefficients with a 4-by-3 block, which means 4 (+/-2) phase encoding data and 3 (-1, 0, +1) frequency encoding data were used to fit ACS lines.  
-Code: [grappa_8ch_example.m](https://drive.google.com/open?id=173MinhSiDI3QXnPXuVJUyT3a0Hc7WaGZ)
-
-**1D SENSE reconstruction**: SENSE reconstruction uses data from an 8-channel head array coil . The data were simulated from the combination of B1 fields by Biot-Savart’s law and anatomical features from MPRAGE sequences. Both SENSE reconstructed images and the g-factor maps are calculated.  
-Code: [sense_8ch_example.m](https://drive.google.com/open?id=1-PGaKJME8Nw2GkcuW4HyUVSfkOgU3r2b)
+Run [this script](https://drive.google.com/file/d/1k7jEo0YdxrvJH2-9SbqoHvhKaJQeo8Qu/view?usp=sharing) to reconstruct both non diffusion-weighted (1 image; b-value =0) and diffussion-weigted images (6 images; b-value = 1000 s/mm²; 6 different directions) with the data consistency constraint.
