@@ -8,3 +8,10 @@ The zipped data can be downloaded [here](https://drive.google.com/file/d/1Q58krt
 ## Codes  
 
 Run [this script](https://drive.google.com/file/d/1k7jEo0YdxrvJH2-9SbqoHvhKaJQeo8Qu/view?usp=sharing) to reconstruct both non diffusion-weighted (1 image; b-value =0) and diffussion-weigted images (6 images; b-value = 1000 s/mm²; 6 different directions) with the data consistency constraint.
+
+These are non-diffusion-weighted images without (left) and with (right) the data consistency constraint.
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/dti_b0.png]]
+
+
+These are diffusion-weighted images (b-value = 1000 s/mm²) without (left) and with (right) the data consistency constraint.
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/dti_b0.png]]
