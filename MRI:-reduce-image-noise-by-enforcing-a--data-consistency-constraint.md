@@ -3,7 +3,7 @@ MRI acquired from multiple receivers can improve the image quality by enforcing 
 Here is an example of enforcing this constraint to improve the image quality of diffusion-weighted imaging.
 ## Data
 
-Zipped data can be downloaded [here](https://drive.google.com/file/d/1Q58krtbe5F-3rCyY_ST_AK_pKT3WFgzH/view?usp=sharing). Unzip the file to put all image data (*.bfloat and *.hdr) at a folder named '../meas/001' relative to the script file for implementing the data consistency constraint (see below).
+The zipped data can be downloaded [here](https://drive.google.com/file/d/1Q58krtbe5F-3rCyY_ST_AK_pKT3WFgzH/view?usp=sharing). Unzip the file to put all image data (*.bfloat and *.hdr) at a folder named '../meas/001' relative to the script file for implementing the data consistency constraint (see below).
 
 ## Codes  
 
