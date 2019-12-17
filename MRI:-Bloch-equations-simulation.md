@@ -2,6 +2,12 @@ Here are simulations of the Bloch equations. Specifically, we use Matlab ODE45 t
 
 ## 1. Exciting the magnetization by tipping it toward the transverse plane
 
+This example calculates the magnetization after transmitting an RF pulse of 0.0587 Gauss for 1 ms. The pulse starts at 1 ms after time 0. Here we calculated the magnetization dynamic between 0 and 10 ms in steps of 0.1 ms. With gyromagnetic ratio of proton (\gamma =42.58 MHz/T), the theoretical flip angle is 1/4 cycle, i.e., 90 degrees.
+
+This plot shows the waveforms of B_1. Gradient coils were not turned on. 
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/bloch_tip_input.png]]
+This plot shows the tipping down of the magnetization from m_z to m_y. Note that m_x remained at 0 all the time. 
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/bloch_tip_output.png]]
 
 ## 2. Spatially selective excitation: slice selection
 
