@@ -22,10 +22,11 @@ This plot shows the spatial distribution of m_x, m_y, and m_z as a function of t
 
 ## 3. Stimulus induced rotatory saturation (SIRS)
 
-[This example](https://drive.google.com/open?id=1Fh7IV5GtdmPGP8ZWPVEgxC37gUA4BqYN) calculates the magnetization after transmitting a "sinc-like" RF pulse with peak strength at 0.02 Gauss and main lobe width of about 1 ms. The z-gradient with the maximal strength of 0.01 T/m was turned on for 4 ms (from 0.5 ms to 4.5 ms).
+[This example](https://drive.google.com/open?id=1oW2ysi5PY-tbmpCpZotPBOgTp8PITVO4) attempts to replicate Figure 5 in [the paper](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2579748/) to illustrate how the detectable magnetization varies after locking an oscillatory current source at different frequencies. Specifically, it calculates the detectable (transverse) magnetization after a spin-lock RF pulse. Here we simulated an oscillatory source at 40 Hz with the maximal strength of 50 nT and 1 s duration. The spin-locking field was swept between 1 Hz and 80 Hz in steps of 1 Hz. The spin-locking field was 1-s long. 
 
-This plot shows B_1 and gradient waveforms.
-[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/bloch_z_sel_input.png]]
+The simulated pulse sequence is depicted [here](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2579748/figure/F2/).
 
-This plot shows the spatial distribution of m_x, m_y, and m_z as a function of the location at the z-axis. Around the center of the z-axis, the magnetization has a big component in m_y with sharp transitions of m_x at both boundaries.
-[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/bloch_z_sel_output.png]]
+The figure below shows that the maximal attenuated magnetization was observed as the Larmor frequency of the spin-locking
+field matched the frequency of the oscillatory source. 
+
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/bloch_sirs_output.png]]
