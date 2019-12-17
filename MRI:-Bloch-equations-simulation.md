@@ -11,6 +11,12 @@ This plot shows the tipping down of the magnetization from m_z to m_y. Note that
 
 ## 2. Spatially selective excitation: slice selection
 
+[This example](https://drive.google.com/open?id=17spVPc2-PYsd5WE2v1X5tUJAPNDogjo3) calculates the magnetization after transmitting a "sinc-like" RF pulse with peak strength at 0.02 Gauss and main lobe width of about 1 ms. The z-gradient with the maximal strength of 0.01 T/m was turned on for 4 ms (from 0.5 ms to 4.5 ms).
+
+This plot shows B_1 and gradient waveforms.
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/bloch_z_sel_input.png]]
+This plot shows the tipping down of the magnetization from m_z to m_y. Note that m_x remained at 0 all the time. 
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/bloch_z_sel_output.png]]
 
 ## 3. Stimulus induced rotatory saturation (SIRS)
 
