@@ -8,6 +8,7 @@ This plot shows the waveforms of B_1. Gradient coils were not turned on.
 [[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/bloch_tip_input.png]]
 
 This plot shows the tipping down of the magnetization from m_z to m_y. Note that m_x remained at 0 all the time. 
+
 [[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/bloch_tip_output.png]]
 
 ## 2. Spatially selective excitation: slice selection
