@@ -55,6 +55,7 @@ clear global  etc_render_fsbrain;
 setenv('SUBJECTS_DIR','/Users/fhlin_admin/workspace/seeg/subjects/');
 
 mri=MRIread('/Users/fhlin_admin/workspace/seeg/subjects/s031/mri/orig.mgz'); %for MAC/Linux
+%mri=etc_MRIread('D:\My\path\to\subjects\s031\mri\orig.mgz'); %for PC
 
 mri_post=MRIread('/Users/fhlin_admin/workspace/seeg/subjects/s031_post/mri/orig.mgz'); %for MAC/Linux
 %mri_post=etc_MRIread('D:\My\path\to\subjects\s031_post\mri\orig.mgz'); %for PC
