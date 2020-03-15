@@ -74,6 +74,10 @@ talxfm=etc_read_xfm('file_xfm','/Users/fhlin_admin/workspace/seeg/subjects/s031/
 %without specified electrode
 etc_render_fsbrain('surf','orig','hemi','rh','subject','s031_post','vol',mri_post,'vol_pre_xfm',(mri.vox2ras)*inv(mri.tkrvox2ras)*inv(xfm)*(mri_post.tkrvox2ras)*inv(mri_post.vox2ras),'talxfm',(talxfm),'alpha',0.03,'overlay_vol',CT,'overlay_threshold',[1500 2000]);
 ```
-Load/localizae electrodes and adjust the colors of electrodes. Here is an example of showing the T electrode with location suggested by CT (in yellow overlay) on top of the post-surgery MRI in the grayscale.
+Load/localizae electrodes and adjust the colors of electrodes. Here is an example of showing the T electrode with location suggested by CT (in yellow overlay) with the registered electrode contacts (in green) on top of the post-surgery MRI in the grayscale.
 
 [[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/CT_postMR_register.png]]
+
+**NOTE**: You can switch off the CT guidance by ignoring the CT "overlay". This is done by enabling the `truncate positive overlay` option in the display GUI (by pressing "g" in the brain surface window).
+
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/CT_postMR_register_ignoreCT.png]]
