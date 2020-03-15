@@ -2,7 +2,7 @@
 
 Here are steps to use CT to guide the registration of SEEG electrode contacts.
 
-## Step 1: Working environment and file preparation 
+## Step 1: Prepare working environment and files 
 Make sure that you have MRI (orig volume) collected before and after the implantation and CT at the same place. Here we prepared all files in the NIFTI (.nii) format.
 ```
 % mkdir CT
@@ -11,12 +11,12 @@ Make sure that you have MRI (orig volume) collected before and after the implant
 % mri_convert $SUBJECTS_DIR/s031_post/mri/orig.mgz postMR_orig.nii
 % ls s031_postCT-0002-00001-000001.nii
 ```
-## Step 2: CT and pre-surgery MRI registration 
+## Step 2: Co-register between CT and pre-surgery MRI  
 We used `flirt` in FSL to do the registration.
 ```
 % flirt -in s031_postCT-0002-00001-000001.nii -ref preMR_orig.nii -out CT_preMR.nii -omat CT_preMR.mat -dof 6
 ```
-## Step 3: CT and post-surgery MRI registration 
+## Step 3: Co-register between CT and post-surgery MRI  
 We used `flirt` in FSL to do the registration. 
 ```
 % flirt -in s031_postCT-0002-00001-000001.nii -ref postMR_orig.nii -out CT_postMR.nii -omat CT_postMR.mat -dof 6
@@ -44,7 +44,7 @@ Examine the co-registration between CT and post-surgery MRI similarly. The co-re
 [[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/CT_postMR_examine.png]]
 
 
-## Step 5: label electrodes in Matlab 
+## Step 5: Label electrodes in Matlab 
 
 Use the following script to incorporate CT as an overlay for MRI to guide the localization of electrodes in Matlab.
 
