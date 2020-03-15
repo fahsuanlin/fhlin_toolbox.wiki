@@ -38,5 +38,5 @@ tkregisterfv --s s031_post --mov ./CT_postMR.nii.gz --reg identity --surfs
 **NOTE**: In the brain surface window, there can be cyan and magenta points. The magenta point indicates the clicked location on MRI slices. The cyan point indicates the location on brain surface (pial surface in this example) closest the clicked location on MRI slices. They may differ between each other. 
 
 
-[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/seeg_register_add_electrode_after3.png]]
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/CT_preMR_examine.png]]
 
