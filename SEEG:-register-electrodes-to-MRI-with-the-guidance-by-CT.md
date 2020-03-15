@@ -39,4 +39,8 @@ Take the CT image as an overlay image and use the "heat" colormap, you can see l
 
 [[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/CT_preMR_examine.png]]
 
+Examine the co-registration between CT and post-surgery MRI similarly. The co-registration, in this case, worked reasonably after initializing the registration matrix and limiting the search range. 
+
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/CT_postMR_examine.png]]
+
 **NOTE**: 
