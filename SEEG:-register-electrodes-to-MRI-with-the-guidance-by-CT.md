@@ -80,4 +80,4 @@ Load/localizae electrodes and adjust the colors of electrodes. Here is an exampl
 
 **NOTE**: You can switch off the CT guidance by ignoring the CT "overlay". This is done by enabling the `truncate positive overlay` option in the display GUI (by pressing "g" in the brain surface window).
 
-[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/CT_postMR_register_ignoreCT.png]]
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/CT_postMR_register_ignoreCT_guisetup.png]]
