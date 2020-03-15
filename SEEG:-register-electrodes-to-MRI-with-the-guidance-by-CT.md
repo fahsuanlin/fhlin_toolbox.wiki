@@ -1,6 +1,6 @@
-# SEEG: register electrodes to MRI (III)
+# SEEG: register electrodes to MRI with the guidance by CT 
 
-Here are further steps to use a graphical user interface (GUI) in Matlab to facilitate the process of getting 3D coordinates of SEEG electrode contacts.
+Here are steps to use CT to guide the registration of SEEG electrode contacts.
 
 ## Step 1: Working environment and file preparation 
 Make sure that you have MRI (orig volume) collected before and after the implantation and CT at the same place. Here we prepared all files in the NIFTI (.nii) format.
