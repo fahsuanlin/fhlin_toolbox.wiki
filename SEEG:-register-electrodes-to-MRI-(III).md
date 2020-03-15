@@ -14,17 +14,17 @@ Make sure that you have MRI (orig volume) collected before and after the implant
 ## Step 2: CT and pre-surgery MRI registration 
 We used `flirt` in FSL to do the registration.
 ```
-flirt -in s031_postCT-0002-00001-000001.nii -ref preMR_orig.nii -out CT_preMR.nii -omat CT_preMR.mat -dof 6
+% flirt -in s031_postCT-0002-00001-000001.nii -ref preMR_orig.nii -out CT_preMR.nii -omat CT_preMR.mat -dof 6
 ```
 ## Step 3: CT and post-surgery MRI registration 
 We used `flirt` in FSL to do the registration. 
 ```
-flirt -in s031_postCT-0002-00001-000001.nii -ref postMR_orig.nii -out CT_postMR.nii -omat CT_postMR.mat -dof 6
+% flirt -in s031_postCT-0002-00001-000001.nii -ref postMR_orig.nii -out CT_postMR.nii -omat CT_postMR.mat -dof 6
 ```
 
 Note that the post-surgery MRI can be more distorted. And the post-surgery MRI was acquired from a 1.5 T scanner, instead of from a 3T scanner as pre-surgery MRI. Thus, we initialized the registration matrix with the one from the pre-surgery MRI registration limited the registration search range.
 ```
-flirt -in s031_postCT-0002-00001-000001.nii -ref postMR_orig.nii -out CT_postMR.nii -omat CT_postMR.mat -dof 6 -init CT_preMR.mat -searchrx -10 10 -searchry -10 10 -searchrz -10 10
+% flirt -in s031_postCT-0002-00001-000001.nii -ref postMR_orig.nii -out CT_postMR.nii -omat CT_postMR.mat -dof 6 -init CT_preMR.mat -searchrx -10 10 -searchry -10 10 -searchrz -10 10
 
 ```
 
