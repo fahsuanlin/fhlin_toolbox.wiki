@@ -27,7 +27,13 @@ Note that the post-surgery MRI can be more distorted. And the post-surgery MRI w
 % flirt -in s031_postCT-0002-00001-000001.nii -ref postMR_orig.nii -out CT_postMR.nii -omat CT_postMR.mat -dof 6 -init CT_preMR.mat -searchrx -10 10 -searchry -10 10 -searchrz -10 10
 
 ```
+## Step 4: Examine the co-registration between CT and MRI 
+Use the `freeview` from FreeSurfer to examine the co-registration between CT and pre-surgery MRI and between CT and post-surgery MRI, separately.
 
+```
+tkregisterfv --s s031 --mov ./CT_preMR.nii.gz --reg identity
+tkregisterfv --s s031_post --mov ./CT_postMR.nii.gz --reg identity --surfs
+```
 
 **NOTE**: In the brain surface window, there can be cyan and magenta points. The magenta point indicates the clicked location on MRI slices. The cyan point indicates the location on brain surface (pial surface in this example) closest the clicked location on MRI slices. They may differ between each other. 
 
