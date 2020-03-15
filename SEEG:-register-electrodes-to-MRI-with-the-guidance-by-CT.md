@@ -22,7 +22,7 @@ We used `flirt` in FSL to do the registration.
 % flirt -in s031_postCT-0002-00001-000001.nii -ref postMR_orig.nii -out CT_postMR.nii -omat CT_postMR.mat -dof 6
 ```
 
-Note that the post-surgery MRI can be more distorted. And the post-surgery MRI was acquired from a 1.5 T scanner, instead of from a 3T scanner as pre-surgery MRI. Thus, we initialized the registration matrix with the one from the pre-surgery MRI registration limited the registration search range.
+**NOTE**: The post-surgery MRI can be more distorted. And the post-surgery MRI was acquired from a 1.5 T scanner, instead of from a 3T scanner as pre-surgery MRI. Thus, we initialized the registration matrix with the one from the pre-surgery MRI registration limited the registration search range.
 ```
 % flirt -in s031_postCT-0002-00001-000001.nii -ref postMR_orig.nii -out CT_postMR.nii -omat CT_postMR.mat -dof 6 -init CT_preMR.mat -searchrx -10 10 -searchry -10 10 -searchrz -10 10
 
@@ -43,4 +43,37 @@ Examine the co-registration between CT and post-surgery MRI similarly. The co-re
 
 [[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/CT_postMR_examine.png]]
 
-**NOTE**: 
+
+## Step 5: label electrodes in Matlab 
+
+Use the following script to incorporate CT as an overlay for MRI to guide the localization of electrodes in Matlab.
+
+```
+close all; clear all;
+clear global  etc_render_fsbrain;
+
+setenv('SUBJECTS_DIR','/Users/fhlin_admin/workspace/seeg/subjects/');
+
+mri=MRIread('/Users/fhlin_admin/workspace/seeg/subjects/s031/mri/orig.mgz'); %for MAC/Linux
+
+mri_post=MRIread('/Users/fhlin_admin/workspace/seeg/subjects/s031_post/mri/orig.mgz'); %for MAC/Linux
+%mri_post=etc_MRIread('D:\My\path\to\subjects\s031_post\mri\orig.mgz'); %for PC
+
+mri=MRIread('/Users/fhlin_admin/workspace/seeg/subjects/s031/mri/orig.mgz'); %for MAC/Linux
+%mri=etc_MRIread('D:\My\path\to\subjects\s031\mri\orig.mgz'); %for PC
+
+CT=MRIread('/Users/fhlin_admin/workspace/seeg/s031/CT/CT_postMR.nii.gz');
+
+xfm=etc_read_xfm('file_xfm','/Users/fhlin_admin/workspace/seeg/subjects/s031_post/tmp/register.dat'); %for MAC/Linux
+%xfm=etc_read_xfm('file_xfm','D:\My\path\tosubjects\s031_post\tmp\register.dat'); %for PC
+
+%load the Talairach transformation matrix from the "pre-OP" data
+talxfm=etc_read_xfm('file_xfm','/Users/fhlin_admin/workspace/seeg/subjects/s031/mri/transforms/talairach.xfm'); %for MAC/Linux
+%talxfm=etc_read_xfm('file_xfm','D:\My\path\to\subjects\s031\mri\transforms\talairach.xfm'); %for PC
+
+%without specified electrode
+etc_render_fsbrain('surf','orig','hemi','rh','subject','s031_post','vol',mri_post,'vol_pre_xfm',(mri.vox2ras)*inv(mri.tkrvox2ras)*inv(xfm)*(mri_post.tkrvox2ras)*inv(mri_post.vox2ras),'talxfm',(talxfm),'alpha',0.03,'overlay_vol',CT,'overlay_threshold',[1500 2000]);
+```
+Load/localizae electrodes and adjust the colors of electrodes. Here is an example of showing the T electrode with location suggested by CT (in yellow overlay) on top of the post-surgery MRI in the grayscale.
+
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/CT_postMR_register.png]]
