@@ -31,11 +31,11 @@ Note that the post-surgery MRI can be more distorted. And the post-surgery MRI w
 Use the `freeview` from FreeSurfer to examine the co-registration between CT and pre-surgery MRI and between CT and post-surgery MRI, separately.
 
 ```
-tkregisterfv --s s031 --mov ./CT_preMR.nii.gz --reg identity
-tkregisterfv --s s031_post --mov ./CT_postMR.nii.gz --reg identity --surfs
+% tkregisterfv --s s031 --mov ./CT_preMR.nii.gz --reg identity
+% tkregisterfv --s s031_post --mov ./CT_postMR.nii.gz --reg identity --surfs
 ```
 
-Take the CT image as an overlay image and use the "heat" colormap, you can see locations of electrode contacts in yellow/red on top of the MRI in gray scale. Here is the snapshot of the co-registration between CT and pre-surgery MRI at a coronal slice. The redish boundary was the skull from CT. The co-registration between CT and MRI can be verified visually.
+Take the CT image as an overlay image and use the "heat" colormap, you can see locations of electrode contacts in yellow/red on top of the MRI in grayscale. Here is the snapshot of the co-registration between CT and pre-surgery MRI at a coronal slice. The reddish boundary was the skull from CT. The co-registration between CT and MRI can be verified visually.
 
 [[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/CT_preMR_examine.png]]
 
