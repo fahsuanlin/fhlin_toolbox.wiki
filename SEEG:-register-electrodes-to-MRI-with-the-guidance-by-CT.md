@@ -64,6 +64,7 @@ mri=MRIread('/Users/fhlin_admin/workspace/seeg/subjects/s031/mri/orig.mgz'); %fo
 %mri=etc_MRIread('D:\My\path\to\subjects\s031\mri\orig.mgz'); %for PC
 
 CT=MRIread('/Users/fhlin_admin/workspace/seeg/s031/CT/CT_postMR.nii.gz');
+%CT=etc_MRIread('D:\My\path\to\s031\CT\CT_postMR.nii.gz'); %for PC
 
 xfm=etc_read_xfm('file_xfm','/Users/fhlin_admin/workspace/seeg/subjects/s031_post/tmp/register.dat'); %for MAC/Linux
 %xfm=etc_read_xfm('file_xfm','D:\My\path\tosubjects\s031_post\tmp\register.dat'); %for PC
