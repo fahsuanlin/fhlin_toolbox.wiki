@@ -35,7 +35,7 @@ tkregisterfv --s s031 --mov ./CT_preMR.nii.gz --reg identity
 tkregisterfv --s s031_post --mov ./CT_postMR.nii.gz --reg identity --surfs
 ```
 
-Take the CT image as an overlay image and use the "heat" colormap, you can see locations of electrode contacts in yellow/red on top of the MRI in gray scale. Here is the snapshot of the co-registration between CT and pre-surgery MRI at a coronal slice. 
+Take the CT image as an overlay image and use the "heat" colormap, you can see locations of electrode contacts in yellow/red on top of the MRI in gray scale. Here is the snapshot of the co-registration between CT and pre-surgery MRI at a coronal slice. The redish boundary was the skull from CT. The co-registration between CT and MRI can be verified visually.
 
 [[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/CT_preMR_examine.png]]
 
