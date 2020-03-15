@@ -35,8 +35,8 @@ tkregisterfv --s s031 --mov ./CT_preMR.nii.gz --reg identity
 tkregisterfv --s s031_post --mov ./CT_postMR.nii.gz --reg identity --surfs
 ```
 
-**NOTE**: In the brain surface window, there can be cyan and magenta points. The magenta point indicates the clicked location on MRI slices. The cyan point indicates the location on brain surface (pial surface in this example) closest the clicked location on MRI slices. They may differ between each other. 
-
+Take the CT image as an overlay image and use the "heat" colormap, you can see locations of electrode contacts in yellow/red on top of the MRI in gray scale. Here is the snapshot of the co-registration between CT and pre-surgery MRI at a coronal slice. 
 
 [[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/CT_preMR_examine.png]]
 
+**NOTE**: 
