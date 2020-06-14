@@ -1,7 +1,7 @@
-Here are routines to reconstruct MR images using an iterative solver. The purpose is to reconstruct images based on data encoded by either spatially linear or nonlinear gradient fields, including PatLoc [https://pubmed.ncbi.nlm.nih.gov/18299913/] or O-space imaging.
+Here are routines to reconstruct MR images using an iterative solver. The purpose is to reconstruct images based on data encoded by either spatially linear or nonlinear gradient fields, including [PatLoc](https://pubmed.ncbi.nlm.nih.gov/18299913/) or [O-space] (https://pubmed.ncbi.nlm.nih.gov/20665789/?from_term=o-space+mri&from_pos=6) imaging.
 
 
-Here are examples of the un-accelerated MRI, 2X accelerated SENSE and GRAPPA reconstructions, 3X SENSE accelerated SENSE reconstruction and 4X GRAPPA reconstruction. [[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/pmri_all.png]]
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/pmri_all.png]]
 
 ## Codes
 
