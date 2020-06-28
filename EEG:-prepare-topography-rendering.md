@@ -39,4 +39,4 @@ Run [[the same script](https://github.com/fahsuanlin/fhlin_toolbox/blob/master/c
 
 [[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/codes/images/eeg_topo_prepare_reg4.png]]
 
-##NOTE##: A standard 10-20 EEG cap definition is defined here: [[script](https://github.com/fahsuanlin/fhlin_toolbox/blob/master/codes/scripts/toposcalp_prep_1020.m), [mat](https://github.com/fahsuanlin/fhlin_toolbox/blob/codes/master/codes/scripts/toposcalp_prep_1020.mat)]
+##NOTE##: A standard 10-20 EEG cap definition is defined here: [[script](https://github.com/fahsuanlin/fhlin_toolbox/blob/master/codes/scripts/toposcalp_prep_1020.m), [mat](https://github.com/fahsuanlin/fhlin_toolbox/blob/master/codes/scripts/toposcalp_prep_1020.mat)]
