@@ -15,7 +15,7 @@ This plot shows the tipping down of the magnetization from m<sub>z</sub> to m<su
 
 [This example](https://drive.google.com/open?id=1Fh7IV5GtdmPGP8ZWPVEgxC37gUA4BqYN) calculates the magnetization after transmitting a "sinc-like" RF pulse with peak strength at 0.02 Gauss and main lobe width of about 1 ms. The z-gradient with the maximal strength of 0.01 T/m was turned on for 4 ms (from 0.5 ms to 4.5 ms).
 
-This plot shows B_1 and gradient waveforms.
+This plot shows B<sub>1</sub> and gradient waveforms.
 
 [[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/bloch_z_sel_input.png]]
 
