@@ -35,7 +35,7 @@ Clicking the "export" button in the registration GUI will save the variable `ver
 
 ## 5. Display registered electrodes
 
-Run [[the same script](https://github.com/fahsuanlin/fhlin_toolbox/blob/master/scripts/toposcalp_prep.m)] again. Suppose that now you have the electrodes registered and exported to the Matlab MAT file `toposcalp_prep.mat`. Now you should see the locations of those electrodes.
+Run [[the same script](https://github.com/fahsuanlin/fhlin_toolbox/blob/master/codes/scripts/toposcalp_prep.m)] again. Suppose that now you have the electrodes registered and exported to the Matlab MAT file `toposcalp_prep.mat`. Now you should see the locations of those electrodes.
 
 [[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/codes/images/eeg_topo_prepare_reg4.png]]
 
