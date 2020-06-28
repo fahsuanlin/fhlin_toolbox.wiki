@@ -72,7 +72,7 @@ subject='180322_PYW';
 
 etc_render_fsbrain('subject',subject,'overlay_stc',value_lh,'overlay_vertex',v_lh,'overlay_threshold',[10 20],'overlay_stc_timevec',timeVec,'overlay_stc_timevec_unit','ms');
 ```
-[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/eeg_mne.png]]
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/codes/images/eeg_mne.png]]
 
 Further options about spatiotemporal brain activity on a brain structural surface are described in [this Wiki page] (https://github.com/fahsuanlin/fhlin_toolbox/wiki/Render-brain-with-a-dynamic-overlay).
 
