@@ -12,7 +12,7 @@ etc_trace(eeg,'fs',fs,'trigger',trigger);
 * `fs` is the sampling rate (in Hz).
 * `trigger` is a struct with the following two fields:  `event` is a 1xn vector using numbers to code for _n_ triggers. `time` is a 1xn vector to indicate the timing of each trigger (in sample).
 
-[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/eeg_all_traces.png]]
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/codes/images/eeg_all_traces.png]]
 
 ## Browse traces
 
@@ -30,7 +30,7 @@ The span of the trace window is set to 2 s by default. You may use the list box 
 
 Triggers indicating the onset of the visual stimuli were recorded in the data. They were numerically encoded by "1" and "10". To visualize EEG around these triggers, you can select the corresponding trigger in the list box at the right lower part of the window. For example, if you choose trigger "1", the trace will move to the first occurrence of this trigger by plotting a vertical green line. There are also two edit boxes showing the timing of the trigger (in samples and in seconds). 
 
-[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/eeg_all_traces_trigger10.png]]
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/codes/images/eeg_all_traces_trigger10.png]]
 
 For all other triggers (than the selected one), they will be marked by vertical gray dashed lines, if they are inside the span of the display.
 
@@ -40,7 +40,7 @@ To move to the next (or previous) trigger (of the same number), you can click th
 ## Select a time point
 You can click the trace window. The time corresponding to your mouse click will be marked with a pink vertical line. This timing will be reported in the Matlab command window (both in samples and in seconds).
 
-[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/eeg_all_traces_trigger_10_select.png]]
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/codes/images/eeg_all_traces_trigger_10_select.png]]
 
 ## Select an electrode
 
@@ -48,7 +48,7 @@ As you click the time series of an electrode, that electrode will be selected. I
 
 Alternatively, you may select the time series at an electrode by first invoking a list box showing all electrodes. This is done by clicking "L" in the trace window. Then you can select the electrode in the list box. The time series of the selected electrode will be highlighted by showing a thicker trace. The figure below shows that the electrode "CP6" was selected.
 
-[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/eeg_all_traces_trigger_10_cp6_and_listbox.png]]
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/codes/images/eeg_all_traces_trigger_10_cp6_and_listbox.png]]
 
 ## Show the EEG topology over the scalp
 
@@ -61,7 +61,7 @@ You can type "t" in the trace window to show the EEG topology at the selected ti
 
 Now you may select other time points by clicking at the desired timing in the trace window. The EEG trace topology will be updated in both trace window (by showing a different pink vertical line) and the brain topology window.
 
-[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/eeg_all_traces_trigger_topology_and_brain.png]]
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/codes/images/eeg_all_traces_trigger_topology_and_brain.png]]
 
 An example of the Matlab data file (topology_31ch_default.mat) for these 4 variables for a 31-electrode EEG system can be [downloaded here](https://drive.google.com/open?id=1fVAx75cXUQUfZtumX0-swtcKkcukZe9Q).
 
@@ -69,8 +69,8 @@ An example of the Matlab data file (topology_31ch_default.mat) for these 4 varia
 
 You can type "v" in the trace window to invoke a list showing all marked events, including their timing instants (in sample) and event type (class).
  
-[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/eeg_all_trace_events.png]]
-[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/eeg_all_trace_events_trace.png]]
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/codes/images/eeg_all_trace_events.png]]
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/codes/images/eeg_all_trace_events_trace.png]]
 
 You can select these events by clicking the mouse at the corresponding entry (either timing instant or event type). As you choose an event, the trace window will also update. The event panel in the trace window (at the lower right corner) will change accordingly. Note that at the top of this event window, there are two edit boxes showing the currently selected time and suggested event type (class). 
 
