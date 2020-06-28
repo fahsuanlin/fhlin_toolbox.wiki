@@ -1,6 +1,8 @@
 # Welcome to the fhlin_toolbox wiki!
 
-Here are some examples to use functions/scripts in my toolbox. These examples rely on some packages:
+Examples includes MRI signal simulation, MRI  reconstruction, MEG/EEG processing, MRI rendering/exploration, invasive EEG (stereo-EEG, sEEG) modeling, MEG/EEG localization, fMRI experimental paradigm optimization, and causality modeling on neuroimaging data.
+
+These examples rely on some packages:
 
 -anatomical MRI: [FreeSurfer](http://surfer.nmr.mgh.harvard.edu) 
 
