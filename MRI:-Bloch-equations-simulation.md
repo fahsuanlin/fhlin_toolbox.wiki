@@ -1,4 +1,4 @@
-Here are simulations of the Bloch equations. Specifically, we use Matlab ODE45 to solve the differential equations describing the dynamics of the magnetization under different excitation (B_1 field) and spatial encoding (gradient field). Simple relaxation mechanisms are incorporated into the calculation. 
+Here are simulations of the Bloch equations. Specifically, we use [Matlab ODE45](https://www.mathworks.com/help/matlab/ref/ode45.html) to solve the differential equations describing the dynamics of the magnetization under different excitation (B_1 field) and spatial encoding (gradient field). Simple relaxation mechanisms are incorporated into the calculation. 
 
 ## 1. Exciting the magnetization by tipping it toward the transverse plane
 
