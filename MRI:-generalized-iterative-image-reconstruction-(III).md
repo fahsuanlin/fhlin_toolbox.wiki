@@ -63,9 +63,9 @@ As the image reconstruction can be considered as an estimation process, there is
 
 The g-factor is
 
-g<sub>r</sub> = sqrt(diag(<b>E<sup>T</sup>E</b>))<sub>r</sub>/sqrt(diag((<b>E<sup>T</sup>E</b>)<sup>-1</sup>)<sub>r</sub>),
+g<sub>r</sub> = sqrt(diag(<b>E<sup>T</sup>E</b>))<sub>r</sub> * sqrt(diag((<b>E<sup>T</sup>E</b>)<sup>-1</sup>)<sub>r</sub>),
 
-where the subscript r is an index to the image voxel. The subscript T represents the Hermittian operation (complex conjugate and trnaspose) of a matrix.
+where the subscript r is an index to the image voxel. diag(.)<sub>r</sub> indicates the operation to take the diagonal entries from a matrix operand and then to extract the value corresponding to the location indexed by r. The subscript T represents the Hermittian operation (complex conjugate and trnaspose) of a matrix.
 
 In our calculation, there are two ways to derive the g-factor map. The first one is to explicitly calculate the encoding matrix <b>E</b>. This is done by the following codes.
 
@@ -88,6 +88,10 @@ In our calculation, there are two ways to derive the g-factor map. The first one
             %_______________________________________________________________          
 
 ```
-[This script]() implements the codes above. The g-factor map is shown here.
+[This script]() implements the codes above. If you run it, you will find that it takes quite a while, because the matrix size is large: the size of the encoding matrix will be (N x N / R x N<sub>ch</sub>)-by-(N x N), where N is the image matrix, R is the acceleration rate, and N<sub>ch</sub> denotes the number of channels in a receiver coil array. 
+
+If you run the codes with patience, a g-factor map (`gfactor`) can be calculated and displayed.
+
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/pmri_recon_8ch_direct_g.png]]
 
 
