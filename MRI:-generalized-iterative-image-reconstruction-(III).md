@@ -57,9 +57,17 @@ The history of the iterative reconstruction was shown below. It took 16 iteratio
 
 
 ### Noise amplification
-As the image reconstruction can be considered as an estimation process, there is uncertainty in the reconstructed image. This uncertainly can be analytically quantified because the image reconstruction is a linear process. Furthermore, the uncertainty in the image reconstruction can be represented as a map to illustrate how the uncertainty varies across locations. The **'geometry factor' (g-factor)** can be expresssed by the encoding matrix.
+As the image reconstruction can be considered as an estimation process, there is uncertainty in the reconstructed image. This uncertainly can be analytically quantified because the image reconstruction is a linear process. Furthermore, the uncertainty in the image reconstruction can be represented as a map to illustrate how the uncertainty varies across locations. The **'geometry factor' (g-factor)** can be expresssed by the encoding matrix, <b>E</b>. We use <b>y</b> to represent the encoded MRI signal by the spatial encoding magnetic fields and a k-space sampling pattern. We use <b>x</b> to express the magnetization distribution. Together we have the following linear equation.
 
-In our calculation, there are two ways to derive the g-factor map. The first one is to explicitly calculate the encoding matrix E. This is done by the following codes.
+<b>y</b> = <b>E</b><b>x</b>.
+
+The g-factor is
+
+g<sub>r</sub> = sqrt(diag(<b>E<sup>T</sup>E</b>))<sub>r</sub>/sqrt(diag((<b>E<sup>T</sup>E</b>)<sup>-1</sup>)<sub>r</sub>),
+
+where the subscript r is an index to the image voxel. The subscript T represents the Hermittian operation (complex conjugate and trnaspose) of a matrix.
+
+In our calculation, there are two ways to derive the g-factor map. The first one is to explicitly calculate the encoding matrix <b>E</b>. This is done by the following codes.
 
 
 ```
@@ -81,3 +89,5 @@ In our calculation, there are two ways to derive the g-factor map. The first one
 
 ```
 [This script]() implements the codes above. The g-factor map is shown here.
+
+
