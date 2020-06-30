@@ -51,8 +51,6 @@ The sampling in the k-space was simulated to skip one sample in both k<sub>x</su
             end;
 ``` 
 
-[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/pmri_recon_2_x0_recon.png]]
-
 The history of the iterative reconstruction was shown below. It took 16 iterations to converge. A significant difference can be found between the first and the last reconstruction.
 
 [[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/pmri_recon_8ch_recon_history.png]]
