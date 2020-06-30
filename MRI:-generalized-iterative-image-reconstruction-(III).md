@@ -5,31 +5,54 @@ Here are routines to reconstruct MR images using an iterative solver. The purpos
 
 **Note**: Please refer to the [page](https://github.com/fahsuanlin/fhlin_toolbox/wiki/MRI:-generalized-iterative-image-reconstruction-(I)) for the range for k-space coordinates and the strength of spatial encoding magnetic fields (gradients).
 
-## MRI reconstruction: fully sampled data in a Cartesian trajectory with a volume coil; SNR changes
-[This example](https://drive.google.com/file/d/1EBFwDfeXv3cXDuERfwDnelGlom2u5Oj7/view?usp=sharing) reconstructs an image using a one-channel coil with a homogeneous sensitivity map. It samples data in a rectilinear Cartesian k-space with full sampling. Synthetic noise in the k-space is added to the encoded data. 
+## MRI reconstruction: accelerated imaging in a Cartesian trajectory 
+[This example](https://drive.google.com/file/d/1W8BCbRUj7Rh0rqU84AwPyIolxT4hqZhO/view?usp=sharing) reconstructs an image using an eight-channel coil array. It samples the k-space data sparsely by skipping one sample in both k<sub>x</sub> and k<sub>y</sub> in a rectilinear Cartesian k-space.  
 
-We added the complex-valued noise following a normal distribution with unit variance to the encoded MRI data. The SNR in this example was arbitrarily set to 10.
-
-```
-            %simulate noises based on a given SNR
-            noise=randn(size(ACC_enc))+sqrt(-1).*randn(size(ACC_enc));
-            noise_power=sum(abs(noise(:)).^2);
-            signal_power=sum(abs(ACC_enc(:)).^2);
-            noise=noise./sqrt(noise_power).*sqrt(signal_power)./SNR(snr_idx);
-```
-
-
-The image to be simulated (ground truth) is an axial slice of the brain. The reconstructed image shows a noisy image. These were shown in the following figure left and right.
+The sensitivity map for each coil was loaded from the data `b1_8ch.mat`. The complex-valued coil sensitivity maps were calculated based on simulations using Biot-Savart's law.
 
 ```
-figure;
-imagesc(x); axis off image;
-figure;
-imagesc(Recon_opt); axis off image;
+load b1_8ch.mat; %coil sensitivity maps
 ```
+The coil sensitivity maps were complex-valued. The absolute values and phases are displayed.
+
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/pmri_recon_8ch_recon_b1_abs.png]]
+
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/pmri_recon_8ch_recon_b1_phase.png]]
+
+
+Then the underlying image `x` was spatially modulated by coil sensitivity maps.
+
+```
+        %setting up sensitivity maps
+        for i=1:8
+            b1_tmp=imresize(b1(:,:,i),matrix{1});
+            B1(:,:,i)=b1_tmp;
+        end;
+        b1=B1;
+...
+        for i=1:8
+            ORIG(:,:,i)=imresize(x.*b1(:,:,i),matrix{m_idx});
+        end;
+        
+```
+The sampling in the k-space was simulated to skip one sample in both k<sub>x</sub> and k<sub>y</sub>.
+
+```
+            %sampling of gradient-field encoded data
+            for g_idx=1:1
+                K{g_idx}=zeros(n_phase1,n_freq);
+                K{g_idx}(1:R{r_idx}(1):end,1:R{r_idx}(2):end)=1;
+                
+                [k_phase1,k_freq, k_phase2]=ind2sub(matrix{1},find(K{g_idx}));
+                
+                k_phase1=((k_phase1-1)-n_phase1./2)./n_phase1.*2;
+                k_freq=((k_freq-1)-n_freq./2)./n_freq.*2;
+                K_general=[k_phase1(:) k_freq(:)];
+            end;
+``` 
 
 [[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/pmri_recon_2_x0_recon.png]]
 
-The history of the iterative reconstruction was shown below. The first reconstruction is already the final reconstruction: no much difference in the four iterative calculations.
+The history of the iterative reconstruction was shown below. It took 16 iterations to converge. A significant difference can be found between the first and the last reconstruction.
 
-[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/pmri_recon_2_recon_history.png]]
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/pmri_recon_8ch_recon_history.png]]
