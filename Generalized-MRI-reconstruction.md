@@ -1,1 +1,0 @@
-A generalized MRI reconstruction allowing for different spatial encoding magnetic fields (linear and/or nonlinear gradients), acceleration schemes, trajectories (Cartesian and non-Cartesian), and off-resonance effects using a time-domain iterative solver.
