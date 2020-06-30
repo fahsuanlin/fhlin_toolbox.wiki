@@ -11,7 +11,7 @@ For an image matrix of n-by-n, the ranges for (linear) gradient fields and k-spa
 For example, for an image of 128-by-128 pixels, the minimum and the maximum of the (linear) gradient fields are -64 and 63, respectively. The minimum and the maximum of the k-space coordinates are -1 and 0.9844 (1 - 1/64), respectively. 
 
 ## MRI reconstruction: fully sampled data in a Cartesian trajectory with a volume coil
-[This example](https://drive.google.com/file/d/1Yt5a1h7sODBq7s2_TchD_rgU_8x-5LYw/view?usp=sharing) reconstruct an image using a one-channel coil with a homogeneous sensitivity map. It samples data in a rectilinear Cartesian k-space with full sampling.
+[This example](https://drive.google.com/file/d/1Yt5a1h7sODBq7s2_TchD_rgU_8x-5LYw/view?usp=sharing) reconstructs an image using a one-channel coil with a homogeneous sensitivity map. It samples data in a rectilinear Cartesian k-space with full sampling.
 
 The following shows the linear gradient fields along the x (left-right) and y (up-down) directions. Note that the maximum and the minimum values matches the requirement of Nyquist sampling ([-64 +63] for an image matrix of 128-by-128 pixels).
 
