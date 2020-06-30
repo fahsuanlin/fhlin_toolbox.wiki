@@ -28,4 +28,14 @@ The zoom-in figure better illustrates the discrete sampling of the k-space in k<
 
 [[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/pmri_full_kspace_zoom.png]]
 
+The image to be simulated (ground truth) is an axial slice of the brain. The reconstructed image shows a  visually identical image. These were shown in the following figure left and right.
+
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/pmri_x0_recon.png]]
+
+The history of the iterative reconstruction was shown below. The first reconstruction is already the final reconstruction: no much difference in the four iterative calculations.
+
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/pmri_recon_1_recon_history.png]]
+
+The reconstruction shows 
+
 
