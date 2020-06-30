@@ -8,6 +8,7 @@ Here are routines to reconstruct MR images using an iterative solver. The purpos
 ## MRI reconstruction: accelerated imaging in a Cartesian trajectory 
 [This example](https://drive.google.com/file/d/1W8BCbRUj7Rh0rqU84AwPyIolxT4hqZhO/view?usp=sharing) reconstructs an image using an eight-channel coil array. It samples the k-space data sparsely by skipping one sample in both k<sub>x</sub> and k<sub>y</sub> in a rectilinear Cartesian k-space.  
 
+### Sensitivity maps
 The sensitivity map for each coil was loaded from the data `b1_8ch.mat`. The complex-valued coil sensitivity maps were calculated based on [simulations using Biot-Savart's law](https://github.com/fahsuanlin/fhlin_toolbox/wiki/MRI:-magnetic-field-distributions-by-Biot-Savart%E2%80%99s-law).
 
 ```
@@ -32,6 +33,8 @@ Then the underlying image `x` was spatially modulated by coil sensitivity maps.
         end;
         
 ```
+
+### k-space sampling pattern
 The sampling in the k-space was simulated to skip one sample in both k<sub>x</sub> and k<sub>y</sub>.
 
 ```
@@ -47,7 +50,34 @@ The sampling in the k-space was simulated to skip one sample in both k<sub>x</su
                 K_general=[k_phase1(:) k_freq(:)];
             end;
 ``` 
-
+### Reconstruction
 The history of the iterative reconstruction was shown below. It took 16 iterations to converge. A significant difference can be found between the first (upper left) and the last (lower right) reconstruction.
 
 [[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/pmri_recon_8ch_history.png]]
+
+
+### Noise amplification
+As the image reconstruction can be considered as an estimation process, there is uncertainty in the reconstructed image. This uncertainly can be analytically quantified because the image reconstruction is a linear process. Furthermore, the uncertainty in the image reconstruction can be represented as a map to illustrate how the uncertainty varies across locations. The **'geometry factor' (g-factor)** can be expresssed by the encoding matrix.
+
+In our calculation, there are two ways to derive the g-factor map. The first one is to explicitly calculate the encoding matrix E. This is done by the following codes.
+
+
+```
+            %_______________________________________________________________          
+            % g-factor 
+            tic;
+            [ACC_enc, E_enc]=mri_patloc_tdr_forward('n_freq',matrix{m_idx}(2),'n_phase',matrix{m_idx}(1),'S',b1,'flag_display',1,'K_general',K_general,'G_general',G_general,'X',x0);
+            time_encoding_matrix=toc;
+            E_matrix=E_enc'*E_enc;
+            En_matrix=eye(size(E_matrix));
+            power_signal=trace(E_matrix);
+            power_noise=trace(En_matrix);
+            lambda=power_signal./power_noise.*En_matrix./SNR./SNR;
+            E_matrx=E_matrix+lambda.*En_matrix;
+            gfactor=sqrt(real(diag(E_matrix)).*real(diag(inv(E_matrix))));
+            gfactor=reshape(gfactor,matrix{1});
+            time_gfactor=toc;
+            %_______________________________________________________________          
+
+```
+[This script]() implements the codes above. The g-factor map is shown here.
