@@ -15,5 +15,17 @@ For example, for an image of 128-by-128 pixels, the minimum and the maximum of t
 
 The following shows the linear gradient fields along the x (left-right) and y (up-down) directions. Note that the maximum and the minimum values matches the requirement of Nyquist sampling ([-64 +63] for an image matrix of 128-by-128 pixels).
 
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/pmri_linear_g.png]]
+
+The k-space sampling pattern can be shown by the following.
+
+```
+plot(K_general(:,1),K_general(:,2),'b.')
+```
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/pmri_full_kspace.png]]
+
+The zoom-in figure better illustrates the discrete sampling of the k-space in k<sub>x</sub> (left-right) and k<sub>y</sub> (up-down) directions.
+
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/pmri_full_kspace_zoom.png]]
 
 
