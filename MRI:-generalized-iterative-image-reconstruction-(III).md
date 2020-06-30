@@ -57,7 +57,7 @@ The history of the iterative reconstruction was shown below. It took 16 iteratio
 
 
 ### Noise amplification
-As the image reconstruction can be considered as an estimation process, there is uncertainty in the reconstructed image. This uncertainly can be analytically quantified because the image reconstruction is a linear process. Furthermore, the uncertainty in the image reconstruction can be represented as a map to illustrate how the uncertainty varies across locations. The **'geometry factor' (g-factor)** can be expresssed by the encoding matrix, <b>E</b>. We use <b>y</b> to represent the encoded MRI signal by the spatial encoding magnetic fields and a k-space sampling pattern. We use <b>x</b> to express the magnetization distribution. Together we have the following linear equation.
+As the image reconstruction can be considered as an estimation process, there is uncertainty in the reconstructed image due to the estimation procedure. This uncertainly can be analytically quantified because image reconstruction is a linear process. Furthermore, the uncertainty in the image reconstruction can be represented as a map to illustrate how the uncertainty varies across locations. The **'geometry factor' (g-factor)** can be expressed by the encoding matrix, <b>E</b>. We use <b>y</b> to represent the encoded MRI signal by the spatial encoding magnetic fields and a k-space sampling pattern. We use <b>x</b> to express the magnetization distribution. Together we have the following linear equation.
 
 <b>y</b> = <b>E</b><b>x</b>.
 
@@ -89,6 +89,8 @@ In our calculation, there are two ways to derive the g-factor map. The first one
 
 ```
 [This script]() implements the codes above. If you run it, you will find that it takes quite a while, because the matrix size is large: the size of the encoding matrix will be (N x N / R x N<sub>ch</sub>)-by-(N x N), where N is the image matrix, R is the acceleration rate, and N<sub>ch</sub> denotes the number of channels in a receiver coil array. 
+
+**Note** Here the encoding matrix was calculated explicitly by the function `mri_patloc_tdr_forward`, which is different from the function `mri_patloc_tdr_forward_op` at the beginning of this page. The difference was that `mri_patloc_tdr_forward_op` **did NOT** calculate the encoding matrix. Instead, it implemented the encoding process by calculations.
 
 If you run the codes with patience, a g-factor map (`gfactor`) can be calculated and displayed.
 
