@@ -15,9 +15,9 @@ load b1_8ch.mat; %coil sensitivity maps
 ```
 The coil sensitivity maps were complex-valued. The absolute values and phases are displayed.
 
-[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/pmri_recon_8ch_recon_b1_abs.png]]
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/pmri_recon_8ch_b1_abs.png]]
 
-[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/pmri_recon_8ch_recon_b1_phase.png]]
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/pmri_recon_8ch_b1_phase.png]]
 
 
 Then the underlying image `x` was spatially modulated by coil sensitivity maps.
@@ -53,4 +53,4 @@ The sampling in the k-space was simulated to skip one sample in both k<sub>x</su
 
 The history of the iterative reconstruction was shown below. It took 16 iterations to converge. A significant difference can be found between the first and the last reconstruction.
 
-[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/pmri_recon_8ch_recon_history.png]]
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/pmri_recon_8ch_history.png]]
