@@ -14,11 +14,8 @@ The sensitivity map for each coil was loaded from the data `b1_8ch.mat`. The com
 load b1_8ch.mat; %coil sensitivity maps
 ```
 The coil sensitivity maps were complex-valued. The absolute values and phases are displayed.
-
 [[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/pmri_recon_8ch_b1_abs.png]]
-
 [[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/pmri_recon_8ch_b1_phase.png]]
-
 
 Then the underlying image `x` was spatially modulated by coil sensitivity maps.
 
