@@ -13,6 +13,59 @@ For example, for an image of 128-by-128 pixels, the minimum and the maximum of t
 ## MRI reconstruction: fully sampled data in a Cartesian trajectory with a volume coil
 [This example](https://drive.google.com/file/d/1Yt5a1h7sODBq7s2_TchD_rgU_8x-5LYw/view?usp=sharing) reconstructs an image using a one-channel coil with a homogeneous sensitivity map. It samples data in a rectilinear Cartesian k-space with full sampling.
 
+### Codes explanation
+Here we simulated that the image `x` was spatially modulated by a volume RF coil with homogeneous sensitivity (all ones).
+```
+        for i=1:size(b1,3)
+            ORIG(:,:,i)=imresize(x.*b1(:,:,i),matrix{m_idx});
+        end;       
+```
+
+The spatial encoding magnetic fields were simulated as linearly varying magnetic field along horizontal and vertical directions.
+
+```
+        n_freq=matrix{m_idx}(2);
+        n_phase1=matrix{m_idx}(1);
+        
+        [grid_freq,grid_phase]=meshgrid([-floor(n_freq/2):ceil(n_freq/2)-1],[-floor(n_phase1/2) :1:ceil(n_phase1/2)-1]);
+        grid_freq=fmri_scale(grid_freq,ceil(n_freq/2)-1,-floor(n_freq/2));
+        grid_phase=fmri_scale(grid_phase,ceil(n_phase1/2)-1,-floor(n_phase1/2));
+        
+        G_general(:,:,1)=grid_phase;
+        G_general(:,:,2)=grid_freq;
+```
+
+K-space sampling coordinates were specified to cover the [-1 1) range in k<sub>x</sub> and k<sub>y</sub> directions.
+
+```
+                K{g_idx}=zeros(n_phase1,n_freq);
+                K{g_idx}(1:R{r_idx}(1):end,1:R{r_idx}(2):end)=1;
+                
+                [k_phase1,k_freq, k_phase2]=ind2sub(matrix{1},find(K{g_idx}));
+                
+                k_phase1=((k_phase1-1)-n_phase1./2)./n_phase1.*2;
+                k_freq=((k_freq-1)-n_freq./2)./n_freq.*2;
+                K_general=[k_phase1(:) k_freq(:)];
+```
+
+The actual MRI signal encoding and decoding were then simulated and reconstructed, respectively.
+
+```
+            tic;
+            [ACC_enc]=mri_patloc_tdr_forward_op('n_freq',matrix{m_idx}(2),'n_phase',matrix{m_idx}(1),'S',b1,'flag_display',1,'K_general',K_general,'G_general',G_general,'X',x0);
+            time_encoding_matrix=toc;
+            
+            % time-domain recon::decoding
+            tic;
+            [recon_opt,recon_history_opt,error_opt]=itdr4_core_ktraj_cg('n_freq',matrix{m_idx}(2),'n_phase',matrix{m_idx}(1),'Y',ACC_enc,'S',b1,'flag_display',0,'K_general',K_general,'G_general',G_general,'iteration_max',50,'epsilon',1e-80);
+            time_recon=toc;
+```
+
+The last part of the code was about combining images across MRI channels. As there was only one channel in this simulation, it was trivial.
+
+
+### Results
+
 The following shows the linear gradient fields along the x (left-right) and y (up-down) directions. Note that the maximum and the minimum values matches the requirement of Nyquist sampling ([-64 +63] for an image matrix of 128-by-128 pixels).
 
 [[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/pmri_linear_g.png]]
