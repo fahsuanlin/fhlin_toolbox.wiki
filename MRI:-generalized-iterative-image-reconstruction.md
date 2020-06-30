@@ -2,6 +2,14 @@ Here are routines to reconstruct MR images using an iterative solver. The purpos
 
 
 ## Definitions
+To satisfy the Nyquist sampling, the range of the (linear) gradient field and the k-space coordinates must be within the following ranges. Note that the maximum and the minimum of the (linear) gradient field depends on the image matrix size.
 
+For an image matrix of n-by-n, the ranges for (linear) gradient fields and k-space coordinates are:
+* Linear gradient fields: [-n/2 n/2-1]
+* K-space coordinate: [-1 1)
+
+For example, for an image of 128-by-128 pixels, the minimum and the maximum of the (linear) gradient fields are -64 and 63, respectively. The minimum and the maximum of the k-space coordinates are -1 and 0.9844 (1 - 1/64), respectively. 
 
 ## Examples  
+[The first example](https://drive.google.com/file/d/1Yt5a1h7sODBq7s2_TchD_rgU_8x-5LYw/view?usp=sharing) reconstruct an image using a one-channel coil with a homogeneous sensitivity map. It samples data in a rectilinear Cartesian k-space with full sampling.
+
