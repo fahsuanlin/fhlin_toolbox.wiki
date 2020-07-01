@@ -64,7 +64,7 @@ We can also evaluate the efficiency of spatial encoding by calculating the 'loca
             localk=itdr4_core_ktraj_localk('n_freq',matrix{m_idx}(2),'n_phase',matrix{m_idx}(1),'flag_display',1,'K_general',K_general,'G_general',G_general);
             etc_plot_localk(localk);
 ```
-[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/recon_patloc_localk.gif]]
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/recon_patloc_localk.png]]
 
 ### O-space
 
