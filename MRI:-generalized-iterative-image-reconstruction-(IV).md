@@ -11,7 +11,7 @@ Here are routines to reconstruct MR images using an iterative solver. The purpos
 
 
 
-[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/recon_8ch_radial_2x2.png]]
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/recon_8ch_radial_2x2.gif]]
 ### Spiral trajectory
 
 
