@@ -62,4 +62,4 @@ Further increase the accelertion rate to 3-fold (R=[3 1]) made no much differenc
 
 One way to correct the image distortion due to off-resonance is to collect two sets of data. One set has the phase-encoded data from the "bottom" of the k-space, and the other set has the phase-encoded data from the "top" of the k-space. These two sets are referred as "blipped-up" and "blipped-down", respectively. In fact, these two sets of data have different ways to accrue the magnetization phase due to off-resonance. Therefore they had different effects.
 
-To illustrate this phenomenon, [this code]() simulated data sets with blipped up and blipped down. You can see that 
+To illustrate this phenomenon, [this code]() simulated data sets with blipped up and blipped down. You can see images were either "compressed" or "stretched".  
