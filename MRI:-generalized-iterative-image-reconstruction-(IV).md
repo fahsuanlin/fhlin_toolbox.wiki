@@ -34,7 +34,7 @@ This corresponds to the k-space sampling pattern shown below.
 ```
 Here is the result of the reconstructed image over iterations.
 
-[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/pmri_recon_radial_k_full.png]]
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/recon_8ch_radial.gif]]
 
 Specifying the acceleration rate to be 2x2 down-samples the k-space data along both radial and angular directions by 2.
 ```
