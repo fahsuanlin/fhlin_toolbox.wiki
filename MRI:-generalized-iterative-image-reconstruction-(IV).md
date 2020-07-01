@@ -12,7 +12,7 @@ Here are routines to reconstruct MR images using an iterative solver. The purpos
 [This code]() simulated the MRI acquisition and reconstruction using a radial trajectory. 
 
 The k-space coordinates were specified here.
-
+```
             %sampling of gradient-field encoded data
             for g_idx=1:1
                 rr=[1:R{r_idx}(1):n_phase1];
