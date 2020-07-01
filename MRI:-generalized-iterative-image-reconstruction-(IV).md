@@ -9,9 +9,43 @@ Here are routines to reconstruct MR images using an iterative solver. The purpos
 
 ### Radial trajectory
 
+[This code]() simulated the MRI acquisition and reconstruction using a radial trajectory. 
+
+The k-space coordinates were specified here.
+
+            %sampling of gradient-field encoded data
+            for g_idx=1:1
+                rr=[1:R{r_idx}(1):n_phase1];
+                k_r=((rr-1)-n_phase1./2)./n_phase1.*2;
+                theta=[0:R{r_idx}(2):(n_freq-1)]./n_freq.*pi;
+                k_freq=[];
+                k_phase1=[];
+                for theta_idx=1:length(theta)
+                    k_freq=cat(2,k_freq,k_r.*cos(theta(theta_idx)));
+                    k_phase1=cat(2,k_phase1,k_r.*sin(theta(theta_idx)));
+                end;
+                K_general=[k_phase1(:) k_freq(:)];
+            end;
+```
+This corresponds to the k-space sampling pattern shown below.
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/recon_8ch_radial.gif]]
 
 
+```
+Here is the result of the reconstructed image over iterations.
+
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/pmri_recon_radial_k_full.png]]
+
+Specifying the acceleration rate to be 2x2 down-samples the k-space data along both radial and angular directions by 2.
+```
+R={
+    [2 2],
+    };
+```
+
+Here is the result of the reconstructed image over iterations.
 [[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/recon_8ch_radial_2x2.gif]]
+
 ### Spiral trajectory
 
 
