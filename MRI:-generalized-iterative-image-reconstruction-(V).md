@@ -43,7 +43,7 @@ Two sets of SEMs are shown here.
 [[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/pmri_recon_patloc_sem.png]]
 
 
-Here is the result of the reconstructed image over iterations.
+Here is the result of the reconstructed image over iterations. The center of the field of view has rather blurred reconstruction. This is because the SEMs around the center of the FOV are smooth and they don't have sufficiently independent information to reconstruct image voxels from the encoded data. 
 
 [[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/recon_patloc.gif]]
 
@@ -56,6 +56,15 @@ R={
 
 Here is the result of the reconstructed image over iterations.
 [[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/recon_patloc_2x2.gif]]
+
+We can also evaluate the efficiency of spatial encoding by calculating the 'local k-space', which is the plot of a k-space sampling at different image voxels. 
+
+```
+            %local k-space calculation/plot
+            localk=itdr4_core_ktraj_localk('n_freq',matrix{m_idx}(2),'n_phase',matrix{m_idx}(1),'flag_display',1,'K_general',K_general,'G_general',G_general);
+            etc_plot_localk(localk);
+```
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/recon_patloc_localk.gif]]
 
 ### O-space
 
