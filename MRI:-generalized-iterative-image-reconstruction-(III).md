@@ -67,6 +67,9 @@ g<sub>r</sub> = sqrt(diag(<b>E<sup>T</sup>E</b>))<sub>r</sub> * sqrt(diag((<b>E<
 
 where the subscript r is an index to the image voxel. diag(.)<sub>r</sub> indicates the operation to take the diagonal entries from a matrix operand and then to extract the value corresponding to the location indexed by r. The subscript T represents the Hermittian operation (complex conjugate and trnaspose) of a matrix.
 
+Without any regularization, g-factor is equal or larger than 1. The larger the g-factor, the worse the signal-to-noise ratio (SNR). Sometimes people use 1/g-factor to quantify the efficiency of the accelerated imaging as a smaller value corresponds to a lower efficiency (SNR).
+
+### g-factor calculation in practice
 In our calculation, there are two ways to derive the g-factor map. The first one is to explicitly calculate the encoding matrix <b>E</b>. This is done by the following codes.
 
 
@@ -96,5 +99,37 @@ In our calculation, there are two ways to derive the g-factor map. The first one
 If you run the codes with patience, a g-factor map (`gfactor`) can be calculated and displayed.
 
 [[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/pmri_recon_8ch_gfactor.png]]
+
+The other approach to calculate the g-factor is to use the iterative solver. Here is the trick:
+
+```
+            g_1=zeros(matrix{1});
+            g_2=zeros(matrix{1});
+            mm=zeros(matrix{1});
+            %only calculate a fraction of image voxels because the
+            %computation is slow!
+            mm(1:4:end,1:4:end)=1;
+            ll=find(mm(:));
+            tic;
+            g_1_tmp=zeros(length(ll),1);
+            g_2_tmp=zeros(length(ll),1);
+            parfor v_idx=1:length(ll)
+                fprintf('[%04d|%04d]:: %1.1f%%...\r',v_idx,length(ll),v_idx./length(ll).*100);
+                b=zeros(matrix{1});
+                b(ll(v_idx))=1;
+                [recon,recon_history_optd0,d0,g2]=itdr4_core_ktraj_cg('n_freq',matrix{m_idx}(2),'n_phase',matrix{m_idx}(1),'Y',{b},'S',b1,'flag_display',0,'K_general',K_general,'G_general',G_general,'iteration_max',20,'epsilon',1e-80,'flag_cg_gfactor',1);
+                g_1_tmp(v_idx)=recon(ll(v_idx));
+                g_2_tmp(v_idx)=g2(ll(v_idx));
+            end;
+            g_1(ll)=g_1_tmp(:);
+            g_2(ll)=g_2_tmp(:);
+            t_cpu=toc;
+            fprintf('\n');
+            gfactor=sqrt(real(g_1).*real(g_2));
+```
+
+Namely, g-factor is calculated pixel-by-pixel. Therefore, NxN image reconstructions are needed to calculate the g-factor map. While this takes a long time, the advantage is that you do NOT need to provide the encoding matrix explicitly. [This code](https://drive.google.com/file/d/1ZrOxK3_Ok3hTrf0yplZBMRXNWWTxyoon/view?usp=sharing) implements the iterative approach for g-factor calculation.
+
+ 
 
 
