@@ -52,8 +52,8 @@ R={
 
 Without changing any other codes, the reconstructed image had much reduced distortion. This was because the **effective echo spacing** was reduced by half in R=[2 1].
 
-[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/pmri_offresonance_recon_200hz_eps0p5ms_R2.png.gif]]
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/pmri_offresonance_recon_200hz_eps0p5ms_R2.png]]
 
 Further increase the accelertion rate to 3-fold (R=[3 1]) made no much difference. 
 
-[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/pmri_offresonance_recon_200hz_eps0p33ms_R3.png.gif]]
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/pmri_offresonance_recon_200hz_eps0p33ms_R3.png]]
