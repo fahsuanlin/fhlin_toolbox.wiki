@@ -5,38 +5,49 @@ Here are routines to reconstruct MR images using an iterative solver. The purpos
 
 **Note**: Please refer to the [page](https://github.com/fahsuanlin/fhlin_toolbox/wiki/MRI:-generalized-iterative-image-reconstruction-(I)) for the range for k-space coordinates and the strength of spatial encoding magnetic fields (gradients).
 
-## MRI reconstruction: accelerated imaging in a non-Cartesian trajectory 
+## MRI reconstruction: MRI by nonlinear spatial encoding magnetic fields
 
-### Radial trajectory
+### PatLoc
 
-[This code](https://drive.google.com/file/d/1Pdpnrabu8fO9JoKzjda7yEgD5fBNvB5O/view?usp=sharing) simulated the MRI acquisition and reconstruction using a radial trajectory. 
+[This code](https://drive.google.com/file/d/1Pdpnrabu8fO9JoKzjda7yEgD5fBNvB5O/view?usp=sharing) simulated the MRI acquisition and reconstruction using a PatLoc spatial encoding magnetic (SEM) fields.
 
-The k-space coordinates were specified here.
+The SEM's were specified here.
 ```
-            %sampling of gradient-field encoded data
-            for g_idx=1:1
-                rr=[1:R{r_idx}(1):n_phase1];
-                k_r=((rr-1)-n_phase1./2)./n_phase1.*2;
-                theta=[0:R{r_idx}(2):(n_freq-1)]./n_freq.*pi;
-                k_freq=[];
-                k_phase1=[];
-                for theta_idx=1:length(theta)
-                    k_freq=cat(2,k_freq,k_r.*cos(theta(theta_idx)));
-                    k_phase1=cat(2,k_phase1,k_r.*sin(theta(theta_idx)));
-                end;
-                K_general=[k_phase1(:) k_freq(:)];
+        load('patloc_8ch.mat');
+        b1_z=squeeze(b1_z(:,:,3,:));;
+
+        ......
+
+        for i=1:8
+            bz_tmp=imresize(b1_z(:,:,i),matrix{1},'bilinear');
+            Bz(:,:,i)=bz_tmp;
+        end;
+        bz=Bz;
+        %patloc SEMs
+        for i=1:8
+            b(:,i)=reshape(bz(:,:,i),[size(bz,1)*size(bz,2),1]);
+        end;
+        [v,s,u]=svd(b,0);
+        for g_idx=1:8
+            gg=zeros(size(bz,1),size(bz,2));
+            for i=1:8
+                gg=gg+u(i,g_idx).*bz(:,:,i);
             end;
+            G_general(:,:,g_idx)=reshape(fmri_scale(gg(:),ceil(n_freq/2)-1,-floor(n_freq/2),mask_circle(:)),[matrix{m_idx}(1) matrix{m_idx}(2)]);
+        end;
+        G_general=G_general(:,:,[4:5]);
+
 ```
 
-This corresponds to the k-space sampling pattern shown below.
-[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/pmri_recon_radial_k_full.png]]
+Two sets of SEMs are shown here.
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/pmri_recon_patloc_sem.png]]
 
 
 Here is the result of the reconstructed image over iterations.
 
-[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/recon_8ch_radial.gif]]
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/recon_patloc.gif]]
 
-Specifying the acceleration rate to be 2x2 down-samples the k-space data along both radial and angular directions by 2.
+Specifying the acceleration rate to be 2x2 down-samples the k-space data along at two dimensions by 2.
 ```
 R={
     [2 2],
@@ -44,9 +55,9 @@ R={
 ```
 
 Here is the result of the reconstructed image over iterations.
-[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/recon_8ch_radial_2x2.gif]]
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/recon_patloc_2x2.gif]]
 
-### Spiral trajectory
+### O-space
 
 [This code](https://drive.google.com/file/d/1UVgn4lM2JKEP4FrnmIL9VPOV-z1lC9HF/view?usp=sharing) simulated the MRI acquisition and reconstruction using a radial trajectory. 
 
