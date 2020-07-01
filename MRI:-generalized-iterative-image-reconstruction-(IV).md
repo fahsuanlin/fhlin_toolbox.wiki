@@ -48,6 +48,38 @@ Here is the result of the reconstructed image over iterations.
 
 ### Spiral trajectory
 
+[This code]() simulated the MRI acquisition and reconstruction using a radial trajectory. 
+
+The k-space coordinates were taken from [here](https://web.stanford.edu/class/rad229/Matlab.html). We arbitrarily took the first leave of the spiral and scaled it by 0.6.
+
+```
+            %spiral trajectory from https://web.stanford.edu/class/rad229/Matlab.html
+            load('spiral.mat');
+            k_traj=ksp(:,1); %only the first leaf
+ 
+            ...
+
+            %sampling of gradient-field encoded data
+            for g_idx=1:1
+                
+                kx=real(k_traj);
+                ky=imag(k_traj);
+                               
+                kx=kx/(max(abs(real(k_traj)))).*.6;
+                ky=ky./(max(abs(imag(k_traj)))).*.6;
+                
+                K_general=[kx(:) ky(:)];
+            end;
+
+```
+
+This corresponds to the k-space sampling pattern shown below.
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/pmri_recon_spiral_k_full.png]]
+
+
+Here is the result of the reconstructed image over iterations.
+
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/recon_8ch_spiral.gif]]
 
 
  
