@@ -27,11 +27,11 @@ The k-space coordinates were specified here.
                 K_general=[k_phase1(:) k_freq(:)];
             end;
 ```
+
 This corresponds to the k-space sampling pattern shown below.
 [[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/pmri_recon_radial_k_full.png]]
 
 
-```
 Here is the result of the reconstructed image over iterations.
 
 [[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/recon_8ch_radial.gif]]
