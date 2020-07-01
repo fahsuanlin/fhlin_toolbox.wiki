@@ -57,3 +57,9 @@ Without changing any other codes, the reconstructed image had much reduced disto
 Further increase the accelertion rate to 3-fold (R=[3 1]) made no much difference. 
 
 [[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/pmri_offresonance_recon_200hz_eps0p33ms_R3.png]]
+
+### Blipped-up and Blipped-down
+
+One way to correct the image distortion due to off-resonance is to collect two sets of data. One set has the phase-encoded data from the "bottom" of the k-space, and the other set has the phase-encoded data from the "top" of the k-space. These two sets are referred as "blipped-up" and "blipped-down", respectively. In fact, these two sets of data have different ways to accrue the magnetization phase due to off-resonance. Therefore they had different effects.
+
+To illustrate this phenomenon, [this code]() simulated data sets with blipped up and blipped down. You can see that 
