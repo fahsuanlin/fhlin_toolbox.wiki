@@ -1,0 +1,59 @@
+Here are routines to reconstruct MR images using an iterative solver. The purpose is to reconstruct images based on data encoded by either spatially linear or nonlinear gradient fields, including [PatLoc](https://pubmed.ncbi.nlm.nih.gov/18299913/) or [O-space](https://pubmed.ncbi.nlm.nih.gov/20665789/?from_term=o-space+mri&from_pos=6) imaging.
+
+
+## Definitions
+
+**Note**: Please refer to the [page](https://github.com/fahsuanlin/fhlin_toolbox/wiki/MRI:-generalized-iterative-image-reconstruction-(I)) for the range for k-space coordinates and the strength of spatial encoding magnetic fields (gradients).
+
+## MRI reconstruction: MRI with off-resonance artifact
+
+[This code]() simulated the MRI reconstruction with the presence of an off-resonance field, which was described as:
+
+```
+            %_______________________________________________________________           
+            %off-resonance
+            [xx, yy]=meshgrid(1:matrix{m_idx}(1), 1:matrix{m_idx}(2));
+            rr=sqrt((yy-round(matrix{m_idx}(1)/8)).^2+(xx-round(matrix{m_idx}(2)/2)).^2);
+            dF_general=fmri_scale(exp(-1.*rr./10).^(1),1,0).*200; %max. off-renance of 200 Hz
+            dFt_general=yy.*1.*1e-3; % 1-ms echo spacing
+            %_______________________________________________________________           
+
+```
+The distribution of the off-resonance field was denoted by `dF_general`. Specifically, its maximal value was 200 Hz. The location of the maximal off-resonance was around the midline (x-direction) close to the anterior part of the brain. This was intended to simulate the prominent off-resonance at the orbitofrontal cortex. Its distribution is shown here. 
+
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/pmri_offresonance_field.png]]
+
+During image encoding (data acquisition), we simulated an EPI trajectory. In particular, the phase encoding direction was along the y-axis (anterior-posterior direction). We simulated the acquisition with an echo spacing of 1 ms. This echo spacing led to the accumulated time for magnetizations to accrue phase due to the off-resonance field, as described by `dFt_general`. 
+
+When data were encoded with the presence of an off-resonance field, while the reconstruction did not account for it, there was an off-resonance artifact. The following codes had two sets of the encoded data. The first one had no off-resonance effect, while the second one included the off-resonance effect. 
+
+```
+            % time-domain recon::encoding
+            tic;
+            [ACC_enc]=mri_patloc_tdr_forward_op('n_freq',matrix{m_idx}(2),'n_phase',matrix{m_idx}(1),'S',b1,'flag_display',1,'K_general',K_general,'G_general',G_general,'X',x0);
+            [ACC_enc_offresonance]=mri_patloc_tdr_forward_op('n_freq',matrix{m_idx}(2),'n_phase',matrix{m_idx}(1),'S',b1,'flag_display',1,'K_general',K_general,'G_general',G_general,'X',x0,'dF_general',dF_general,'dFt_general',dFt_general);
+            time_encoding_matrix=toc;
+            
+```
+Ignoring the off-resonance field led to a reconstructed image with significant distortion around the location with strong off-resonance.
+
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/pmri_offresonance_recon_200hz_eps1ms_R1.png]]
+
+### Acceleration reduces the distortion
+
+One way to reduce the image distortion due to off-resonance is to use accelerated acquisition. Namely, the phase accrued along a read-out train due to off-resonance is reduced. Therefore the distortion artifact can be suppressed. This is done by specifying the acceleration rate
+```
+R={
+    [1 1],
+    [2 1], %acceleration by 2x 
+    [3 1], %acceleration by 3x 
+    };
+```
+
+Without changing any other codes, the reconstructed image had much reduced distortion. This was because the **effective echo spacing** was reduced by half in R=[2 1].
+
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/pmri_offresonance_recon_200hz_eps0p5ms_R2.png.gif]]
+
+Further increase the accelertion rate to 3-fold (R=[3 1]) made no much difference. 
+
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/pmri_offresonance_recon_200hz_eps0p33ms_R3.png.gif]]
