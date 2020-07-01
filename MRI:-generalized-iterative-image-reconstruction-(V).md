@@ -116,7 +116,7 @@ Three SEMs were scaled to satisfy Nyquist sampling. And the range of the k-space
 
 Here is the result of the reconstructed image over iterations. Like PatLoc, the center of the field of view has rather blurred reconstruction. This is because the SEMs around the center of the FOV are smooth and they don't have sufficiently independent information to reconstruct image voxels from the encoded data. 
 
-[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/recon_ospace_2x2x2.gif]]
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/recon_ospace.gif]]
 
 The lack of spatial encoding around the FOV center is clearly illustrated by the limited coverage of the k-space for those image voxels.
-[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/pmri_recon_ospace_2x2x2_localk.png]]
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/pmri_recon_ospace_localk.png]]
