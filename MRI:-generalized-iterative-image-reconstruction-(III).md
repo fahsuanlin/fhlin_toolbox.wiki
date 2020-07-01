@@ -89,8 +89,9 @@ In our calculation, there are two ways to derive the g-factor map. The first one
 
 ```
 [This script](https://drive.google.com/file/d/1ZheAq3lqr2UzZ2Y8ovEkYhgxsSnkYRfQ/view?usp=sharing) implements the codes above. If you run it, you will find that it takes quite a while, because the matrix size is large: the size of the encoding matrix will be (N x N / R x N<sub>ch</sub>)-by-(N x N), where N is the image matrix, R is the acceleration rate, and N<sub>ch</sub> denotes the number of channels in a receiver coil array. 
-
-**Note** Here the encoding matrix was calculated explicitly by the function `mri_patloc_tdr_forward`, which is different from the function `mri_patloc_tdr_forward_op` at the beginning of this page. The difference was that `mri_patloc_tdr_forward_op` **did NOT** calculate the encoding matrix. Instead, it implemented the encoding process by calculations.
+**Note**: We used a smaller image matrix (64 x 64) here in order to accelerate the g-factor calculation. The other trick is to separate image voxels into mutually exclusive sets. In other words, instead of estimating the g-factor across the whole FOV at once, you may repetitively calculate g-factors at each set of image voxels that are aliased together because of sub-sampling. Such a set should be much smaller than the whole image. This is feasible mostly for Cartesian sampling with the acceleration rate in integer multiples. Other trajectories, such as radial and spiral, may not work.
+  
+**Note**: Here the encoding matrix was calculated explicitly by the function `mri_patloc_tdr_forward`, which is different from the function `mri_patloc_tdr_forward_op` at the beginning of this page. The difference was that `mri_patloc_tdr_forward_op` **did NOT** calculate the encoding matrix. Instead, it implemented the encoding process by calculations.
 
 If you run the codes with patience, a g-factor map (`gfactor`) can be calculated and displayed.
 
