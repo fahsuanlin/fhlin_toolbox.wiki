@@ -13,6 +13,17 @@ For an image matrix of n-by-n, the ranges for (linear) gradient fields and k-spa
 
 For example, for an image of 128-by-128 pixels, the minimum and the maximum of the (linear) gradient fields are -64 and 63, respectively. The minimum and the maximum of the k-space coordinates are -1 and 0.9844 (1 - 1/64), respectively. 
 
+## Applications
+
+In addition to the simple example below, these routines can be used to various applications.
+
+* [MRI reconstructions with data of various SNRs](https://github.com/fahsuanlin/fhlin_toolbox/wiki/MRI:-Fully-sampled-data-in-a-Cartesian-trajectory-with-a-volume-coil;-SNR-changes)
+* [Accelerated imaging with a Cartesian sampling trajectory](https://github.com/fahsuanlin/fhlin_toolbox/wiki/MRI:-Accelerated-imaging-in-a-Cartesian-trajectory)
+* [Accelerated imaging with a non-Cartesian sampling trajectory](https://github.com/fahsuanlin/fhlin_toolbox/wiki/MRI:-Accelerated-imaging-in-a-non-Cartesian-trajectory)
+* [Accelerated imaging with a spatial prior](https://github.com/fahsuanlin/fhlin_toolbox/wiki/MRI:-Accelerated-imaing-with-spatial-prior)
+* [MRI with nonlinear spatial encoding magnetic fields](https://github.com/fahsuanlin/fhlin_toolbox/wiki/MRI:-Nonlinear-spatial-encoding-magnetic-fields)
+* [MRI with off-resonance artifacts](https://github.com/fahsuanlin/fhlin_toolbox/wiki/MRI:-Off-resonance-artifact)
+
 ## MRI reconstruction: fully sampled data in a Cartesian trajectory with a volume coil
 [This example](https://drive.google.com/file/d/1Yt5a1h7sODBq7s2_TchD_rgU_8x-5LYw/view?usp=sharing) reconstructs an image using a one-channel coil with a homogeneous sensitivity map. It samples data in a rectilinear Cartesian k-space with full sampling.
 
