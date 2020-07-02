@@ -1,5 +1,8 @@
-Here are routines to reconstruct MR images using an iterative solver. The purpose is to reconstruct images based on data encoded by either spatially linear or nonlinear gradient fields, including [PatLoc](https://pubmed.ncbi.nlm.nih.gov/18299913/) or [O-space](https://pubmed.ncbi.nlm.nih.gov/20665789/?from_term=o-space+mri&from_pos=6) imaging.
+This is the first example of using a collection of routines to reconstruct MR images using an iterative solver. These routines are expected to reconstruct images based on data encoded by either spatially linear or nonlinear gradient fields, including [PatLoc](https://pubmed.ncbi.nlm.nih.gov/18299913/) or [O-space](https://pubmed.ncbi.nlm.nih.gov/20665789/?from_term=o-space+mri&from_pos=6) imaging.
 
+## Introduction
+
+Formulating the MRI data acquisition (encoding) and image reconstruction (decoding) as a linear equation, an iterative numerical solver can be used to reconstruct images that involve a versatile combination of receiver coil arrays, k-space trajectories, spatial encoding magnetic fields, and the presence of nuisance fields. Specifically, the iterative solver is based on the conjugated-gradient algorithm, which has been [reported](https://pubmed.ncbi.nlm.nih.gov/11590639/) to be a generalized approach in sensitivity encoded MRI.
 
 ## Definitions
 To satisfy the Nyquist sampling, the range of the (linear) gradient field and the k-space coordinates must be within the following ranges. Note that the maximum and the minimum of the (linear) gradient field depends on the image matrix size.
