@@ -100,7 +100,7 @@ If you run the codes with patience, a g-factor map (`gfactor`) can be calculated
 
 [[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/pmri_recon_8ch_gfactor.png]]
 
-The other approach to calculate the g-factor is to use the iterative solver. Here is the trick:
+The other approach to calculate the g-factor is to use the iterative solver. The method was described in "G-factor Maps of Conjugate Gradient SENSE Reconstruction", Liu et al., Proc. ISMRM (2008): 1285.
 
 ```
             g_1=zeros(matrix{1});
