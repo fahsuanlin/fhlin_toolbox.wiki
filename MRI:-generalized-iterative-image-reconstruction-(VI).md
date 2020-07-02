@@ -54,12 +54,18 @@ Without changing any other codes, the reconstructed image had much reduced disto
 
 [[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/pmri_offresonance_recon_100hz_eps0p5ms_R2.png]]
 
-Further increase the accelertion rate to 3-fold (R=[3 1]) made no much difference. 
+Further increase the acceleration rate to 3-fold (R=[3 1]) reduces the image distortion at the frontal region.
 
 [[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/pmri_offresonance_recon_100hz_eps0p33ms_R3.png]]
+
+For a better comparison visually, reconstructions with no acceleration, 2-fold, and 3-fold accelerations are display with the image **without** off-resonance artifact in the following from the left to the right column. Visually the "compressed" brain in the frontal region becomes less prominent in higher accelerations (reduced effective echo-spacing).
+
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/pmri_offresonance_recon_100hz_blipup_R1R2R3orig.png]]
 
 ### Blipped-up and Blipped-down
 
 One way to correct the image distortion due to off-resonance is to collect two sets of data. One set has the phase-encoded data from the "bottom" of the k-space, and the other set has the phase-encoded data from the "top" of the k-space. These two sets are referred as "blipped-up" and "blipped-down", respectively. In fact, these two sets of data have different ways to accrue the magnetization phase due to off-resonance. Therefore they had different effects.
 
-To illustrate this phenomenon, [this code]() simulated data sets with blipped up and blipped down. You can see images were either "compressed" or "stretched".  
+To illustrate this phenomenon, [this code]() simulated data sets with blipped up and blipped down. You can see images were either "compressed" or "stretched".  The image at the left is the reconstruction **without** any off-resonance artifact, while the images at middle and right are reconstruction with a blipup and blipdown trajectory, respectively.
+
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/pmri_offresonance_recon_100hz_blipupdn_R1.png]]
