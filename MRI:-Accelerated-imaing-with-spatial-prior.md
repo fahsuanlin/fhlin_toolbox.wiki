@@ -24,9 +24,8 @@ SNR=[10]; %amplitude SNR
 Then the simulated acquisition and image reconstruction followed other examples. However, we provide a spatial prior `x0` to see how this information is going to change the outcome.
 
 ```
-            [recon_opt_x0,recon_history_opt_x0,error_opt_x0]=itdr4_core_ktraj_cg('n_freq',matrix{m_idx}(2),'n_phase',matrix{m_idx}(1),'Y',ACC_enc,'S',b1,'flag_display',1,'X0',x0,'lambda',1e-7,'K_general',K_general,'G_general',G_general,'iteration_max',50,'epsilon',1e-80);
-            [recon_opt,recon_history_opt,error_opt]=itdr4_core_ktraj_cg('n_freq',matrix{m_idx}(2),'n_phase',matrix{m_idx}(1),'Y',ACC_enc,'S',b1,'flag_display',1,'K_general',K_general,'G_general',G_general,'iteration_max',50,'epsilon',1e-80);
-
+[recon_opt_x0,recon_history_opt_x0,error_opt_x0]=itdr4_core_ktraj_cg('n_freq',matrix{m_idx}(2),'n_phase',matrix{m_idx}(1),'Y',ACC_enc,'S',b1,'flag_display',1,'X0',x0,'lambda',1e-7,'K_general',K_general,'G_general',G_general,'iteration_max',50,'epsilon',1e-80);
+[recon_opt,recon_history_opt,error_opt]=itdr4_core_ktraj_cg('n_freq',matrix{m_idx}(2),'n_phase',matrix{m_idx}(1),'Y',ACC_enc,'S',b1,'flag_display',1,'K_general',K_general,'G_general',G_general,'iteration_max',50,'epsilon',1e-80);
 
 ```
 
