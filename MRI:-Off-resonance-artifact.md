@@ -14,7 +14,7 @@ Here are routines to reconstruct MR images using an iterative solver. The purpos
             %off-resonance
             [xx, yy]=meshgrid(1:matrix{m_idx}(1), 1:matrix{m_idx}(2));
             rr=sqrt((yy-round(matrix{m_idx}(1)/8)).^2+(xx-round(matrix{m_idx}(2)/2)).^2);
-            dF_general=fmri_scale(exp(-1.*rr./10).^(1),1,0).*200; %max. off-renance of 200 Hz
+            dF_general=fmri_scale(exp(-1.*rr./10).^(1),1,0).*100; %max. off-renance of 100 Hz
             dFt_general=yy.*1.*1e-3; % 1-ms echo spacing
             %_______________________________________________________________           
 
