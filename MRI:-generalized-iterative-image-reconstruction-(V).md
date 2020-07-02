@@ -9,7 +9,7 @@ Here are routines to reconstruct MR images using an iterative solver. The purpos
 
 ### PatLoc
 
-[This code]() simulated the MRI acquisition and reconstruction using a PatLoc spatial encoding magnetic (SEM) fields.
+[This code](https://drive.google.com/file/d/1CtpsNj52MgxpqilK56vOEZcqIA7DIYn4/view?usp=sharing) simulated the MRI acquisition and reconstruction using a PatLoc spatial encoding magnetic (SEM) fields.
 
 The SEM's were specified here.
 ```
@@ -74,7 +74,7 @@ The accelerated (2x2) acquisition leads to more sparse k-space coverage at image
 ### O-space
 
 
-[This code]() simulated the MRI acquisition and reconstruction of O-space imaging, where three spatial encoding magnetic (SEM) fields were used. They included two (almost) linear SEMs like typical x- and y-gradient fields, and a SEM whose iso-intensity contours are concentric circles. 
+[This code](https://drive.google.com/file/d/1UYyxZbTRS0p4tuv44Z86Aa0gkDN_a-Y-/view?usp=sharing) simulated the MRI acquisition and reconstruction of O-space imaging, where three spatial encoding magnetic (SEM) fields were used. They included two (almost) linear SEMs like typical x- and y-gradient fields, and a SEM whose iso-intensity contours are concentric circles. 
 
 Three SEM's were specified here.
 ```
