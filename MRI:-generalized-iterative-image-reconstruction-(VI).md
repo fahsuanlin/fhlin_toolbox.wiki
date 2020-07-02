@@ -7,7 +7,7 @@ Here are routines to reconstruct MR images using an iterative solver. The purpos
 
 ## MRI reconstruction: MRI with off-resonance artifact
 
-[This code]() simulated the MRI reconstruction with the presence of an off-resonance field, which was described as:
+[This code](https://drive.google.com/file/d/1fHGBaSLp6kZvWxpRoUUjxLRS4XJsvBRF/view?usp=sharing) simulated the MRI reconstruction with the presence of an off-resonance field, which was described as:
 
 ```
             %_______________________________________________________________           
@@ -87,7 +87,7 @@ For a better comparison visually, reconstructions with no acceleration, 2-fold, 
 
 One way to correct the image distortion due to off-resonance is to collect two sets of data. One set has the phase-encoded data from the "bottom" of the k-space, and the other set has the phase-encoded data from the "top" of the k-space. These two sets are referred as "blipped-up" and "blipped-down", respectively. In fact, these two sets of data have different ways to accrue the magnetization phase due to off-resonance. Therefore they had different effects.
 
-To illustrate this phenomenon, [this code]() simulated data sets with blipped up and blipped down. The following codes first simulated the trajectories and then acquisitions and reconstructions.
+To illustrate this phenomenon, [this code](https://drive.google.com/file/d/1ARzqJ7kSmicfz1vtcXuINWixL8V5lqZs/view?usp=sharing) simulated data sets with blipped up and blipped down. The following codes first simulated the trajectories and then acquisitions and reconstructions.
 
 ```
                 k_phase_t_up=(k_phase-1)./R{r_idx}(1); %this is for the time integral of the off-resonance; in accelerated acquisitions, the effective time for phase accruel is reduced by R-multiple, where R is the acceleration rate
