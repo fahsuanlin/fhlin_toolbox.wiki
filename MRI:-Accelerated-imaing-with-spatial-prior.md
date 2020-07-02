@@ -32,18 +32,16 @@ Then the simulated acquisition and image reconstruction followed other examples.
 
 The reconstruction `recon_opt_x0` is regularized to the provided spatial prior `x0`. 
 
-**Note**: A regularization parameter must be provided. Here we chose it to be 10<sup>-7</sup>. Tuning this number can impact the reconstruction signficantly. 
+**Note**: A regularization parameter must be provided. Here we chose it to be 10<sup>-7</sup>. Tuning this number can impact the reconstruction significantly. 
 
-The other reconstruction did not have any spatial prior.
+The other reconstruction did not have any spatial prior. The left, middle, and right images are reconstructions of data **without** any noise, with noise such that SNR = 10, and with noise (SNR = 10) but a spatial prior about the exact solution is provided, respectively. Providing a correct prior suppresses the noise at the center of the FOV (comparing between the middle and right image).
 
 Reconstructed images are shown here. 
 
-**Note**: Here we provide the **exact** solution as the spatial prior. However, this situation should never happen in the real world. Providing a prior deviating from the true solution causes biases. It is essenstial to choose your prior and the regularization paramter (&lambda) wisely. 
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/pmri_recon_prior_orig_noprior_priorlambda1en7.png]]
 
-### Reconstruction
-The history of the iterative reconstruction was shown below. It took 16 iterations to converge. A significant difference can be found between the first (upper left) and the last (lower right) reconstruction.
+**Note**: Here we provide the **exact** solution as the spatial prior. However, this situation should never happen in the real world. Providing a prior deviating from the true solution causes biases. It is essential to choose your prior and the regularization parameter (&lambda) wisely. 
 
-[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/pmri_recon_8ch_history.png]]
 
 
  
