@@ -6,8 +6,39 @@ Here are routines to reconstruct MR images using an iterative solver. The purpos
 **Note**: Please refer to the [page](https://github.com/fahsuanlin/fhlin_toolbox/wiki/MRI:-generalized-iterative-image-reconstruction-(I)) for the range for k-space coordinates and the strength of spatial encoding magnetic fields (gradients).
 
 ## MRI reconstruction: accelerated imaging with a spatial prior
-[This example]() reconstructs an image using an eight-channel coil array. It samples the k-space data sparsely by skipping one sample in both k<sub>x</sub> and k<sub>y</sub> in a rectilinear Cartesian k-space.  
+[This example]() reconstructs an image using an eight-channel coil array with the 2x2-fold acceleration and relatively low SNR (10). Without any other prior knowledge, the reconstructed image can be noisy. However, if a corret spatial prior is provided, the reconstructed image can have a higher quality.
 
+We first specified the acceleration rate and SNR for this simulation.
+
+```
+R={
+    [2 2],
+    };
+
+...
+
+SNR=[10]; %amplitude SNR
+
+```
+
+Then the simulated acquisition and image reconstruction followed other examples. However, we provide a spatial prior `x0` to see how this information is going to change the outcome.
+
+```
+            [recon_opt_x0,recon_history_opt_x0,error_opt_x0]=itdr4_core_ktraj_cg('n_freq',matrix{m_idx}(2),'n_phase',matrix{m_idx}(1),'Y',ACC_enc,'S',b1,'flag_display',1,'X0',x0,'lambda',1e-7,'K_general',K_general,'G_general',G_general,'iteration_max',50,'epsilon',1e-80);
+            [recon_opt,recon_history_opt,error_opt]=itdr4_core_ktraj_cg('n_freq',matrix{m_idx}(2),'n_phase',matrix{m_idx}(1),'Y',ACC_enc,'S',b1,'flag_display',1,'K_general',K_general,'G_general',G_general,'iteration_max',50,'epsilon',1e-80);
+
+
+```
+
+The reconstruction `recon_opt_x0` is regularized to the provided spatial prior `x0`. 
+
+**Note**: A regularization parameter must be provided. Here we chose it to be 10<sup>-7</sup>. Tuning this number can impact the reconstruction signficantly. 
+
+The other reconstruction did not have any spatial prior.
+
+Reconstructed images are shown here. 
+
+**Note**: Here we provide the **exact** solution as the spatial prior. However, this situation should never happen in the real world. Providing a prior deviating from the true solution causes biases. It is essenstial to choose your prior and the regularization paramter (&lambda) wisely. 
 
 ### Reconstruction
 The history of the iterative reconstruction was shown below. It took 16 iterations to converge. A significant difference can be found between the first (upper left) and the last (lower right) reconstruction.
