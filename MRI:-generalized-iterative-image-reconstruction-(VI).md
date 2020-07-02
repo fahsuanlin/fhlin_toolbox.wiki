@@ -66,6 +66,6 @@ For a better comparison visually, reconstructions with no acceleration, 2-fold, 
 
 One way to correct the image distortion due to off-resonance is to collect two sets of data. One set has the phase-encoded data from the "bottom" of the k-space, and the other set has the phase-encoded data from the "top" of the k-space. These two sets are referred as "blipped-up" and "blipped-down", respectively. In fact, these two sets of data have different ways to accrue the magnetization phase due to off-resonance. Therefore they had different effects.
 
-To illustrate this phenomenon, [this code]() simulated data sets with blipped up and blipped down. You can see images were either "compressed" or "stretched".  The image at the left is the reconstruction **without** any off-resonance artifact, while the images at middle and right are reconstruction with a blipup and blipdown trajectory, respectively.
+To illustrate this phenomenon, [this code]() simulated data sets with blipped up and blipped down. You can see images were either "compressed" or "stretched".  The image at the right is the reconstruction **without** any off-resonance artifact, while the images at left and middle are reconstructions with a blipped-up and blipped-down trajectory, respectively. The blipped-up and blipped-down trajectories cause copmression and inflation of the image in the frontal region, respectively.
 
-[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/pmri_offresonance_recon_100hz_blipupdn_R1.png]]
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/pmri_offresonance_recon_100hz_blipup_down_none.png]]
