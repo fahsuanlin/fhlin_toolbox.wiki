@@ -37,7 +37,7 @@ When data were encoded with the presence of an off-resonance field, while the re
 ```
 Ignoring the off-resonance field led to a reconstructed image with significant distortion around the location with strong off-resonance.
 
-[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/pmri_offresonance_recon_200hz_eps1ms_R1.png]]
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/pmri_offresonance_recon_100hz_eps1ms_R1.png]]
 
 ### Acceleration reduces the distortion
 
@@ -52,11 +52,11 @@ R={
 
 Without changing any other codes, the reconstructed image had much reduced distortion. This was because the **effective echo spacing** was reduced by half in R=[2 1].
 
-[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/pmri_offresonance_recon_200hz_eps0p5ms_R2.png]]
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/pmri_offresonance_recon_100hz_eps0p5ms_R2.png]]
 
 Further increase the accelertion rate to 3-fold (R=[3 1]) made no much difference. 
 
-[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/pmri_offresonance_recon_200hz_eps0p33ms_R3.png]]
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/pmri_offresonance_recon_100hz_eps0p33ms_R3.png]]
 
 ### Blipped-up and Blipped-down
 
