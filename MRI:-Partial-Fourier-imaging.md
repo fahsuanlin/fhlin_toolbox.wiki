@@ -9,7 +9,7 @@ Here are routines to reconstruct MR images using an iterative solver. The purpos
 [This example](https://drive.google.com/file/d/1W8BCbRUj7Rh0rqU84AwPyIolxT4hqZhO/view?usp=sharing) reconstructs an image using an eight-channel coil array. It partially samples the k-space data (75% in k<sub>y</sub>) with 2x2 accelerations (skipping one k-space sampling in both k<sub>x</sub> and k<sub>y</sub>) in a rectilinear Cartesian k-space.  
 
 ### K-space sampling pattern
-The following codes created two sampling patterns: one had full Fourier sampling (`K_general`) and the other one had 75% partial Fourier sampling (`K_general_pf`). Both had 2x2 acceleration.
+The following codes created two sampling patterns: one had full Fourier sampling (`K_general`) and the other one had 75% partial Fourier sampling (`K_general_pf`). Both had the 2x2 acceleration in this example, as specified by `R{r_idx}`.
 
 ```
            %sampling of gradient-field encoded data
