@@ -36,7 +36,7 @@ The partial Fourier sampling had the following pattern.
 
 [[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/pmri_recon_8ch_pf_k.png]]
 
-The reconstructed images are shown below. The left, middle, right ones are **without** partial Fouerier sampling, **with** partial Fourier sampling, and the difference (10x amplification for the visualization purpose) between two. At the boundary of the FOV had much higher noise in the reconstructio with parital Fourier sampling.
+The reconstructed images are shown below. The left, middle, right ones are **without** partial Fouerier sampling, **with** partial Fourier sampling, and the difference (10x amplification for the visualization purpose) between two. Reconstructed images are very similar. However, at the boundary of the FOV had much higher noise in the reconstruction with partial Fourier sampling.
 
 [[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/pmri_recon_8ch_pf.png]]
 
