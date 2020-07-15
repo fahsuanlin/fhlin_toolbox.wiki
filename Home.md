@@ -1,6 +1,6 @@
 # The repository of neuroimaging analysis tools
 
-This repository includes tools for various neuroimaging applications in [our lab](https://medbio.utoronto.ca/faculty/lin). Goto the [wiki page](https://github.com/fahsuanlin/fhlin_toolbox/wiki) for examples of using these tools for various MRI/EEG/MEG analyses.
+This repository includes tools for various neuroimaging applications in [our lab at the University of Toronto](https://medbio.utoronto.ca/faculty/lin) and at [Sunnybrook Research Institute ](https://sunnybrook.ca/research/team/member.asp?t=11&m=865&page=528). Goto the [wiki page](https://github.com/fahsuanlin/fhlin_toolbox/wiki) for examples of using these tools for various MRI/EEG/MEG analyses.
 
 Examples include MRI signal simulation, MRI  reconstruction, MEG/EEG processing, MRI rendering/exploration, invasive EEG (stereo-EEG, sEEG) modeling, MEG/EEG localization, fMRI experimental paradigm optimization, and causality modeling on neuroimaging data.
 
