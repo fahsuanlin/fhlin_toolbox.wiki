@@ -50,7 +50,7 @@ Here is the result of the reconstructed image over iterations.
 
 [This code](https://drive.google.com/file/d/1UVgn4lM2JKEP4FrnmIL9VPOV-z1lC9HF/view?usp=sharing) simulated the MRI acquisition and reconstruction using a radial trajectory. 
 
-The k-space coordinates were taken from [here](https://web.stanford.edu/class/rad229/Matlab.html). We arbitrarily took the first leave of the spiral and scaled it by 0.6.
+The k-space coordinates were taken from [here](https://web.stanford.edu/class/rad229/Matlab.html). We arbitrarily took the first leaf of the spiral and scaled it by 0.6.
 
 ```
             %spiral trajectory from https://web.stanford.edu/class/rad229/Matlab.html
