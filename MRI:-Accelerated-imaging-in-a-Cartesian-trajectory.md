@@ -128,7 +128,7 @@ The other approach to calculate the g-factor is to use the iterative solver. The
             gfactor=sqrt(real(g_1).*real(g_2));
 ```
 
-Namely, g-factor is calculated pixel-by-pixel. Therefore, NxN image reconstructions are needed to calculate the g-factor map. While this takes a long time, the advantage is that you do NOT need to provide the encoding matrix explicitly. [This code](https://drive.google.com/file/d/1ZrOxK3_Ok3hTrf0yplZBMRXNWWTxyoon/view?usp=sharing) implements the iterative approach for g-factor calculation.
+Namely, g-factor is calculated pixel-by-pixel. Therefore, NxN image reconstructions are needed to calculate a g-factor map of NxN image pixels. While this takes a long time, the advantage of this method is that you do NOT need to provide the encoding matrix explicitly. [This code](https://drive.google.com/file/d/1ZrOxK3_Ok3hTrf0yplZBMRXNWWTxyoon/view?usp=sharing) implements the iterative approach for the g-factor calculation.
 
  
 
