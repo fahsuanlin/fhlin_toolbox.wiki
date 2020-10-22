@@ -20,6 +20,9 @@ R={
 SNR=[10]; %amplitude SNR
 
 ```
+
+### regularization parameter choice
+
 When incorporating a spatial prior, a regularization constant is needed to trade-off between the discrepancy between measured and modeled data and the 'prior cost'. Estimating a good regularization constant is not an easy job. Typically it involves trials and errors. However, it has been suggested that the largest singular value of the system matrix that relates between the measurements and the unknown image to be solved can be a good hint. Here we use the power iteration approach to estimate the largest singular value.
 
 ```
@@ -28,6 +31,8 @@ When incorporating a spatial prior, a regularization constant is needed to trade
 ```
 
 Three regularization parameters in the following was arbitrarily set to the 1/100, 1/10, and a copy of this `lambda_est` to represent light, intermediate, and heavy regularization, respectively. A larger regularization parameter bias the reconstruction toward the given spatial prior, while a smaller regularization parameter reduce the influence of the spatial prior over the reconstruction.
+
+### spatial prior choice
 
 To bias the reconstruction toward a specified prior, we need to set this prior explicitly. Here, we provided a spatial prior `x0`, the true answer that generated the simulated measurements, to see how this information "guide" the reconstruction. For comparison, we also reconstructed an image without any prior information.
 
@@ -47,6 +52,7 @@ Here are images with priors of the exact answer `x0` (top row) and a zero image 
 
 [[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/pmri_recon_8ch_lambda_reg_crop.png]]
 
+### spatial prior in different representations
 
 The spatial prior can be represented in other domains. Two common choices are measuring the `sparsity` of the reconstructed image in the wavelet domain or the `smoothness` of the reconstructed image. These options were based on the belief that the image can be sparsely represented in a specific way or the image itself is spatially smooth.
 
