@@ -6,48 +6,32 @@ Here are routines to reconstruct MR images using an iterative solver. The purpos
 **Note**: Please refer to the [page](https://github.com/fahsuanlin/fhlin_toolbox/wiki/MRI:-generalized-iterative-image-reconstruction-(I)) for the range for k-space coordinates and the strength of spatial encoding magnetic fields (gradients).
 
 ## MRI reconstruction: compressed sensing
-[This example](https://drive.google.com/file/d/177T7xLqxY4wzQEq8PXEvff96rRV3JbMc/view?usp=sharing) uses the compressed sensing (CS) method to reconstruct an image using an eight-channel coil array with the 2x2-fold acceleration and relatively low SNR (10). Specifically, CS-MRI takes the L-1 norm of the sparse transformed (such as wavelet transform) image as the regularizer in the image reconstruction to recover "compressible" image with reduced data samples. The L-1 norm minimization is implemented by iteratively re-weighted least squares.
+[This example](https://drive.google.com/file/d/177T7xLqxY4wzQEq8PXEvff96rRV3JbMc/view?usp=sharing) uses the compressed sensing (CS) method to reconstruct an image using an eight-channel coil array with the 2x2-fold acceleration and relatively low SNR (10). Pratically, CS-MRI takes the L-1 norm of the sparse transformed (such as wavelet transform) image as the regularizer in the  reconstruction to recover the "compressible" image with reduced measurements. The L-1 norm minimization is implemented by iteratively re-weighted least squares.
 
-
-
-
-
-
-We first specified the acceleration rate and SNR for this simulation.
+Examples here use a regularization parameter set to 1/10 of the largest singular value of the system matrix estimated by the power iteration method. 
 
 ```
-R={
-    [2 2],
-    };
-
-...
-
-SNR=[10]; %amplitude SNR
-
+            [recon_opt_id,recon_history_opt_id,error_opt_id, d1,d2,l1_history_id, R_history_id]=itdr6_core_ktraj_cg('n_freq',matrix{m_idx}(2),'n_phase',matrix{m_idx}(1),'Y',ACC_enc,'S',b1,'flag_display',1,'X0',zeros(size(x0)),'lambda',lambda_est./10,'K_general',K_general,'G_general',G_general,'iteration_max',20,'epsilon',1e-80,'sparse_tx','id','n_l1_iteration',10);
+            [recon_opt_cs,recon_history_opt_cs,error_opt_cs, d1,d2,l1_history_cs, R_history_cs]=itdr6_core_ktraj_cg('n_freq',matrix{m_idx}(2),'n_phase',matrix{m_idx}(1),'Y',ACC_enc,'S',b1,'flag_display',1,'X0',zeros(size(x0)),'lambda',lambda_est./10,'K_general',K_general,'G_general',G_general,'iteration_max',20,'epsilon',1e-80,'sparse_tx','cs','n_l1_iteration',10);
+            [recon_opt_del2,recon_history_opt_del2,error_opt_del2, d1,d2,l1_history_del2, R_history_del2]=itdr6_core_ktraj_cg('n_freq',matrix{m_idx}(2),'n_phase',matrix{m_idx}(1),'Y',ACC_enc,'S',b1,'flag_display',1,'X0',zeros(size(x0)),'lambda',lambda_est./10,'K_general',K_general,'G_general',G_general,'iteration_max',20,'epsilon',1e-80,'sparse_tx','del2','n_l1_iteration',10);
+     
 ```
 
-Then the simulated acquisition and image reconstruction followed other examples. However, we provide a spatial prior `x0` to see how this information is going to change the outcome.
+Here are images *before* the iteratively re-weighted least squares. Namely, they are images upon the convergence of typical time-domain MRI reconstructions. Four images from the left are reconstructions with identity matrix, wavelet transform, and discrete Laplacian as the sparse transformation, and the original image, respectively.
 
-```
-[recon_opt_x0,recon_history_opt_x0,error_opt_x0]=itdr4_core_ktraj_cg('n_freq',matrix{m_idx}(2),'n_phase',matrix{m_idx}(1),'Y',ACC_enc,'S',b1,'flag_display',1,'X0',x0,'lambda',1e-7,'K_general',K_general,'G_general',G_general,'iteration_max',50,'epsilon',1e-80);
-[recon_opt,recon_history_opt,error_opt]=itdr4_core_ktraj_cg('n_freq',matrix{m_idx}(2),'n_phase',matrix{m_idx}(1),'Y',ACC_enc,'S',b1,'flag_display',1,'K_general',K_general,'G_general',G_general,'iteration_max',50,'epsilon',1e-80);
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/pmri_recon_8ch_cs_begin_crop.png]]
 
-```
+Here are images *after* the iteratively re-weighted least squares. All images are similar.
 
-The reconstruction `recon_opt_x0` is regularized to the provided spatial prior `x0`. 
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/pmri_recon_8ch_cs_end_crop.png]]
 
-**Note**: A regularization parameter must be provided. Here we chose it to be 10<sup>-7</sup>. Tuning this number can impact the reconstruction significantly. 
 
-The other reconstruction did not have any spatial prior. The left, middle, and right images are reconstructions of data **without** any noise, with noise such that SNR = 10, and with noise (SNR = 10) but a spatial prior about the exact solution is provided, respectively. Providing a correct prior suppresses the noise at the center of the FOV (comparing between the middle and right image).
+Animated images show how reconstructions converge over the 10 iterations for the L1-norm minimization process.
 
-Reconstructed images are shown here. 
-
-[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/pmri_recon_prior_orig_noprior_priorlambda1en7.png]]
-
-**Note**: Here we provide the **exact** solution as the spatial prior. However, this situation should never happen in the real world. Providing a prior deviating from the true solution causes biases. It is essential to choose your prior and the regularization parameter (&lambda) wisely. 
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/recon_8ch_mra_cs_id.gif]]
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/recon_8ch_mra_cs_wavelet.gif]]
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/recon_8ch_mra_cs_del2.gif]]
 
 
 
- 
-
-
+**Note**: A truly compressible image (with sparse representation in a specific domain) is the key to have a nice result.
