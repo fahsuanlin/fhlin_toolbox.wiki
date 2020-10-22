@@ -26,12 +26,9 @@ Here are images *after* the iteratively re-weighted least squares. All images ar
 [[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/pmri_recon_8ch_cs_end_crop.png]]
 
 
-Animated images show how reconstructions converge over the 10 iterations for the L1-norm minimization process.
+Animated images show how reconstructions converge over the 10 iterations for the L1-norm minimization process. The wavelet transform was used as the sparse transformation.
 
-[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/recon_8ch_mra_cs_id.gif]]
 [[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/recon_8ch_mra_cs_wavelet.gif]]
-[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/recon_8ch_mra_cs_del2.gif]]
-
 
 
 **Note**: A truly compressible image (with sparse representation in a specific domain) is the key to have a nice result.
