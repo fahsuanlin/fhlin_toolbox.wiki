@@ -26,7 +26,7 @@ Here are images *after* the iteratively re-weighted least squares. All images ar
 [[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/pmri_recon_8ch_cs_end_crop.png]]
 
 
-Animated images show how reconstructions converge over the 10 iterations for the L1-norm minimization process. The wavelet transform was used as the sparse transformation.
+The animated image shows how reconstructions converge over the 10 iterations for the L1-norm minimization process. Each image is the converged reconstruction using the conjugated gradient algorithm. A (diagonal) source covariance matrix is then updated based on the current converged reconstruction for the next iteration. The wavelet transform was used as the sparse transformation. The small number at the upper-left corner indicates the iteration number.
 
 [[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/recon_8ch_mra_cs_wavelet.gif]]
 
