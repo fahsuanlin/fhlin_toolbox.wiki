@@ -3,7 +3,7 @@ Here are routines to reconstruct MR images using an iterative solver. The purpos
 
 ## Definitions
 
-**Note**: Please refer to the [page](https://github.com/fahsuanlin/fhlin_toolbox/wiki/MRI:-generalized-iterative-image-reconstruction-(I)) for the range for k-space coordinates and the strength of spatial encoding magnetic fields (gradients).
+**Note**: Please refer to the [page](https://github.com/fahsuanlin/fhlin_toolbox/wiki/MRI:-generalized-iterative-reconstruction) for the range for k-space coordinates and the strength of spatial encoding magnetic fields (gradients).
 
 ## MRI reconstruction: partial Fourier imaging
 [This example](https://drive.google.com/file/d/1U9jwHCG_WmwyeiZa1-BDIi7tJNZzFAIM/view?usp=sharing) reconstructs an image using an eight-channel coil array. It partially samples the k-space data (75% in k<sub>y</sub>) with 2x2 accelerations (skipping one k-space sampling in both k<sub>x</sub> and k<sub>y</sub>) in a rectilinear Cartesian k-space.  
