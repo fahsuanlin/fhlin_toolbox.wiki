@@ -3,7 +3,7 @@ Here are routines to reconstruct MR images using an iterative solver. The purpos
 
 ## Definitions
 
-**Note**: Please refer to the [page](https://github.com/fahsuanlin/fhlin_toolbox/wiki/MRI:-generalized-iterative-image-reconstruction-(I)) for the range for k-space coordinates and the strength of spatial encoding magnetic fields (gradients).
+**Note**: Please refer to the [page](https://github.com/fahsuanlin/fhlin_toolbox/wiki/MRI:-generalized-iterative-reconstruction) for the range for k-space coordinates and the strength of spatial encoding magnetic fields (gradients).
 
 ## MRI reconstruction: compressed sensing
 [This example](https://drive.google.com/file/d/1AYjKBTtzphNs0_Xm7jA_Nz0O78khfb07/view?usp=sharing) uses the compressed sensing (CS) method to reconstruct an image using an eight-channel coil array with the 2x2-fold acceleration and relatively low SNR (10). Pratically, CS-MRI takes the L-1 norm of the sparse transformed (such as wavelet transform) image as the regularizer in the  reconstruction to recover the "compressible" image with reduced measurements. The L-1 norm minimization is implemented by iteratively re-weighted least squares.
