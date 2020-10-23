@@ -3,7 +3,7 @@ Here are routines to reconstruct MR images using an iterative solver. The purpos
 
 ## Definitions
 
-**Note**: Please refer to the [page](https://github.com/fahsuanlin/fhlin_toolbox/wiki/MRI:-generalized-iterative-image-reconstruction-(I)) for the range for k-space coordinates and the strength of spatial encoding magnetic fields (gradients).
+**Note**: Please refer to the [page](https://github.com/fahsuanlin/fhlin_toolbox/wiki/MRI:-generalized-iterative-image-reconstruction) for the range for k-space coordinates and the strength of spatial encoding magnetic fields (gradients).
 
 ## MRI reconstruction: accelerated imaging in a Cartesian trajectory 
 [This example](https://drive.google.com/file/d/1W8BCbRUj7Rh0rqU84AwPyIolxT4hqZhO/view?usp=sharing) reconstructs an image using an eight-channel coil array. It samples the k-space data sparsely by skipping one sample in both k<sub>x</sub> and k<sub>y</sub> in a rectilinear Cartesian k-space.  
