@@ -3,7 +3,7 @@ Here are routines to reconstruct MR images using an iterative solver. The purpos
 
 ## Definitions
 
-**Note**: Please refer to the [page](https://github.com/fahsuanlin/fhlin_toolbox/wiki/MRI:-generalized-iterative-image-reconstruction-(I)) for the range for k-space coordinates and the strength of spatial encoding magnetic fields (gradients).
+**Note**: Please refer to the [page](https://github.com/fahsuanlin/fhlin_toolbox/wiki/MRI:-generalized-iterative-reconstruction) for the range for k-space coordinates and the strength of spatial encoding magnetic fields (gradients).
 
 ## MRI reconstruction: MRI by nonlinear spatial encoding magnetic fields
 
