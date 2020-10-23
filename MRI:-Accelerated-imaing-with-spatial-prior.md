@@ -3,7 +3,7 @@ Here are routines to reconstruct MR images using an iterative solver. The purpos
 
 ## Definitions
 
-**Note**: Please refer to the [page](https://github.com/fahsuanlin/fhlin_toolbox/wiki/MRI:-generalized-iterative-image-reconstruction-(I)) for the range for k-space coordinates and the strength of spatial encoding magnetic fields (gradients).
+**Note**: Please refer to the [page](https://github.com/fahsuanlin/fhlin_toolbox/wiki/MRI:-generalized-iterative-reconstruction) for the range for k-space coordinates and the strength of spatial encoding magnetic fields (gradients).
 
 ## MRI reconstruction: accelerated imaging with a spatial prior
 [This example](https://drive.google.com/file/d/1ZFkiqRVrIqzhiFrsLB5HP_KQNY7TsbX8/view?usp=sharing) reconstructs an image using an eight-channel coil array with the 2x2-fold acceleration and relatively low SNR (10). Without any other prior knowledge, the reconstructed image can be noisy. However, if a correct spatial prior is provided, the reconstructed image can have a higher quality.
