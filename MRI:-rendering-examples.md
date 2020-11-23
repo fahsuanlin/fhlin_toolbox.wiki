@@ -13,15 +13,17 @@ return;
 
 ## Show registration between fMRI and structural MRI
 
+Overlay functional/diffusion MRI data on structural MRI. Registration between volumes of different slice prescriptions may occur. 
+
 ```
 close all; clear all;
 
-targ=MRIread('/Users/fhlin_admin/workspace/7t_music_skku/subjects/SUB4A/mri/orig.mgz');
-subject='SUB4A';
+targ=MRIread('/Users/fhlin_admin/workspace/7t_music_skku/subjects/SUB1A/mri/orig.mgz');
+subject='SUB1A';
 
 targ_reg=eye(4);
 
-f=MRIread('../unpack/bold/009/fmcprstc.nii.gz');
+dti=MRIread('../unpack/bold/008/fmcprstc.nii.gz');
 
 
 % do registration between pre- and post-OP by the following command:
@@ -32,15 +34,25 @@ f=MRIread('../unpack/bold/009/fmcprstc.nii.gz');
 % %check registration
 % tkregisterfv --mov ../../../s057/DTI/nodif_brain.nii.gz --reg register.dat --surfs
 
-f_reg=etc_read_xfm('file_xfm','bb_register_009.dat');
+%dti_reg=etc_read_xfm('file_xfm','/Users/fhlin_admin/workspace/7t_music_skku/subjects/SUB4A/tmp/register.dat'); %for MAC/Linux
+%dti_reg=etc_read_xfm('file_xfm','D:\fhlin\Users\fhlin_admin\workspace\seeg\subjects\s057\tmp\register.dat'); %for PC
 
-f_t=MRIvol2vol(f,targ,f_reg);
+dti_reg=etc_read_xfm('file_xfm','bb_register_init.dat');
+%dti_reg=etc_read_xfm('file_xfm','bb_register_008.dat');
+
+dtim=MRIvol2vol(dti,targ,dti_reg);
+%%%%% if needed, use the registration toool ('k' in etc_render_fsbrain) to
+%%%%% register manually and expert the registration matrix as
+%%%%% `overlay_xfm`. Then use the product dti_reg*overlay_xfm as the
+%%%%% transformation
+% dtim=MRIvol2vol(dti,targ,dti_reg*overaly_xfm);
 
 %load the Talairach transformation matrix from the "pre-OP" data
 talxfm=etc_read_xfm('file_xfm','/Users/fhlin_admin/workspace/7t_music_skku/subjects/SUB4A/mri/transforms/talairach.xfm'); %for MAC/Linux
-%talxfm=etc_read_xfm('file_xfm','D:\fhlin\Users\fhlin_admin\workspace\7t_music_skku\subjects\SUB4A\mri\transforms\talairach.xfm'); %for PC
+%talxfm=etc_read_xfm('file_xfm','D:\fhlin\Users\fhlin_admin\workspace\seeg\subjects\s057\mri\transforms\talairach.xfm'); %for PC
 
-etc_render_fsbrain('surf','orig','hemi','rh','subject',subject,'vol',targ,'overlay_vol',f_t,'overlay_threshold',[20 50]); 
+etc_render_fsbrain('surf','orig','hemi','rh','subject',subject,'vol',targ,'overlay_vol',dtim,'overlay_threshold',[100 500]); 
 
 return;
+
 ```
