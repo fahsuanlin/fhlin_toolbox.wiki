@@ -87,8 +87,9 @@ For comparison, the spatial normalization (morphing) can also be done by the com
 ```
 mri_vol2vol --mov orig.mgz --targ $FREESURFER_HOME/average/mni305.cor.mgz --xfm transforms/talairach.xfm --o orig-in-mni305.mgz
 ```
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/surf_vol_toolbox.png]]
 
-Then you can examine the result, which should be similar to images obtained above.
+Then you can examine the result, which should be similar to images obtained above. The difference is likely due to methods of interpolation. In Matlab implementation, the morphing was done by the nearest-neighbor search. The command line `mri_vol2vol` was done by trilinear interpolation by default.
 
 ```
 %command line mri_vol2vol
@@ -96,3 +97,4 @@ mrim_compare=MRIread('/Users/fhlin_admin/workspace/seeg/subjects/s031/mri/orig-i
 etc_render_fsbrain('surf','orig','hemi','rh','subject','fsaverage','vol',template,'overlay_vol',mrim_compare,'overlay_threshold',[50 200]); 
 
 ```
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/surf_vol_mrivol2vol.png]]
