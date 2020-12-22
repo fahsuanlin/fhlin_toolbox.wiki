@@ -113,6 +113,9 @@ setenv('SUBJECTS_DIR','/Users/fhlin_admin/workspace/seeg/subjects/'); %for MAC/L
 mri=MRIread('/Users/fhlin_admin/workspace/seeg/subjects/s031/mri/T1.mgz'); %for MAC/Linux
 %mri=etc_MRIread('D:\fhlin\Users\fhlin_admin\workspace\seeg\subjects\s031\mri\orig.mgz'); %for PC
 
+%load the Talairach transformation matrix from the "post-OP" data
+talxfm=etc_read_xfm('file_xfm','/Users/fhlin_admin/workspace/seeg/subjects/s031/mri/transforms/talairach.xfm'); %for MAC/Linux
+%talxfm=etc_read_xfm('file_xfm','D:\fhlin\Users\fhlin_admin\workspace\seeg\subjects\s031\mri\transforms\talairach.xfm'); %for PC
 
 template=MRIread('/Applications/freesurfer/average/mni305.cor.subfov2.mgz');
 template_reg=etc_read_xfm('file_xfm','/Applications/freesurfer/average/mni305.cor.subfov2.reg'); %for MAC/Linux
