@@ -56,3 +56,43 @@ etc_render_fsbrain('surf','orig','hemi','rh','subject',subject,'vol',targ,'overl
 return;
 
 ```
+## Convert individual's MRI to the template
+Use the toolbox to morph individual's T1-weighted MRI to the template (MNI305, subject "fsaverage"). The key is to calculate the transformation matrix correctly.
+
+```
+close all; clear all;
+
+setenv('SUBJECTS_DIR','/Users/fhlin_admin/workspace/seeg/subjects/'); %for MAC/Linux
+%setenv('SUBJECTS_DIR','D:\fhlin\Users\fhlin_admin\workspace\seeg\subjects'); %for PC
+
+mri=MRIread('/Users/fhlin_admin/workspace/seeg/subjects/s031/mri/T1.mgz'); %for MAC/Linux
+%mri=etc_MRIread('D:\fhlin\Users\fhlin_admin\workspace\seeg\subjects\s031\mri\orig.mgz'); %for PC
+
+%load the Talairach transformation matrix from the "post-OP" data
+talxfm=etc_read_xfm('file_xfm','/Users/fhlin_admin/workspace/seeg/subjects/s031/mri/transforms/talairach.xfm'); %for MAC/Linux
+%talxfm=etc_read_xfm('file_xfm','D:\fhlin\Users\fhlin_admin\workspace\seeg\subjects\s031\mri\transforms\talairach.xfm'); %for PC
+
+
+template=MRIread('/Applications/freesurfer/subjects/fsaverage/mri/T1.mgz');
+
+%inv(mri.vox2ras)*inv(talxfm)*template.vox2ras; %<<<< Vox2Vox matrix
+%inv(mri.vox2ras)*inv(talxfm)*template.vox2ras; %<<<< tkRAS2tkRAS matrix
+mrim=MRIvol2vol(mri,template,mri.tkrvox2ras*inv(mri.vox2ras)*inv(talxfm)*template.vox2ras*inv(template.tkrvox2ras)); %tkRAS-to-tkRAS
+etc_render_fsbrain('surf','orig','hemi','rh','subject','fsaverage','vol',template,'overlay_vol',mrim,'overlay_threshold',[50 200]); 
+
+return;
+```
+For comparison, the spatial normalization (morphing) can also be done by the command line `mri_vol2vol` in FreeSurfer.
+
+```
+mri_vol2vol --mov orig.mgz --targ $FREESURFER_HOME/average/mni305.cor.mgz --xfm transforms/talairach.xfm --o orig-in-mni305.mgz
+```
+
+Then you can examine the result, which should be similar to images obtained above.
+
+```
+%command line mri_vol2vol
+mrim_compare=MRIread('/Users/fhlin_admin/workspace/seeg/subjects/s031/mri/orig-in-mni305.mgz');
+etc_render_fsbrain('surf','orig','hemi','rh','subject','fsaverage','vol',template,'overlay_vol',mrim_compare,'overlay_threshold',[50 200]); 
+
+```
