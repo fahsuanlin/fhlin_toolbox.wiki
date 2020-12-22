@@ -98,3 +98,38 @@ etc_render_fsbrain('surf','orig','hemi','rh','subject','fsaverage','vol',templat
 
 ```
 [[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/surf_vol_mrivol2vol.png]]
+
+
+
+## Convert individual's MRI to the template-II
+The MNI305 template typically comes with the 2-mm resolution with a 76x76x93 image matrix. This is the volume resolution and dimension for $FREESURFER_HOME/average/mni305.cor.subfov2.mgz. The following script shows how to morph the individual's T1 MRI to such a template.
+
+```
+close all; clear all;
+
+setenv('SUBJECTS_DIR','/Users/fhlin_admin/workspace/seeg/subjects/'); %for MAC/Linux
+%setenv('SUBJECTS_DIR','D:\fhlin\Users\fhlin_admin\workspace\seeg\subjects'); %for PC
+
+mri=MRIread('/Users/fhlin_admin/workspace/seeg/subjects/s031/mri/T1.mgz'); %for MAC/Linux
+%mri=etc_MRIread('D:\fhlin\Users\fhlin_admin\workspace\seeg\subjects\s031\mri\orig.mgz'); %for PC
+
+
+template=MRIread('/Applications/freesurfer/average/mni305.cor.subfov2.mgz');
+template_reg=etc_read_xfm('file_xfm','/Applications/freesurfer/average/mni305.cor.subfov2.reg'); %for MAC/Linux
+
+%inv(mri.vox2ras)*inv(talxfm)*template.vox2ras; %<<<< Vox2Vox matrix
+%inv(mri.vox2ras)*inv(talxfm)*template.vox2ras; %<<<< tkRAS2tkRAS matrix
+mrim=MRIvol2vol(mri,template,mri.tkrvox2ras*inv(mri.vox2ras)*inv(talxfm)*template.vox2ras*inv(template.tkrvox2ras)); %tkRAS-to-tkRAS
+etc_render_fsbrain('surf','orig','hemi','rh','subject','fsaverage','vol_reg',template_reg,'vol',template,'overlay_vol',mrim,'overlay_threshold',[50 200]); 
+return;
+
+```
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/surf_vol_subj2mni.png]]
+
+Alternatively, you can also morph the template (MNI305 brain in 2-mm resolution) to individual's anatomical space.
+```
+mrim=MRIvol2vol(template,mri,inv(mri.tkrvox2ras*inv(mri.vox2ras)*inv(talxfm)*template.vox2ras*inv(template.tkrvox2ras))); %tkRAS-to-tkRAS
+etc_render_fsbrain('surf','orig','hemi','rh','subject','s031','vol_reg',eye(4),'vol',mri,'overlay_vol',mrim,'overlay_threshold',[50 200]); 
+```
+[[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/surf_vol_mni2subj.png]]
+
