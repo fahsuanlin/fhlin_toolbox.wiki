@@ -1,6 +1,6 @@
 # SEEG: view registered electrodes 
 
-Registered electrodes can be visualized in both cortical surfaces and brain volumes and surfaces reconstructed by FreeSufer. The example script can be [downloaded here](https://drive.google.com/open?id=1vi45llm326fmjTUF2auN2mq7X4IKk70e). This script shows electrodes on the template subject "fsaverage"
+Registered electrodes can be visualized in both cortical surfaces and brain volumes and surfaces reconstructed by FreeSufer. The following code shows electrodes on the template subject "fsaverage"
 
 ```
 close all; clear all;
