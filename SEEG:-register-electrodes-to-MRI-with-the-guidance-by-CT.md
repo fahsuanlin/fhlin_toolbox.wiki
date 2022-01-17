@@ -25,7 +25,11 @@ We used `flirt` in FSL to do the registration.
 **NOTE**: The post-surgery MRI can be more distorted. And the post-surgery MRI was acquired from a 1.5 T scanner, instead of from a 3T scanner as pre-surgery MRI. Thus, we initialized the registration matrix with the one from the pre-surgery MRI registration limited the registration search range.
 ```
 % flirt -in s031_postCT-0002-00001-000001.nii -ref postMR_orig.nii -out CT_postMR.nii -omat CT_postMR.mat -dof 6 -init CT_preMR.mat -searchrx -10 10 -searchry -10 10 -searchrz -10 10
+```
 
+**NOTE**: FreeSurfer's bb_register can be quite helpful sometimes flirt does not work.
+```
+% bbregister --s s031 --mov s031_postCT-0002-00001-000001.nii --init-best-rr --reg ./register.dat --t1
 ```
 ## Step 4: Examine the co-registration between CT and MRI 
 Use the `freeview` from FreeSurfer to examine the co-registration between CT and pre-surgery MRI and between CT and post-surgery MRI, separately.
@@ -34,7 +38,11 @@ Use the `freeview` from FreeSurfer to examine the co-registration between CT and
 % tkregisterfv --s s031 --mov ./CT_preMR.nii.gz --reg identity
 % tkregisterfv --s s031_post --mov ./CT_postMR.nii.gz --reg identity --surfs
 ```
+**NOTE**: If you use bb_register,  here is the command to examine results.
 
+```
+% tkregisterfv --mov s031_postCT-0002-00001-000001.nii  --reg register.dat --surfs
+```
 Take the CT image as an overlay image and use the "heat" colormap, you can see locations of electrode contacts in yellow/red on top of the MRI in grayscale. Here is the snapshot of the co-registration between CT and pre-surgery MRI at a coronal slice. The reddish boundary was the skull from CT. The co-registration between CT and MRI can be verified visually.
 
 [[https://github.com/fahsuanlin/fhlin_toolbox/blob/master/images/CT_preMR_examine.png]]
