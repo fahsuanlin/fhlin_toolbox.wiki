@@ -1,6 +1,6 @@
 # SEEG: register electrodes to MRI with the guidance by CT 
 
-Here are steps to use CT to guide the registration of SEEG electrode contacts.
+Here are steps to use CT to guide the registration of SEEG electrode contacts. The same procedure can be used to visualize the overlap between images before and after brain resection for epilepsy patients.
 
 ## Step 1: Prepare working environment and files 
 Make sure that you have MRI (orig volume) collected before and after the implantation and CT at the same place. Here we prepared all files in the NIFTI (.nii) format.
