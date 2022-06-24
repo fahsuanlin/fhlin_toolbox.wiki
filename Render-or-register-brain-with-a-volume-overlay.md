@@ -37,8 +37,8 @@ Overlaying data with multiple time points can be done by preparing volumes and s
 1. Run the script to render overlay and underlay brain volumes as described above.
 2. Press 'k' to invoke the registration window. Register between underlay and overlay brain volumes by rotation and translation.
 3. Export the transformation matrix to the Matlab work space by pressing the "Export" button. A variable `overlay_xfm` will be exported.
-4. Calculate the new transformation matrix R by
+4. Replace the transformation matrix in the file by the new transformation matrix **R**:
 
-R = r * overlay_xfm,
+**R** = **r** * 'overlay_xfm',
 
-where 'r' is the transformation matrix read from the file as defined in the previous script.
+where **r** is the transformation matrix read from the file as defined in the previous script.
