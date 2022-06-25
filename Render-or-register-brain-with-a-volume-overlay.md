@@ -41,4 +41,4 @@ Overlaying data with multiple time points can be done by preparing volumes and s
 
 **R** = **r** * 'overlay_xfm',
 
-where **r** is the transformation matrix read from the file as defined in the script.
+where **r** is the transformation matrix read from the file defined in the script.
