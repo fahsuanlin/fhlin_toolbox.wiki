@@ -7,6 +7,12 @@ Here are routines to reconstruct MR images using an iterative solver. The purpos
 
 ## MRI reconstruction: accelerated imaging in a non-Cartesian trajectory 
 
+
+Data:
+- [B1 maps](https://github.com/fahsuanlin/fhlin_toolbox/blob/master/scripts/b1_8ch.mat)
+
+- [Structual image underlay](https://github.com/fahsuanlin/fhlin_toolbox/blob/master/scripts/mprage_slice160.mat)
+
 ### Radial trajectory
 
 [This code](https://drive.google.com/file/d/1Pdpnrabu8fO9JoKzjda7yEgD5fBNvB5O/view?usp=sharing) simulated the MRI acquisition and reconstruction using a radial trajectory. 
