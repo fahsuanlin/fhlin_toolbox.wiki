@@ -9,7 +9,7 @@ Here are routines to reconstruct MR images using an iterative solver. The purpos
 Data:
 - [B1 maps](https://github.com/fahsuanlin/fhlin_toolbox/blob/master/scripts/b1_8ch.mat)
 
-- [Structual image underlay](https://github.com/fahsuanlin/fhlin_toolbox/blob/master/scripts/mprage_slice160.mat)
+- [Structural image underlay](https://github.com/fahsuanlin/fhlin_toolbox/blob/master/scripts/mprage_slice160.mat)
 
 ## MRI reconstruction: accelerated imaging in a Cartesian trajectory 
 [This example](https://drive.google.com/file/d/1W8BCbRUj7Rh0rqU84AwPyIolxT4hqZhO/view?usp=sharing) reconstructs an image using an eight-channel coil array. It samples the k-space data sparsely by skipping one sample in both k<sub>x</sub> and k<sub>y</sub> in a rectilinear Cartesian k-space.  
