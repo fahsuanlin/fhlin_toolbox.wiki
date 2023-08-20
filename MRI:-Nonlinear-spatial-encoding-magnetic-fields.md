@@ -16,7 +16,7 @@ Data:
 
 - [SEM maps](https://github.com/fahsuanlin/fhlin_toolbox/blob/master/scripts/patloc_8ch.mat)
 
-- [Structual image underlay](https://github.com/fahsuanlin/fhlin_toolbox/blob/master/scripts/mprage_slice160.mat)
+- [Structural image underlay](https://github.com/fahsuanlin/fhlin_toolbox/blob/master/scripts/mprage_slice160.mat)
 
 The SEM's were specified here.
 ```
