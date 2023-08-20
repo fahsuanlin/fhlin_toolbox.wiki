@@ -12,8 +12,9 @@ Here are routines to reconstruct MR images using an iterative solver. The purpos
 [This code](https://drive.google.com/file/d/1CtpsNj52MgxpqilK56vOEZcqIA7DIYn4/view?usp=sharing) simulated the MRI acquisition and reconstruction using a PatLoc spatial encoding magnetic (SEM) fields.
 
 Data:
--[B1 maps](https://github.com/fahsuanlin/fhlin_toolbox/blob/master/scripts/b1_8ch.mat)
--[SEM maps](https://github.com/fahsuanlin/fhlin_toolbox/blob/master/scripts/patloc_8ch.mat)
+- [B1 maps](https://github.com/fahsuanlin/fhlin_toolbox/blob/master/scripts/b1_8ch.mat)
+
+- [SEM maps](https://github.com/fahsuanlin/fhlin_toolbox/blob/master/scripts/patloc_8ch.mat)
 
 The SEM's were specified here.
 ```
