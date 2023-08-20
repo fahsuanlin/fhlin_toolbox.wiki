@@ -4,6 +4,12 @@ This is the first example of using a collection of routines to reconstruct MR im
 
 Formulating the MRI data acquisition (encoding) and image reconstruction (decoding) as a linear equation, an iterative numerical solver can be used to reconstruct images that involve a versatile combination of receiver coil arrays, k-space trajectories, spatial encoding magnetic fields, and the presence of nuisance fields. Specifically, the iterative solver is based on the conjugated-gradient algorithm, which has been [reported](https://pubmed.ncbi.nlm.nih.gov/11590639/) to be a generalized approach in sensitivity encoded MRI.
 
+
+Data:
+- [B1 maps](https://github.com/fahsuanlin/fhlin_toolbox/blob/master/scripts/b1_8ch.mat)
+
+- [Structural image underlay](https://github.com/fahsuanlin/fhlin_toolbox/blob/master/scripts/mprage_slice160.mat)
+
 ## Definitions
 To satisfy the Nyquist sampling, the range of the (linear) gradient field and the k-space coordinates must be within the following ranges. Note that the maximum and the minimum of the (linear) gradient field depends on the image matrix size.
 
