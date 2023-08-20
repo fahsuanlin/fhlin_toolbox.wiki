@@ -13,6 +13,8 @@ Data:
 
 - [Structural image underlay](https://github.com/fahsuanlin/fhlin_toolbox/blob/master/scripts/mprage_slice160.mat)
 
+- [Spiral trajectory](https://github.com/fahsuanlin/fhlin_toolbox/blob/master/scripts/spiral.mat)
+
 ### Radial trajectory
 
 [This code](https://drive.google.com/file/d/1Pdpnrabu8fO9JoKzjda7yEgD5fBNvB5O/view?usp=sharing) simulated the MRI acquisition and reconstruction using a radial trajectory. 
