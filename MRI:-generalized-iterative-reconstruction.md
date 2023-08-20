@@ -6,8 +6,6 @@ Formulating the MRI data acquisition (encoding) and image reconstruction (decodi
 
 
 Data:
-- [B1 maps](https://github.com/fahsuanlin/fhlin_toolbox/blob/master/scripts/b1_8ch.mat)
-
 - [Structural image underlay](https://github.com/fahsuanlin/fhlin_toolbox/blob/master/scripts/mprage_slice160.mat)
 
 ## Definitions
