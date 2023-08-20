@@ -11,7 +11,7 @@ Here are routines to reconstruct MR images using an iterative solver. The purpos
 Data:
 - [B1 maps](https://github.com/fahsuanlin/fhlin_toolbox/blob/master/scripts/b1_8ch.mat)
 
-- [Structual image underlay](https://github.com/fahsuanlin/fhlin_toolbox/blob/master/scripts/mprage_slice160.mat)
+- [Structural image underlay](https://github.com/fahsuanlin/fhlin_toolbox/blob/master/scripts/mprage_slice160.mat)
 
 ### Radial trajectory
 
