@@ -17,7 +17,9 @@ Here are plots of the magnitude and phase images for each RF coil in a 32-channe
 ## Usage:
 [This script](https://drive.google.com/open?id=1KdlCwYQBIq0Xy12yWw8Qdy_un39iTr-O) calculates the quasi-static magnetic field given the spatial distribution of linear current filaments and FOV using Biot-Savart’s law. Additional codes are drawing the coil geometry, reading head geometry, and scaling values.
 
-[This script](https://drive.google.com/open?id=1cSqHz7gCvPqvQnGl74unbDnQY7dG6ekj) simulates and displays the B1 field for an 32-channel head array coil. The geometry of a 32-channel head coil array is defined in [here](https://drive.google.com/open?id=1uGt9GZ5qliXcWJwCKEFZlh9N5YK8ifx9).
+[This script](https://drive.google.com/open?id=1cSqHz7gCvPqvQnGl74unbDnQY7dG6ekj) simulates and displays the B1 field for an 32-channel head array coil. 
 
 Data:
 - [A scalp surface 3D model](https://github.com/fahsuanlin/fhlin_toolbox/blob/master/scripts/lh.lf_outer_skull_surface.asc)
+
+- [The geometry of a 32-channel head coil array](https://github.com/fahsuanlin/fhlin_toolbox/blob/master/scripts/array_32.txt)
