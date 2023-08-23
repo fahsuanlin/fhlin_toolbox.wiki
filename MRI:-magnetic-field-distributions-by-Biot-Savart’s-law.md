@@ -22,4 +22,4 @@ Here are plots of the magnitude and phase images for each RF coil in a 32-channe
 Data:
 - [A scalp surface 3D model](https://github.com/fahsuanlin/fhlin_toolbox/blob/master/scripts/lh.lf_outer_skull_surface.asc)
 
-- [The geometry of a 32-channel head coil array](https://github.com/fahsuanlin/fhlin_toolbox/blob/master/scripts/array_32.txt)
+- [The geometry of a 32-channel head coil array](https://github.com/fahsuanlin/fhlin_toolbox/blob/master/scripts/array_circle32.txt)
