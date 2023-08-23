@@ -20,6 +20,6 @@ Here are plots of the magnitude and phase images for each RF coil in a 32-channe
 [This script](https://drive.google.com/open?id=1cSqHz7gCvPqvQnGl74unbDnQY7dG6ekj) simulates and displays the B1 field for an 32-channel head array coil. 
 
 Data:
-- [A scalp surface 3D model](https://github.com/fahsuanlin/fhlin_toolbox/blob/master/scripts/lh.lf_outer_skull_surface.asc)
+- [A scalp surface 3D model](https://github.com/fahsuanlin/fhlin_toolbox/blob/master/scripts/lh.lf_outer_skin_surface.asc)
 
 - [The geometry of a 32-channel head coil array](https://github.com/fahsuanlin/fhlin_toolbox/blob/master/scripts/array_circle32.txt)
