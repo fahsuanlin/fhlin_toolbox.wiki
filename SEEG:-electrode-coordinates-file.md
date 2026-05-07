@@ -13,23 +13,22 @@ The following fields should be supplied:
 
 ## 3. Coordinate transformation.
 To transform electrode contact coordinates among different systems:
-```
-case 'tkr'
-            if(~isempty(findstr(filename,'tkr')))
-                name=sprintf('%s_tkr',fstem);
-            else
-                name=sprintf('%s',fstem);
-            end;
-        case 'mni'
-            if(~isempty(etc_render_fsbrain.talxfm))
-                coords=etc_render_fsbrain.vol.tkrvox2ras*inv(etc_render_fsbrain.vol.vox2ras)*inv(etc_render_fsbrain.vol_pre_xfm)*inv(etc_render_fsbrain.talxfm)*coords;
-            else
-                fprintf('no ''talxfm'' for etc_render_fsbrain global variable. error!\n'); return;                
-            end;
-            name=sprintf('%s',fstem);
 
-        case 'tal'
-            if(~isempty(etc_render_fsbrain.talxfm))
+### 3.1 no transformation is needed for freesurfer surface coordinate system
+
+### 3.2 MNI coordinates. If provided coordinates are in MNI space, use this conversion:
+
+```
+coords_tkr=vol.tkrvox2ras*inv(vol.vox2ras)*inv(talxfm)*coords_mni;
+```
+
+Here `vol` is the MRI volume structure. `talxfm` is the Talairach transformation provided by FreeSurfer. `coord_tkr` and `coord_mni` are coordinates of FreeSurfer surface and MNI coordinates, respectively.
+
+### 3.2 Talairach coordinates. If provided coordinates are in Talirach space, use this conversion:
+
+
+
+```
                 M2T.rotn  = [      1         0         0         0;
                     0    0.9988    0.0500         0;
                     0   -0.0500    0.9988         0;
@@ -45,14 +44,14 @@ case 'tkr'
                     0         0         0    1.0000 ];
                 for ii=1:size(coords,2)
                     if(coords(3,ii)<0)
-                        coords(:,ii)=inv(M2T.rotn * M2T.downZ) * coords(:,ii);
+                        coords(:,ii)=inv(M2T.rotn * M2T.downZ) * coords_tal(:,ii);
                     else
-                        coords(:,ii)=inv(M2T.rotn * M2T.upZ) * coords(:,ii);
+                        coords(:,ii)=inv(M2T.rotn * M2T.upZ) * coords_tal(:,ii);
                     end;
-                    coords(:,ii)=etc_render_fsbrain.vol.tkrvox2ras*inv(etc_render_fsbrain.vol.vox2ras)*inv(etc_render_fsbrain.vol_pre_xfm)*inv(etc_render_fsbrain.talxfm)*coords(:,ii);
+                    coords_tkr(:,ii)=vol.tkrvox2ras*inv(vol.vox2ras)*inv(talxfm)*coords(:,ii);
                 end;
-                name=sprintf('%s',fstem);
-            else
-                fprintf('no ''talxfm'' for etc_render_fsbrain global variable. error!\n'); return;
-            end;
+
 ```
+
+Here `vol` is the MRI volume structure. `talxfm` is the Talairach transformation provided by FreeSurfer. `coord_tkr` and `coord_tal` are coordinates of FreeSurfer surface and Talairach coordinates, respectively.
+
