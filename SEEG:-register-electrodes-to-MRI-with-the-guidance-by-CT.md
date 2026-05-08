@@ -31,6 +31,25 @@ We used `flirt` in FSL to do the registration.
 ```
 % bbregister --s s031 --mov s031_postCT-0002-00001-000001.nii --init-best-rr --reg ./register.dat --t1
 ```
+
+bbregister can be buggy if initial registration is supplied. When providing an initial registration matrix in lta format, it will be useful to convert it to classical dat format:
+
+```
+lta_convert --inlta ./register_init.dat.lta --outreg ./register_init_fixed.dat --subject SK-15 
+```
+
+Then run bbregster:
+
+```
+bbregister --s SK-15 --mov ../CT/SEEG-SK-15_1.30_4yrs-10yrs_HEAD_HELICAL_-_MAR_Nick_20200113123835_6.nii.gz --init-reg ./register_init_fixed.dat --reg ./register.dat --t1
+```
+
+Always examine the result:
+
+```
+tkregisterfv --mov ../CT/SEEG-SK-15_1.30_4yrs-10yrs_HEAD_HELICAL_-_MAR_Nick_20200113123835_6.nii.gz --reg ./register.dat --surfs --sd /Users/fhlin/workspace/seeg_sickkids/subjects/
+```
+
 ## Step 4: Examine the co-registration between CT and MRI 
 Use the `freeview` from FreeSurfer to examine the co-registration between CT and pre-surgery MRI and between CT and post-surgery MRI, separately.
 
