@@ -19,9 +19,12 @@ We used `flirt` in FSL to do the registration.
 ## Step 3: Co-register between CT and post-surgery MRI  
 
 We used `flirt` in FSL to do the registration. 
+
 ```
 flirt -in s031_postCT-0002-00001-000001.nii -ref postMR_orig.nii -out CT_postMR.nii -omat CT_postMR.mat -dof 6
 ```
+
+**NOTE:** This method has been working with data from Sickkids (May 2026).
 
 ```
 flirt -in postop_ct.nii.gz -ref preop_mri.nii.gz -omat ct_to_mri.mat -cost mutualinfo -searchcost mutualinfo -dof 6 -out ct_in_mri_space.nii.gz
@@ -42,7 +45,7 @@ The post-surgery MRI can be more distorted. And the post-surgery MRI was acquire
 
 ### 3.2 bb_register in FreeSurfer
 
-FreeSurfer's bb_register can be quite helpful sometimes flirt does not work.
+FreeSurfer's bb_register can be quite helpful when sometimes flirt does not work.
 ```
 % bbregister --s s031 --mov s031_postCT-0002-00001-000001.nii --init-best-rr --reg ./register.dat --t1
 ```
@@ -64,7 +67,6 @@ Always examine the result:
 ```
 tkregisterfv --mov ../CT/SEEG-SK-15_1.30_4yrs-10yrs_HEAD_HELICAL_-_MAR_Nick_20200113123835_6.nii.gz --reg ./register.dat --surfs --sd /Users/fhlin/workspace/seeg_sickkids/subjects/
 ```
-
 
 
 ## Step 4: Examine the co-registration between CT and MRI 
