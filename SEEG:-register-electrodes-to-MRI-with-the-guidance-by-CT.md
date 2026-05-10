@@ -17,17 +17,32 @@ We used `flirt` in FSL to do the registration.
 % flirt -in s031_postCT-0002-00001-000001.nii -ref preMR_orig.nii -out CT_preMR.nii -omat CT_preMR.mat -dof 6
 ```
 ## Step 3: Co-register between CT and post-surgery MRI  
+
 We used `flirt` in FSL to do the registration. 
 ```
-% flirt -in s031_postCT-0002-00001-000001.nii -ref postMR_orig.nii -out CT_postMR.nii -omat CT_postMR.mat -dof 6
+flirt -in s031_postCT-0002-00001-000001.nii -ref postMR_orig.nii -out CT_postMR.nii -omat CT_postMR.mat -dof 6
 ```
 
-**NOTE**: The post-surgery MRI can be more distorted. And the post-surgery MRI was acquired from a 1.5 T scanner, instead of from a 3T scanner as pre-surgery MRI. Thus, we initialized the registration matrix with the one from the pre-surgery MRI registration limited the registration search range.
+```
+flirt -in postop_ct.nii.gz -ref preop_mri.nii.gz -omat ct_to_mri.mat -cost mutualinfo -searchcost mutualinfo -dof 6 -out ct_in_mri_space.nii.gz
+```
+
+Then convert FSL mat to FreeSurfer register.dat format
+
+```
+lta_convert --infsl ct_to_mri.mat --src postop_ct.nii.gz --trg preop_mri.nii.gz --outreg register_fsl.dat
+```
+
+### 3.1  limit search range
+
+The post-surgery MRI can be more distorted. And the post-surgery MRI was acquired from a 1.5 T scanner, instead of from a 3T scanner as pre-surgery MRI. Thus, we initialized the registration matrix with the one from the pre-surgery MRI registration limited the registration search range.
 ```
 % flirt -in s031_postCT-0002-00001-000001.nii -ref postMR_orig.nii -out CT_postMR.nii -omat CT_postMR.mat -dof 6 -init CT_preMR.mat -searchrx -10 10 -searchry -10 10 -searchrz -10 10
 ```
 
-**NOTE**: FreeSurfer's bb_register can be quite helpful sometimes flirt does not work.
+### 3.2 bb_register in FreeSurfer
+
+FreeSurfer's bb_register can be quite helpful sometimes flirt does not work.
 ```
 % bbregister --s s031 --mov s031_postCT-0002-00001-000001.nii --init-best-rr --reg ./register.dat --t1
 ```
@@ -49,6 +64,8 @@ Always examine the result:
 ```
 tkregisterfv --mov ../CT/SEEG-SK-15_1.30_4yrs-10yrs_HEAD_HELICAL_-_MAR_Nick_20200113123835_6.nii.gz --reg ./register.dat --surfs --sd /Users/fhlin/workspace/seeg_sickkids/subjects/
 ```
+
+
 
 ## Step 4: Examine the co-registration between CT and MRI 
 Use the `freeview` from FreeSurfer to examine the co-registration between CT and pre-surgery MRI and between CT and post-surgery MRI, separately.
