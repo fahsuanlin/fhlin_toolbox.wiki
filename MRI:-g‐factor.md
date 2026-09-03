@@ -12,6 +12,8 @@ The code above calculates g-factor maps for 1D 2x, 3x, and 4x accelerations and 
 
 We used [simulated 8-channel coil array sensitivity maps](https://github.com/fahsuanlin/fhlin_toolbox/blob/master/scripts/b1_8ch.mat) in this calculation. The brain structure was simulated by [MPRAGE data](https://github.com/fahsuanlin/fhlin_toolbox/blob/master/scripts/mprage_slice160.mat). The SNR of this simulation was arbitrarily set to 100.
 
+The following shows g-factor and 1/g-factor maps for 2x2 acceleration.
+
 ![8ch gfactor in 2x2 acceleration](https://raw.githubusercontent.com/fahsuanlin/fhlin_toolbox/master/images/8ch_gfactor_%5B2x2%5D.png)
 ![8ch 1/gfactor in 2x2 acceleration](https://raw.githubusercontent.com/fahsuanlin/fhlin_toolbox/master/images/8ch_gfactor_inv_%5B2x2%5D.png)
 
