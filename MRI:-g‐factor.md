@@ -4,11 +4,11 @@ Because the encoding matrix is calculate explicitly, the matrix can be large, pa
 
 ## Codes
 
-Please download the [script]()
+Please download the [script](https://github.com/fahsuanlin/fhlin_toolbox/blob/master/scripts/recon_8ch_gfactor_direct.m)
 
 ## Examples  
 
 The code above calculates g-factor maps for 1D 2x, 3x, and 4x accelerations and also 2D 2x2, 2x3 accelerations. These g-factor maps were masked. 
 
-We used [simulated 8-channel coil array sensitivity maps]() in this calculation. The SNR of this simulation was arbitrarily set to 100.
+We used [simulated 8-channel coil array sensitivity maps](https://github.com/fahsuanlin/fhlin_toolbox/blob/master/scripts/b1_8ch.mat) in this calculation. The brain structure was simulated by [MPRAGE data](https://github.com/fahsuanlin/fhlin_toolbox/blob/master/scripts/mprage_slice160.mat). The SNR of this simulation was arbitrarily set to 100.
 
