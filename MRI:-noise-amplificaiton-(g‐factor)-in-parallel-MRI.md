@@ -4,7 +4,15 @@ Because the encoding matrix is calculate explicitly, the matrix can be large, pa
 
 ## Codes
 
-Please download the [script](https://github.com/fahsuanlin/fhlin_toolbox/blob/master/scripts/recon_8ch_gfactor_direct.m)
+Please download the following codes:
+
+- [Explicit encoding matrix](https://github.com/fahsuanlin/fhlin_toolbox/blob/master/scripts/recon_8ch_gfactor_direct.m)
+
+This code derives the whole encoding matrix and calculate the g-factor directly. It is straightforward by the encoding matrix can be large.
+
+- [G-factor via an iterative solver](https://github.com/fahsuanlin/fhlin_toolbox/blob/master/scripts/recon_8ch_gfactor_itr.m)
+
+This codes uses an iterative solver (conjugated-gradient based) to derive the g-factor map. It takes time but avoids the required memory for the encoding matrix.
 
 ## Examples  
 
